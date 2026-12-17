@@ -63,7 +63,7 @@ grep "taskRef" charts/pipelines-library/templates/pipelines/java/maven/*.yaml
 
 Tasks are organized into 6 functional areas. Rather than listing them all, explore each area:
 
-1. **Language-Specific** — Top-level files: `maven.yaml`, `gradle.yaml`, `npm.yaml`, `go.yaml`, `python.yaml`, `dotnet.yaml`, `c.yaml`, `groovy.yaml`
+1. **Language-Specific** — Top-level files: `maven.yaml`, `gradle.yaml`, `npm.yaml`, `go.yaml`, `python.yaml`, `dotnet.yaml`, `c.yaml`
 2. **Quality & Analysis** — `sonar/` subdirectory + `helm-lint.yaml`, `docker-lint.yaml`
 3. **VCS & Status** — `git-clone.yaml`, `github-set-status.yaml`, `gitlab-set-status.yaml`, etc.
 4. **Build & Deploy** — `kaniko.yaml`/`buildkit.yaml`, `helm-push.yaml`, `deploy-helm.yaml`

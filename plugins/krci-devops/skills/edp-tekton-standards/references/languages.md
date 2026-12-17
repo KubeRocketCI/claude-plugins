@@ -11,7 +11,7 @@ grep -A3 "deployableResources:" charts/pipelines-library/values.yaml
 # See the full language hierarchy in values.yaml
 # Look for the `deployableResources` section — it has a clear tree structure:
 #   java: {java17: true, java21: true, ...}
-#   go: {beego: true, gin: true, ...}
+#   go: {gin: true, ...}
 #   js: {npm: {react: true, ...}, pnpm: {...}}
 
 # See pipeline directories per language

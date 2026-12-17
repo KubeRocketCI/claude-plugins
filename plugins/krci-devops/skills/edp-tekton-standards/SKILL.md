@@ -125,10 +125,10 @@ edp-tekton/
 The repository contains **88 tasks** organized into **6 functional categories**:
 
 1. **Language-Specific Tasks** - Compile, build, test for specific languages
-   - Maven, Gradle, npm, pnpm, Python, Go, C, Ansible, Dotnet, Groovy
+   - Maven, Gradle, npm, pnpm, Python, Go, C, Ansible, Dotnet
 
 2. **Quality & Analysis Tasks** - Code quality, linting, scanning
-   - Sonar, CodeNarc, helm-lint, docker-lint, docker-scan
+   - Sonar, helm-lint, docker-lint, docker-scan
 
 3. **VCS & Commit Tasks** - Git operations and status reporting
    - git-clone, git-cli, github-set-status, gitlab-set-status, bitbucket-set-status, gerrit-notify
@@ -319,7 +319,7 @@ For VCS-specific trigger architecture, interceptor chains, webhook configuration
 
 ## Supported Languages & Frameworks
 
-The repository supports 10+ languages with pipelines for multiple VCS providers. To see the current list of supported languages, frameworks, and their enabled/disabled status, explore `charts/pipelines-library/values.yaml` — look for the `deployableResources` section which has a clear hierarchical structure (e.g., `java: {java17: true, java21: true}`, `go: {beego: true, gin: true}`).
+The repository supports 10+ languages with pipelines for multiple VCS providers. To see the current list of supported languages, frameworks, and their enabled/disabled status, explore `charts/pipelines-library/values.yaml` — look for the `deployableResources` section which has a clear hierarchical structure (e.g., `java: {java17: true, java21: true}`, `go: {gin: true}`).
 
 For adding new language support, see **`references/languages.md`** (read when onboarding a new language — it explains the process step by step).
 
