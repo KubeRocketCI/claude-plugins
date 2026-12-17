@@ -294,10 +294,10 @@ pipelines:
 - Java: java17, java21, java25
 - JavaScript: npm.{react, angular, vue, next, express}, pnpm.{next}
 - Python: fastapi, flask, ansible
-- Go: beego, gin, operatorsdk
+- Go: gin, operatorsdk
 - C: cmake, make
-- C#: dotnet3.1, dotnet6.0
-- Others: groovy, opa, terraform, docker, helm, rpm
+- C#: dotnet10.0
+- Others: opa, terraform, docker, helm, rpm
 
 </feature_flags>
 

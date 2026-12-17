@@ -213,7 +213,7 @@ Based on the task category, provide the following guidance:
 
 - `source` - Code to analyze
 
-**Examples**: sonar, codenarc, helm-lint, docker-lint, docker-scan
+**Examples**: sonar, hadolint, helm-lint, docker-lint, docker-scan
 
 ### 3. VCS & Commit Tasks
 
