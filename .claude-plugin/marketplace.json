@@ -69,28 +69,6 @@
       }
     },
     {
-      "name": "krci-fullstack",
-      "source": "./plugins/krci-fullstack",
-      "description": "KubeRocketCI Fullstack Developer agent - Expert React, TypeScript, Radix UI, Tailwind CSS, and tRPC development assistance for portal applications",
-      "category": "development",
-      "keywords": [
-        "kuberocketci",
-        "react",
-        "typescript",
-        "radix-ui",
-        "tailwind",
-        "frontend",
-        "trpc",
-        "fullstack-dev",
-        "portal"
-      ],
-      "license": "Apache-2.0",
-      "homepage": "https://github.com/KubeRocketCI/claude-plugins",
-      "author": {
-        "name": "KubeRocketCI Team"
-      }
-    },
-    {
       "name": "krci-devops",
       "source": "./plugins/krci-devops",
       "description": "KubeRocketCI DevOps agent - Expert automation for EDP-Tekton repository (github.com/epam/edp-tekton) pipeline and task onboarding",

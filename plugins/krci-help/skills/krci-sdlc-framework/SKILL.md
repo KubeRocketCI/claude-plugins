@@ -31,7 +31,6 @@ Each artifact depends on the one(s) before it. Skipping a dependency is the most
 | Project Charter, SOW, Plan, Risk, Status | krci-product (project-manager) | agnostic |
 | Architecture, design validation, cross-repo plan | krci-architect (architect) | dev |
 | Code — Go, operators, CRDs | krci-godev (go-dev) | dev |
-| Code — portal UI (React/TS/tRPC) | krci-fullstack (fullstack-dev) | dev |
 | CI/CD — Tekton, GitLab CI | krci-devops (devops) | dev |
 | Test plans, cases, execution, defects, BDD | krci-qa (qa-engineer, automation-qa-engineer) | agnostic |
 | Documentation, presentations, KRCI overview videos | krci-docs (technical-writer) | dev |

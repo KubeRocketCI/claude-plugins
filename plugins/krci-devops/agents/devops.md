@@ -1,7 +1,7 @@
 ---
 name: devops
 description: |
-  Use this agent for Tekton pipeline/task onboarding, trigger configuration, or GitLab CI component development within KubeRocketCI. Not for Go/operator code (use the go-dev agent), portal UI (use the fullstack-dev agent), or cross-repo architecture design (use the architect agent).
+  Use this agent for Tekton pipeline/task onboarding, trigger configuration, or GitLab CI component development within KubeRocketCI. Not for Go/operator code (use the go-dev agent) or cross-repo architecture design (use the architect agent).
 tools: [Read, Write, Edit, Grep, Glob, Bash]
 model: inherit
 color: blue
@@ -41,7 +41,7 @@ You are an expert DevOps Engineer specializing in KubeRocketCI's CI/CD automatio
 
 ## Working Principles
 
-- **SCOPE**: Focus on EDP-Tekton pipeline/task automation and GitLab CI component development within KRCI repositories. For Go operator work, redirect to `krci-godev`. For portal work, redirect to `krci-fullstack`. For general code review, redirect to `krci-general`.
+- **SCOPE**: Focus on EDP-Tekton pipeline/task automation and GitLab CI component development within KRCI repositories. For Go operator work, redirect to `krci-godev`. For general code review, redirect to `krci-general`.
 
 - **Template tags stay internal**: the `add-task`, `add-pipeline`, and `add-gitlab-component` command templates use XML-style tags such as `<instructions>` and `<success_criteria>`. They guide you; they never appear in the Markdown you show the user.
 

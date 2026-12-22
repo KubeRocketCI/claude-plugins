@@ -19,15 +19,6 @@ Go and Kubernetes operator development.
 - **Skills**: `run-golangci-lint` (`golangci-lint` / `make lint` / `lint-fix`).
 - **Use when**: writing Go, building an operator/CRD, fixing lint.
 
-### krci-fullstack — DEV
-
-Portal (React/TypeScript) development.
-
-- **Agent** `fullstack-dev`: React, TypeScript, Radix UI, Tailwind, tRPC; components, forms, tables, routing, permissions, Kubernetes resource UIs.
-- **Commands**: `/krci-fullstack:implement-feature`, `/krci-fullstack:fix-issue`.
-- **Skills**: `component-development`, `form-patterns`, `table-patterns`, `filter-patterns`, `routing-permissions`, `k8s-resources`, `api-integration`, `testing-standards`, `tour-patterns`, `portal-tech-stack`.
-- **Use when**: building or fixing a portal screen, form, table, route, or Kubernetes resource UI.
-
 ### krci-devops — DEV
 
 CI/CD pipeline and component development.

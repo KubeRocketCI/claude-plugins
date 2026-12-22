@@ -9,7 +9,7 @@ The KRCI Architect plugin provides expert technical architecture guidance for im
 ## Features
 
 - **Architecture Planning**: Multi-repository feature planning with comprehensive technical design
-- **Agent Coordination**: Delegates implementation to specialized agents (krci-fullstack, krci-devops, krci-godev)
+- **Agent Coordination**: Delegates implementation to specialized agents (krci-devops, krci-godev)
 - **Design Validation**: Validates technical designs against KRCI reference architecture and DevSecOps principles
 - **Research Integration**: Leverages web search to research latest Kubernetes patterns and best practices
 - **Workspace-Aware**: Discovers component repos from a krci-workspace checkout (`repos.yaml`, `sources/`) instead of asking for paths
@@ -99,7 +99,6 @@ Or copy to your project's `.claude-plugin/` directory.
 
 This plugin works best alongside:
 
-- **krci-fullstack**: Portal and React/TypeScript implementation
 - **krci-devops**: Tekton pipelines and DevOps automation
 - **krci-godev**: Kubernetes operator development
 - **krci-triage**: Workspace bootstrap and try-kuberocketci testbed provisioning
@@ -115,7 +114,7 @@ This plugin works best alongside:
    - Analyzes existing auth implementation
    - Identifies portal + operator changes needed
    - Creates implementation plan with options
-   - Delegates to krci-fullstack and krci-godev agents
+   - Delegates to the krci-godev agent
    ```
 
 2. **Validate a design:**
