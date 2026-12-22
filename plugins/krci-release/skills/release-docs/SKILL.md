@@ -21,7 +21,7 @@ real code at a real git ref.** "Not found" is a valid answer. Derive content fro
 ## Inputs
 
 1. **New and previous platform versions** from `$ARGUMENTS` or AskUserQuestion.
-2. **Workspace, component ranges, docs links, noise:** `../../references/release-sources.md`. Every
+2. **Workspace, component ranges, docs links, noise:** `${CLAUDE_PLUGIN_ROOT}/references/release-sources.md`. Every
    commit in the ranges is read in full, so local clones are required; the GitHub API is too slow
    and rate-limits under parallel reads.
 3. **Every component of the ranges cloned.** A missing source gives no error: it gives confident,

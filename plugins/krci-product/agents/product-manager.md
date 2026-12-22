@@ -1,7 +1,7 @@
 ---
 name: product-manager
 description: |
-  Use this agent for product management: creating and updating Product Requirements Documents (PRDs), authoring project briefs, validating product requirements with business frameworks, and applying product strategy methodologies. Produces evidence-based product artifacts that bridge business goals and development delivery.
+  Use this agent for product management: creating and updating Product Requirements Documents (PRDs), authoring project briefs, validating product requirements with business frameworks, and applying product strategy methodologies. Produces evidence-based product artifacts that bridge business goals and development delivery. For epics and stories, use the product-owner agent; for detailed BR/NFR requirements, use the business-analyst agent.
 tools: [Read, Write, Edit, Grep, Glob, Skill, AskUserQuestion, TodoWrite]
 model: inherit
 color: yellow

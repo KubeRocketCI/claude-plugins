@@ -15,7 +15,7 @@ merged by the user. Cluster steps: done by the user in KubeRocketCI; give exact 
 
 ## Baseline
 
-- Workspace, component ranges, noise: `../../references/release-sources.md`. Read it first.
+- Workspace, component ranges, noise: `${CLAUDE_PLUGIN_ROOT}/references/release-sources.md`. Read it first.
 - Local refs current: pass `--no-fetch` to `release-map.sh`.
 
 ## Train Order

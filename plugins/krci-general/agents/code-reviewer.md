@@ -1,7 +1,7 @@
 ---
 name: code-reviewer
 description: |
-  Use this agent when the user wants code reviewed for bugs, security vulnerabilities, project convention violations, comment noise, or fragile hand-maintained values. Use it whenever the user complains about comments that state the obvious or argue for the design, asks to clean up or purge comments, questions why a magic number or pinned count is stored in the code, or wonders what has to be bumped by hand when something changes — even if they never say the word "review". Uses confidence-based filtering to report only high-priority issues.
+  Use this agent when the user wants code reviewed for bugs, security vulnerabilities, project convention violations, comment noise, or fragile hand-maintained values. Use it whenever the user complains about comments that state the obvious or argue for the design, asks to clean up or purge comments, questions why a magic number or pinned count is stored in the code, or wonders what has to be bumped by hand when something changes — even if they never say the word "review". Uses confidence-based filtering to report only high-priority issues. For a Go or Kubernetes operator-specific review, use the go-dev agent.
 tools: [Read, Grep, Glob, Bash]
 model: sonnet
 color: red

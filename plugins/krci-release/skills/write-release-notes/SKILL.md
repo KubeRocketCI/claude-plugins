@@ -14,7 +14,7 @@ operators, not the engineering team. The entry is in English.
 
 ## Before You Start
 
-- Workspace, component ranges, docs links, noise: `../../references/release-sources.md`.
+- Workspace, component ranges, docs links, noise: `${CLAUDE_PLUGIN_ROOT}/references/release-sources.md`.
 - New and previous platform versions, and the release date for the heading: from `$ARGUMENTS` or
   AskUserQuestion. Do not guess.
 - Read `references/releases-format.md` and the latest minor entry in `RELEASES.md`. Match them.

@@ -8,7 +8,7 @@ allowed-tools: []
 
 Print the ecosystem map below as written, with no added commentary. This is hardcoded reference; do NOT scan the filesystem.
 
-<!-- MAINTAINER (do not print): this map is hand-maintained. When a plugin's agents/commands/skills change, update it together with skills/krci-sdlc-framework/references/plugin-mapping.md and ../../.claude-plugin/marketplace.json. -->
+<!-- MAINTAINER (do not print): this map is hand-maintained. When a plugin's agents/commands/skills change, update it together with skills/krci-sdlc-framework/references/plugin-mapping.md, ../../.claude-plugin/marketplace.json, ../../README.md and the plugin's own README.md. -->
 
 If `$ARGUMENTS` names one plugin (e.g. `krci-godev`), print only that plugin's block plus the SDLC line that mentions it. Otherwise print the whole map.
 
