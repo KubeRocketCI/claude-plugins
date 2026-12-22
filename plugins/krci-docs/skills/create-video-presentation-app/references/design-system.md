@@ -1,8 +1,7 @@
 # Video Presentation App — Design System
 
 Every video's app is a standalone Vite project, but they must all look like they belong to the same
-series. This file is the single source of truth for the visual language — copy it forward into every
-new app rather than re-deriving colors/animations from scratch.
+series.
 
 ## Palette & Typography
 
@@ -61,11 +60,7 @@ There are three CSS variants, pick per element:
 **Centering trap:** `.reveal-fade` and `.reveal-diagram` both force `display: block; width: 100%` on
 the wrapper (by design, so their content doesn't collapse). That means any child you put inside with
 its own `max-width` (to cap a diagram's width) needs its own explicit `margin: 0 auto` to actually
-center — a `display: flex; align-items: center` on that child only centers *its own* children, not
-itself within the block-level `Reveal` wrapper. If a capped-width block sits stubbornly at the left
-edge instead of centering, this is almost always why. Don't try to fix it by adjusting `align-items` on
-some ancestor flex container — check for the missing `margin: 0 auto` on the capped-width element
-first.
+center.
 
 ## The `FlowArrow` Primitive
 
@@ -98,20 +93,14 @@ function FlowArrow({ show, label, static: isStatic = false }) {
   happening over time — pipeline stages executing in sequence, data moving from one stage to the next.
   This is the "signature" motion of the series; keep it for that meaning only.
 - Use `static` (no moving dots, optionally with a `label`) when the arrow represents a static logical
-  relationship — "A provides B", "A is a kind of B", "A configures B". Animating a static relationship
-  reads as "animation for animation's sake" once you watch the recording back — it implies a process
-  that isn't actually happening.
-- If in doubt: ask "does this thing happen once, continuously, in the background — or does it *occur*
-  over time, stage by stage?" The former is static; the latter is animated.
+  relationship — "A provides B", "A is a kind of B", "A configures B".
 
 ## The `container-box` Pattern (Visual Containment)
 
 When a slide's content says "X contains Y" or "Y lives inside X" (a repo containing files, a cluster
 containing environments, a namespace containing pods), **draw an actual bounding box around Y that
 belongs to X** — do not represent containment with a label sitting near a group of otherwise-unrelated
-elements, and do not try to fake it with a handful of short connector lines pointing at each item. A
-label next to a group is not the same as a box drawn around it, and it reads as broken/disconnected
-once you actually look at the recording.
+elements, or with a handful of short connector lines pointing at each item.
 
 ```jsx
 <div className="container-box">
@@ -147,18 +136,13 @@ once you actually look at the recording.
 Reserve `FlowArrow`/connectors for things *outside* a container pointing *into* or *out of* it (e.g. a
 "define parameters" arrow from a Developer node into a repo, or a repo's file feeding into the cluster
 below it) — not for connecting multiple sibling items that are already inside the same logical group.
-If you find yourself drawing three or more short parallel connector lines to prove "these things belong
-together", that's the signal to use a `container-box` instead.
 
 ## Idle/Ambient Motion — Use Sparingly
 
 - The **title slide only** gets slow ambient motion: two radial-gradient "glow" blobs behind the title,
   breathing via `scale`/`opacity` on a 7–9s ease-in-out infinite loop, staggered with a negative
-  `animation-delay` so they don't pulse in sync. This is the one place where motion for its own sake is
-  appropriate — it signals production quality without competing with any content (there is no content
-  yet, just the title).
-- Do **not** add idle motion to data-dense slides (card grids, pipeline stages, comparisons) — a
-  reviewer or viewer reading text needs it to hold still. If a slide feels "flat", prefer a one-time
+  `animation-delay` so they don't pulse in sync.
+- Do **not** add idle motion to data-dense slides (card grids, pipeline stages, comparisons). If a slide feels "flat", prefer a one-time
   reveal transition over a looping idle animation.
 
 ## Screenshots
@@ -170,8 +154,7 @@ together", that's the signal to use a `container-box` instead.
   ```
 
   Tell the user the exact filename to drop into `public/`. Do **not** build a placeholder component
-  "to swap in later" — it's an extra edit that's easy to forget and has caused real confusion (a user
-  dropped screenshots into `public/` and they didn't show up because a placeholder was still wired in).
+  "to swap in later".
 - `.slide-screenshot` base style: `max-height: 55vh; width: auto; max-width: 100%; align-self: center;
   box-shadow: 0 8px 32px rgba(0,0,0,0.5);` — **no `border-radius`**: real product screenshots already
   have their own UI chrome/corners; rounding the screenshot's own bounding box looks wrong against it.
@@ -210,16 +193,7 @@ together", that's the signal to use a `container-box` instead.
 ## Sizing for the Actual Recording Canvas
 
 The `.app` shell's `max-width: 1280px` and per-element `rem`/`px` sizes assume the presenter's browser
-window is roughly that width (or zoomed in to fill it) when recording — not a fullscreen 4K capture. If
-a slide, once actually opened in a browser, shows a small cluster of content swimming in a large area
-of black, that is a real defect to fix, not something the presenter is expected to compensate for by
-zooming every time:
-
-- Increase icon sizes and font sizes on the affected slide until the content reads clearly as the
-  focal point of the frame, not a small detail within it. As a reference point, decorative icons in a
-  benefits/definition-style row read well around 96–110px, not 32–68px.
-- Prefer generous `gap`/`padding` over shrinking things to "make room" — empty space between clearly
-  legible elements looks intentional; empty space *around* tiny elements looks like a bug.
-- After any layout change, mentally check it against the frame size the video will actually be
-  recorded at (the user will tell you if unsure) — a layout that looks fine in a narrow preview can
-  still look sparse full-screen.
+window is roughly that width (or zoomed in to fill it) when recording — not a fullscreen 4K capture. A
+small cluster of content in a large area of black is a defect to fix, not something the presenter
+compensates for by zooming: increase icon sizes, font sizes and `gap`/`padding` on the affected slide.
+Decorative icons in a benefits/definition-style row read well around 96–110px, not 32–68px.

@@ -25,20 +25,15 @@ Follow this workflow to onboard the Tekton Pipelines:
    **Inputs**: parse `$ARGUMENTS` as `<vcs> <language-or-build-tool> <framework>`, for example `github maven java17` or `gitlab python fastapi`. Ask the user for missing values.
 
    **Onboarding Workflow**:
-   1. Verify the working directory is an [EDP-Tekton](https://github.com/epam/edp-tekton) clone: `./hack/onboarding-component.sh` and `./charts/pipelines-library/templates/pipelines` exist. Otherwise tell the user what is missing and stop.
+   1. Verify the working directory is an [EDP-Tekton](https://github.com/epam/edp-tekton) clone: `./charts/pipelines-library/templates/pipelines` exists. Otherwise tell the user what is missing and stop.
    2. Derive the pipeline names:
       - Build: `{vcs}-{tool}-{framework}-app-build-default`
       - Review: `{vcs}-{tool}-{framework}-app-review`
       - Java, JavaScript, C and .NET use the build tool as `{tool}`
    3. Check that neither name renders already: `helm template charts/pipelines-library | rg 'name: {pipeline-name}$'`.
-   4. Create the pipelines, as the skill's "Pipeline Onboarding" section describes:
-      - Existing language or build tool: follow the nested layout of the closest existing framework. No script run.
-      - New language or build tool: run the script twice, then apply every item of "Completing Script Output":
-        - `./hack/onboarding-component.sh --type build --vcs {vcs} --name {build-name}`
-        - `./hack/onboarding-component.sh --type review --vcs {vcs} --name {review-name}`
-   5. When editing script output, follow the skill's "Modification Guidelines".
-   6. Validate with the commands in "Post-Implementation Steps".
-   7. Report the executed commands, the created or changed files, and the feature flag status.
+   4. Create the pipelines, as the skill's "Pipeline Onboarding" section describes.
+   5. Validate with the commands in "Post-Implementation Steps".
+   6. Report the created or changed files, and the feature flag status.
 
    Existing frameworks also have a semver build (`<vcs>-build-edp.yaml`, name suffix `-build-semver`). Add it only if the user asks.
 
@@ -47,12 +42,8 @@ Follow this workflow to onboard the Tekton Pipelines:
 <success_criteria>
 
 - [ ] Both pipelines render in `helm template` under the derived names
-- [ ] New language or build tool: the script ran with `--type build` and `--type review`
-- [ ] Existing language or build tool: files follow the nested layout of the closest framework
 - [ ] The condition references a flag that exists in `values.yaml`
 - [ ] Every `taskRef`, `runAfter` and `$(params.*)` resolves
-- [ ] Script output edits follow the skill's "Modification Guidelines"
-- [ ] The agent reports executed commands and file paths
 
 </success_criteria>
 
@@ -85,9 +76,6 @@ helm template charts/pipelines-library | yq
 make helm-docs     # if values.yaml changed
 make test-chart
 ```
-
-- (Optional) Create or update PipelineRuns for testing.
-- (Optional) Integrate the pipelines into your application flow or App of Apps.
 
 </post_implementation>
 

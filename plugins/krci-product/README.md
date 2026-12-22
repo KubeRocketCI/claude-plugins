@@ -18,7 +18,6 @@ KubeRocketCI Product team agents covering the full product lifecycle — product
 - **create-prd** — Create or update a Product Requirements Document
 - **project-brief** — Create (standard or advanced), enhance, refine, and finalize a project brief; gather project context
 - **validate-product-requirements** — Validate problem statement, target users, success metrics, and business value
-- **product-frameworks** — Shared product frameworks (business and prioritization)
 
 ### Product Ownership
 
@@ -41,7 +40,6 @@ KubeRocketCI Product team agents covering the full product lifecycle — product
 - **project-plan** — Create or update a Project Plan
 - **risk-register** — Create or update a Risk Register
 - **status-report** — Create or update a Status Report
-- **project-management-methodology** — Shared PMBoK 7th Edition methodology reference
 
 ## SDLC Context
 

@@ -1,9 +1,5 @@
 # Upgrade Guide Format
 
-Structure for `docs/operator-guide/upgrade/upgrade-krci-<X.Y>.md`. Always read the previous
-release's guide before writing and match it — these notes describe the conventions, not a substitute
-for that file.
-
 ## Heading format
 
 ```markdown
@@ -23,8 +19,6 @@ Steps are numbered contiguously from 1, with no gaps or duplicates.
 | `(Recommended)` | Strongly advised, not breaking |
 | `(Optional)` | New opt-in capability |
 | `(Informational)` | Behaviour changed; no action needed |
-
-Honest classification matters. Marking an optional feature `Required` trains operators to skip steps.
 
 ## Required structure
 
@@ -49,7 +43,6 @@ their new image tags, plus a checklist item per required step above.
 
 ## Content rules
 
-- Every values key, annotation, command and version must exist in real code at the release ref.
 - Show real YAML snippets with real defaults, labelled with the chart they belong to:
 
   ````markdown

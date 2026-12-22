@@ -75,11 +75,9 @@ Read the subjects of every `real > 0` row first:
 
 ## Release-Pipeline Components
 
-codebase-operator, cd-pipeline-operator, edp-tekton, gitfusion, krci-portal, gerrit-operator,
-keycloak-operator, sonar-operator, nexus-operator, krci-audit, krci-env-daemon, tekton-custom-task,
-tekton-pipeline-queue, krci-cache, edp-install; chart-only: tekton-common-library. Released by a
-release pipeline in the KubeRocketCI installation that builds the platform; ask the release owner for
-the pipeline when not stated.
+Components with `path` = `release pipeline` in the Components table; chart-only: tekton-common-library.
+Released by a release pipeline in the KubeRocketCI installation that builds the platform; ask the release
+owner for the pipeline when not stated.
 
 ### Release branch (cut)
 
@@ -149,7 +147,7 @@ Rerun with the same inputs; repeat the done checks.
 
 ## Tag-Push Components
 
-cli (goreleaser), claude-code-telemetry (GitHub release only). Own cadence;
+`path` = `tag push`: cli runs goreleaser; claude-code-telemetry creates a GitHub release only. Own cadence;
 in the train only when approved. No release branch, no dev-version bump.
 
 - The user pushes a signed `vX.Y.Z` on the default branch; GitHub workflows build and release.
@@ -161,5 +159,5 @@ in the train only when approved. No release branch, no dev-version bump.
 
 ## No Release
 
-edp-cluster-add-ons, krci-docs, skills, claude-plugins, krci-autotests follow `main`. Add-on pins
+`path` = `no release` components follow `main`. Add-on pins
 (`add-ons.md`) and docs (`release-docs`) carry a release into them.

@@ -85,7 +85,7 @@ The product/project lifecycle. Owns most of the early pipeline plus go-to-market
 - **Agent** `product-owner`: Epics and Stories.
 - **Agent** `project-manager`: Project Charter, SOW, Project Plan, Risk Register, Status Report (PMBoK 7th ed.).
 - **Agent** `product-marketing-manager`: marketing brief, pitch deck, launch materials, sales enablement, visual identity, demo script.
-- **Skills**: `create-prd`, `project-brief`, `validate-product-requirements`, `product-frameworks`, `manage-epic`, `manage-story`, `project-charter`, `scope-of-work`, `project-plan`, `risk-register`, `status-report`, `project-management-methodology`, `create-marketing-brief`, `create-pitch-deck`, `create-launch-materials`, `create-sales-enablement`, `create-visual-identity`, `create-demo-script`.
+- **Skills**: `create-prd`, `project-brief`, `validate-product-requirements`, `manage-epic`, `manage-story`, `project-charter`, `scope-of-work`, `project-plan`, `risk-register`, `status-report`, `create-marketing-brief`, `create-pitch-deck`, `create-launch-materials`, `create-sales-enablement`, `create-visual-identity`, `create-demo-script`.
 - **Use when**: starting a product, writing/validating requirements, managing the backlog (epics/stories), planning/governing the project, or going to market.
 
 ### krci-ba — AGNOSTIC
@@ -93,7 +93,7 @@ The product/project lifecycle. Owns most of the early pipeline plus go-to-market
 Business analysis between PRD and backlog.
 
 - **Agent** `business-analyst`: gathers/documents requirements, analyzes processes, maps user journeys, documents business rules in BR/NFR with traceability.
-- **Skills**: `gather-requirements`, `analyze-processes`, `document-business-rules`, `map-user-journeys`, `business-analysis-methodologies`.
+- **Skills**: `gather-requirements`, `analyze-processes`, `document-business-rules`, `map-user-journeys`.
 - **Use when**: requirements are fuzzy, a process needs analysis, or you need BR/NFR with acceptance criteria before Epics/Stories.
 
 ### krci-qa — AGNOSTIC (2 agents)
@@ -102,7 +102,7 @@ Quality assurance, manual and automated.
 
 - **Agent** `qa-engineer`: test plans, manual Markdown test cases, test execution reports, defect reports against Story acceptance criteria.
 - **Agent** `automation-qa-engineer`: executable Gherkin `.feature` BDD scenarios from acceptance criteria; manages the automation workspace/README.
-- **Skills**: `create-test-plan`, `generate-test-cases`, `generate-auto-test-cases`, `execute-testing`, `report-defects`, `setup-testing`, `onboard-testing`, `edit-testing-settings`, `testing-methodologies`.
+- **Skills**: `create-test-plan`, `generate-test-cases`, `generate-auto-test-cases`, `execute-testing`, `report-defects`, `setup-testing`, `onboard-testing`, `edit-testing-settings`.
 - **Use when**: planning tests, writing manual or automated test cases, running tests, or reporting defects.
 
 ---

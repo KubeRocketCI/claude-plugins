@@ -26,16 +26,6 @@ dockerfile lint and build verification, helm-lint → save-cache
 finally: report status or vote to VCS
 ```
 
-## Key Differences
-
-| Aspect | Build Pipeline | Review Pipeline |
-|--------|---------------|-----------------|
-| Trigger | Merge to branch | PR/MR creation or update |
-| Versioning | `get-version` task | None |
-| Artifact push | Pushes to registry | No push |
-| Container build | Builds and pushes image | Verifies the build, no push |
-| Git operations | Creates tag, updates CodebaseImageStream | None |
-
 ## Validation Commands
 
 ```bash
@@ -54,12 +44,3 @@ helm dependency update charts/pipelines-library
 ```
 
 Templates are Helm, not plain YAML: `yamllint` fails on them.
-
-## Exploring Patterns in the Repo
-
-```bash
-cat charts/pipelines-library/templates/pipelines/java/maven/github-build-default.yaml
-cat charts/pipelines-library/templates/pipelines/java/maven/github-review.yaml
-cat charts/pipelines-library/templates/tasks/maven.yaml
-rg 'runAfter|taskRef' -A2 charts/pipelines-library/templates/pipelines/go/github-build-default.yaml
-```

@@ -1,6 +1,6 @@
 # Business Requirements Document: {{project_name}}
 
-> Template structure for a Business Requirements Document. Populate the `{{variables}}` with content for the scope under analysis; omit sections that do not apply. Do not emit unpopulated placeholders or internal guidance into the final document.
+> Omit sections that do not apply; no unpopulated placeholders in the final document.
 
 ## Executive Summary
 

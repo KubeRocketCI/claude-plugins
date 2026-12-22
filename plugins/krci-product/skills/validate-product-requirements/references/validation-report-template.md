@@ -1,9 +1,13 @@
 # Validation Report: {{project_name}}
 
-> File Location: `/docs/prd/brief-validation.md`
+> File Location: `/docs/prd/brief-validation-{problem,users,metrics,value}.md`, one file per dimension
 > Validation Date: {{validation_date}}
 > Report Type: {{report_type}} | Framework Used: {{validation_framework}}
 > Overall Confidence: {{overall_confidence}}% | Status: {{validation_status}}
+
+<instructions>
+Report Type: INITIAL, FOLLOW_UP, COMPREHENSIVE, TARGETED.
+</instructions>
 
 ---
 
@@ -32,16 +36,6 @@
 - Post-Validation Confidence: {{post_validation_confidence}}%
 - Confidence Change: {{confidence_change}} ({{confidence_direction}})
 - Validation Status: {{final_status}}
-
-<instructions>
-This section provides a concise overview of the validation process and results.
-
-Validation Scope: Document exactly what was validated and how
-Key Findings: List the most important discoveries from the validation
-Overall Assessment: Show before/after confidence levels and final status
-
-Keep summary to 3-4 bullet points maximum for executive readability.
-</instructions>
 </validation_summary>
 
 ---
@@ -68,15 +62,6 @@ Application Context: {{application_context}}
 - Findings: {{step_findings}}
 - Confidence Level: {{step_confidence}}%
 {{/each}}
-
-<instructions>
-Document the specific business framework used and how it was applied systematically.
-
-Framework Application: Show which methodology was used and why it was chosen
-Process Steps: Document each step taken with evidence and confidence levels
-
-Include confidence percentages for each step to track validation quality.
-</instructions>
 </detailed_results>
 
 #### Framework-Specific Results
@@ -107,6 +92,10 @@ Evidence Summary:
 - Job Importance Score: {{job_importance}}/10
 - Current Satisfaction Score: {{job_satisfaction}}/10
 - Opportunity Score: {{opportunity_score}}
+- Segment Validation: {{segment_validation_score}}/10
+- Job Accuracy: {{job_accuracy_score}}/10
+- Pain Intensity: {{pain_intensity_score}}/10
+- Adoption Likelihood: {{adoption_likelihood_score}}/10
 
 Job Analysis:
 
@@ -163,7 +152,15 @@ Fit Assessment:
 
 - Problem-Solution Fit: {{problem_solution_fit}}%
 - Product-Market Fit: {{product_market_fit}}%
-- Overall Value Proposition Fit: {{value_prop_fit}}%
+- Pain Relief Effectiveness: {{pain_relief_score}}/10
+- Gain Creation Effectiveness: {{gain_creation_score}}/10
+- Overall Value Proposition Fit: {{value_prop_fit}}/10
+
+Business Value:
+
+- ROI: {{roi_percent}}% (Optimistic: {{roi_optimistic}}%, Conservative: {{roi_conservative}}%)
+- Payback Period: {{payback_period}}
+- TAM/SAM: {{tam}} / {{sam}}
 
 Evidence Summary:
 
@@ -207,16 +204,6 @@ Supporting Quotes/Data:
 - {{data_point}}
 {{/each}}
 {{/each}}
-
-<instructions>
-Document all evidence sources with quality assessments and key findings.
-
-Primary Evidence: Direct research, customer interviews, first-party data
-Quality Scoring: Rate each source on reliability, relevance, and recency (1-10)
-Key Insights: Extract the most important findings from each evidence source
-
-Primary evidence should be weighted more heavily than secondary sources.
-</instructions>
 </evidence_analysis>
 
 ### Secondary Evidence Sources
@@ -278,16 +265,6 @@ Key Insights:
 - Confidence Change: {{confidence_change}}
 - Impact on Project Brief: {{brief_impact}}
 {{/each}}
-
-<instructions>
-Track changes to project assumptions based on validation findings.
-
-Validated Assumptions: Show confidence level improvements with supporting evidence
-Challenged Assumptions: Document what was wrong and how assumptions were revised
-Status Changes: Use clear before/after format to show assumption evolution
-
-All assumption changes must link back to specific evidence sources.
-</instructions>
 </assumption_updates>
 
 ### New Assumptions Identified
@@ -394,16 +371,6 @@ Combined Validation Quality Score: {{total_quality_score}}/120
 - Timeline: {{validation_timeline}}
 - Expected Outcome: {{expected_outcome}}
 {{/each}}
-
-<instructions>
-Provide clear, actionable recommendations based on validation findings.
-
-Immediate Actions: List specific tasks that must be completed with owners and dates
-Additional Validation: Identify areas needing further validation with recommended methods
-Priority Levels: Use High/Medium/Low to help stakeholders focus efforts
-
-Every recommendation must have a clear rationale tied to validation findings.
-</instructions>
 </recommendations>
 
 ### Project Brief Refinement Suggestions
@@ -561,33 +528,3 @@ Template Version: {{template_version}}
 Last Modified: {{last_modified}}
 Next Review Date: {{next_review_date}}
 -->
-
-## Template Usage Guidelines
-
-### When to Use This Template
-
-- After completing any business framework validation
-- When validation results significantly impact project brief confidence
-- For stakeholder communication about validation outcomes
-- As input for project brief refinement decisions
-
-### Report Types
-
-- **INITIAL**: First validation of a project brief section
-- **FOLLOW_UP**: Additional validation to address gaps or concerns
-- **COMPREHENSIVE**: Complete validation using multiple frameworks
-- **TARGETED**: Focused validation of specific assumptions or evidence gaps
-
-### Quality Scoring
-
-- **1-3**: Poor quality, unreliable for decision making
-- **4-6**: Moderate quality, useable with caveats
-- **7-8**: Good quality, reliable for most decisions
-- **9-10**: Excellent quality, high confidence for all decisions
-
-### Evidence Classification
-
-- **PRIMARY**: Direct research, first-party data, customer feedback
-- **SECONDARY**: Industry reports, competitive analysis, expert opinions
-- **QUANTIFIED**: Numerical data, measurements, statistical analysis
-- **QUALITATIVE**: Descriptive data, observations, subjective assessments

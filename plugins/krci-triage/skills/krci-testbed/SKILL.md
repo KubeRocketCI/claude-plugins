@@ -3,7 +3,7 @@ name: krci-testbed
 description: This skill should be used when the user wants to reproduce, deploy, or verify a code change against a running KubeRocketCI (KRCI) test cluster — running an operator or portal change on the kind testbed, driving the portal headlessly, running end-to-end tests against the cluster, or writing the test outcome back to the Jira ticket. It encodes only the non-obvious, hard-won facts that the testbed and workspace repos do not document. For standing the cluster up, acquiring tokens, or switching contexts, defer to the testbed repo's own CLAUDE.md and Makefile targets directly.
 ---
 
-The testbed repo's `CLAUDE.md`, `README`, and `Makefile` are the authoritative source for the cluster architecture, QEMU rule, make targets (`preflight`, `stand-up`, `token`, `status`, `teardown`), the kube context name, the namespaces, the "use a self-contained Playwright script, not the MCP" rule with its setup recipe, and the zsh `$VAR` word-splitting caveat. The workspace's `sources/CLAUDE.md` documents the component map. This skill records only what those files do not.
+The testbed repo's `CLAUDE.md`, `README`, and `Makefile` are the authoritative source for the cluster architecture, QEMU rule, make targets (`make help`), the kube context name, the namespaces, the "use a self-contained Playwright script, not the MCP" rule with its setup recipe, and the zsh `$VAR` word-splitting caveat. The workspace's `sources/CLAUDE.md` documents the component map. This skill records only what those files do not.
 
 ## 0. Locate the workspace and testbed
 

@@ -1,7 +1,5 @@
 # KRCI Deployment Patterns
 
-KRCI-specific deployment topology and GitOps configuration. For generic Kubernetes strategies (blue-green, canary, HA, DR), use your existing knowledge. Read this when designing deployment topology or configuring GitOps repos.
-
 ## Cluster Allocation Strategies
 
 Three supported topologies. Choice depends on security requirements and budget.
@@ -16,7 +14,7 @@ Three supported topologies. Choice depends on security requirements and budget.
 
 - Cluster 1: Platform components (operators, portal, Tekton)
 - Cluster 2: Development workloads (dev/QA/UAT)
-- Cluster 3: Staging (dedicated Argo CD)
+- Cluster 3: Staging
 - Cluster 4: Production (isolated, dedicated Argo CD)
 
 **Full separation (high security):**
@@ -31,9 +29,9 @@ In all topologies, production requires its own cluster with a dedicated Argo CD 
 
 This is a hard architectural requirement.
 
-**Non-production (push):** A single Argo CD in the platform cluster pushes to dev/test/staging clusters. The CD Pipeline Operator creates Argo CD Application resources directly.
+**Non-production (push):** A single Argo CD in the platform cluster pushes to dev/test/staging clusters. The CD Pipeline Operator manages one Argo CD ApplicationSet per CDPipeline.
 
-**Production (pull):** A dedicated Argo CD runs inside the production cluster. It pulls manifests from Git. The CD Pipeline Operator only commits manifests to Git — never touches production directly. This ensures production isolation: no inbound connections from platform.
+**Production (pull):** A dedicated Argo CD runs inside the production cluster and pulls manifests from Git. The platform has no inbound connection to production.
 
 **Network implication:** Platform cluster needs access to non-prod clusters (push). Production cluster only needs outbound HTTPS to Git and artifact registry.
 
@@ -49,4 +47,4 @@ This is a hard architectural requirement.
 dev --> test --> UAT --> staging --> production
 ```
 
-Artifacts built once, promoted unchanged. CD Pipeline Operator manages promotion logic. Automatic for dev-to-test; manual approval for staging-to-production.
+Promotion follows each Stage's `spec.triggerType`: `Manual` (default), `Auto`, `Auto-stable`.

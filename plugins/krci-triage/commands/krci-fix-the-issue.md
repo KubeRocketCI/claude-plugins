@@ -38,10 +38,8 @@ the bug in one or two sentences before proceeding.
 ## Phase 2: Locate the root cause (source workspace)
 
 Map the affected component(s) to repos via `sources/CLAUDE.md`. Use the **Explore/Task**
-agents to fan out across the relevant repos rather than reading everything yourself. Trace
-the actual mechanism; distinguish symptom from cause. Decide the correct **fix layer**
-(operator/controller vs portal vs chart vs CI) — prefer a deep, declarative fix over a
-surface bandaid. **Report the root cause and the intended layer before writing code.**
+agents to fan out across the relevant repos. Decide the correct **fix layer**
+(operator/controller vs portal vs chart vs CI) — prefer a deep, declarative fix. **Report the root cause and the intended layer before writing code.**
 
 ## Phase 3: Reproduce on the testbed
 
@@ -59,8 +57,7 @@ Reproduce the failure before fixing, so the fix is provably effective:
 
 Edit at the layer chosen in Phase 2. Match each repo's existing conventions (controller
 patterns, owner references, RBAC markers, portal hooks/forms, test style). Add or extend
-**tests** for the new behavior and its error paths. Honor the user's global rules: fix the
-root cause, include necessary validation/error handling, no obvious comments.
+**tests** for the new behavior and its error paths.
 
 ## Phase 5: Verify
 
@@ -75,7 +72,7 @@ root cause, include necessary validation/error handling, no obvious comments.
 ## Phase 6: Quality review
 
 Run `/krci-general:review` (bugs/conventions) and/or `/simplify` on the diff, and
-apply agreed fixes. Consider coverage of the new code's error paths.
+apply agreed fixes.
 
 ## Phase 7: Commit & hand off
 

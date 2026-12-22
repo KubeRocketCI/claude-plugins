@@ -44,6 +44,8 @@
 **Pass/Fail Status:**
 {{pass_fail_status}}
 
+**Traceability:** {{story_id}} / {{acceptance_criterion_id}}
+
 **Priority:** {{priority}}
 
 **Severity:** {{severity}}

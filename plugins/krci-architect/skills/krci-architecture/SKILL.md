@@ -24,20 +24,18 @@ The workspace is the single source of truth for the repo set:
 
 - `repos.yaml` — the full component manifest (dir, clone URL, group, description)
 - `sources/<name>/` — each component checked out as its own git repo
-- `sources/CLAUDE.md` — the maintained component map and cross-repo data flow. Read it instead of relying on any static component list; static lists drift.
+- `sources/CLAUDE.md` — the maintained component map and cross-repo data flow. Read it instead of relying on any static component list.
 - `./bootstrap.sh --list` shows components; `./bootstrap.sh <name>` clones missing ones
-
-**Search caveat**: `sources/` is git-ignored, so ripgrep (Grep/Glob) from the workspace root silently skips it. Always scope searches to a path — `rg "<pattern>" sources/` or `rg "<pattern>" sources/<repo>/` — or pass `--no-ignore`. `Read`, `Bash`, and per-repo `git` are unaffected.
 
 ## Core Principles
 
 Non-negotiable architectural constraints. Every design must satisfy them.
 
-**Cloud-agnostic on Kubernetes**: Runs on any Kubernetes or OpenShift cluster. Never introduce platform-specific dependencies. Use standard Kubernetes primitives and Helm for packaging.
+**Cloud-agnostic on Kubernetes**: Runs on any Kubernetes or OpenShift cluster. Never introduce platform-specific dependencies. Helm for packaging.
 
 **OIDC everywhere via Keycloak**: All platform tools and Kubernetes clusters authenticate through OIDC. Keycloak serves as the identity broker. No tool should have its own user database.
 
-**DevSecOps as mandatory gates**: Every CI pipeline includes SAST scanning and SonarQube analysis as blocking gates. These are not advisory.
+**DevSecOps as mandatory gates**: A new CI pipeline includes SAST and SonarQube analysis as blocking gates. SAST for existing codebases runs in the `security-scan-*` pipelines.
 
 **GitOps with Argo CD**: Non-production uses push model (platform Argo CD deploys to targets). Production uses pull model (dedicated Argo CD pulls from Git). See `references/deployment-patterns.md` for cluster topologies.
 
@@ -45,25 +43,13 @@ Non-negotiable architectural constraints. Every design must satisfy them.
 
 ## Component Interaction Patterns
 
-The maintained component-to-repository mapping lives in the workspace's `sources/CLAUDE.md` (see "Mandatory Prerequisites"). These workflows describe how components interact at runtime.
-
-### Developer Workflow
-
-Developer authenticates via OIDC -> accesses Portal -> creates codebases (Codebase Operator scaffolds Git repos) -> pushes code -> Git webhook triggers Tekton pipeline -> pipeline runs build/test/scan/quality gates -> artifacts stored in registry -> CD Pipeline Operator promotes to next environment -> Argo CD deploys.
-
-### CI Pipeline Flow
-
-Git event -> Tekton Trigger interceptor chain (CEL filter -> VCS validation -> pipeline selection) -> pipeline tasks (clone -> build -> test -> scan -> quality gate -> image push) -> quality gates are blocking -> on success: artifact tagged, image pushed -> Codebase Operator updates CodebaseBranch status.
-
-### CD Pipeline Flow
-
-CD Pipeline Operator receives promotion trigger -> updates Argo CD Application manifests -> for non-prod: Argo CD pushes to target cluster -> for prod: Operator commits to Git, production Argo CD pulls -> environment progression: dev -> test -> UAT -> staging -> production.
+CI/CD data flow: section "Cross-Repo Data Flow" in `sources/CLAUDE.md`. The CD Pipeline Operator manages one Argo CD ApplicationSet per CDPipeline; the codebase operator starts deployments through `CDStageDeploy`.
 
 ## Security Architecture
 
 **OIDC flow**: Keycloak brokers to corporate IdPs. Portal uses OIDC login with tokens passed to tRPC backend for K8s API calls. Kubernetes API validates OIDC tokens, Keycloak groups map to RBAC roles. All tools (SonarQube, Nexus, Argo CD) configured as OIDC clients. The Keycloak Operator manages realm/client/group CRDs declaratively.
 
-**Security gates**: SAST scanning (blocking), SonarQube analysis (blocking), artifact verification (signing), secret management via External Secrets Operator (never commit secrets to Git).
+**Beyond the blocking gates**: artifact verification (signing), secret management via External Secrets Operator.
 
 ## Integration Points
 
@@ -110,15 +96,10 @@ CD Pipeline Operator receives promotion trigger -> updates Argo CD Application m
 
 ## Empirical Validation on the Testbed
 
-Paper validation (the checklist above) is not always enough. When a design or hypothesis can be proven by running it — a pipeline change, an operator behavior, a CR interaction — prefer validating it on the **try-kuberocketci** testbed: a local kind cluster running the full platform (Git, Tekton, Argo CD, SonarQube, Portal).
+When a design or hypothesis can be proven by running it — a pipeline change, an operator behavior, a CR interaction — prefer validating it on the **try-kuberocketci** testbed: a local kind cluster running the full platform (Git, Tekton, Argo CD, SonarQube, Portal).
 
-- Before reaching for the cluster, check whether the component's own test suite (unit or e2e) already exercises the hypothesis — it may confirm or refute it without a testbed.
-- The testbed path is already resolved and user-confirmed as a mandatory prerequisite (see "Mandatory Prerequisites") — use that path; never re-discover it.
-- The testbed repo's own `CLAUDE.md` and `Makefile` are authoritative for stand-up, targets, and validation entry points (`make status`, `make e2e*`). Do not duplicate that knowledge here.
+- Before reaching for the cluster, check whether the component's own test suite (unit or e2e) already exercises the hypothesis.
+- The testbed repo's own `CLAUDE.md` and `Makefile` are authoritative for stand-up, targets, and validation entry points (`make status`, `make e2e*`).
 - For deploying modified components and cluster-verification tactics, defer to the `krci-triage` plugin's **krci-testbed** skill. For root-causing a suspected bug in an existing component (as opposed to validating a new design), the end-to-end workflow is `/krci-triage:krci-fix-the-issue`.
 
-Use the testbed to answer "does this actually work?" before committing to a cross-repo implementation plan. State in the design output whether the approach was validated empirically or only on paper.
-
-## Additional Resources
-
-For cluster allocation strategies and GitOps configuration, see **`references/deployment-patterns.md`** (read when designing deployment topology or configuring GitOps repos).
+State in the design output whether the approach was validated empirically or only on paper.

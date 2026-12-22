@@ -1,6 +1,6 @@
 # User Journey Map: {{journey_name}}
 
-> Template for a user journey map. Populate the `{{variables}}` with research-grounded content; omit sections that do not apply and do not emit unpopulated placeholders into the final document.
+> Omit sections that do not apply; no unpopulated placeholders in the final document.
 
 ## Journey Overview
 

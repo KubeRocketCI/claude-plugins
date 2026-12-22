@@ -68,9 +68,3 @@ unless the user asks.
 2. Show the user the component table, section counts and known gaps. Walk the review checklist in
    `references/releases-format.md`; apply the requested edits.
 3. No push or PR unless the user asks.
-
-## Reference Files
-
-- `references/releases-format.md` — headings, section order, bullet style, include and exclude
-  rules, Documentation layout, review checklist.
-- `../../references/release-sources.md` — workspace, component ranges, docs links, noise (shared).

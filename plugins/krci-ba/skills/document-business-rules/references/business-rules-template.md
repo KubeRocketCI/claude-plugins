@@ -1,6 +1,6 @@
 # Business Rules Documentation: {{project_name}}
 
-> Template for a business rules catalog. Populate the `{{variables}}`; repeat the "Detailed Business Rules" block per rule. Omit sections that do not apply and do not emit unpopulated placeholders into the final document.
+> Repeat the "Detailed Business Rules" block per rule. Omit sections that do not apply; no unpopulated placeholders in the final document.
 
 ## Document Overview
 
@@ -77,6 +77,8 @@
 **Rule Description:** {{rule_description}}
 
 **Rule Type:** {{rule_type}}
+
+**Business Domain:** {{rule_domain}}
 
 **Priority:** {{rule_priority}}
 
