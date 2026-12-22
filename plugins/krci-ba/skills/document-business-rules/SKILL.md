@@ -1,6 +1,6 @@
 ---
 name: Document Business Rules
-description: This skill should be used when the user asks to "document business rules", "capture business logic", "define business constraints", "write the rules catalog", "business rule governance", or "decision rules". Documents business rules and constraints that govern system behavior with conditions, actions, exceptions, and business rationale.
+description: This skill should be used when the user needs business rules captured — business logic, constraints, decision rules, a rules catalog, or rule governance. Documents business rules and constraints that govern system behavior with conditions, actions, exceptions, and business rationale.
 argument-hint: <domain-or-scope>
 allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion, TodoWrite]
 authors:
@@ -13,7 +13,7 @@ Systematically document business rules and constraints that govern system behavi
 
 ## Workflow
 
-1. **Confirm scope and target.** Identify the business domain from `$ARGUMENTS` and confirm the output path (conventionally `/docs/business-rules.md`). Verify the PRD is accessible, decision points are identified, subject matter experts are available, and compliance/policy requirements are understood. If a referenced input file is missing, report the exact path and HALT. If an SME is unavailable or a compliance requirement is undefined, document the gap as an open question, flag the associated risk, and proceed with the available information. If a process map exists (from the analyze-processes skill), consult it to locate decision points. Use TodoWrite to track the 7 workflow steps. Use AskUserQuestion if the domain scope or SME contacts are unclear.
+1. **Confirm scope and target.** Identify the business domain from `$ARGUMENTS` and confirm the output path (conventionally `/docs/business-rules.md`). Verify the PRD is accessible, decision points are identified, subject matter experts are available, and compliance/policy requirements are understood. If a referenced input file is missing, report the exact path and HALT. If an SME is unavailable or a compliance requirement is undefined, document the gap as an open question, flag the associated risk, and proceed with the available information. If a process map exists (from the analyze-processes skill), consult it to locate decision points. Track the 7 workflow steps. Use AskUserQuestion if the domain scope or SME contacts are unclear.
 2. **Apply methodologies.** Use techniques from the `business-analysis-methodologies` skill to elicit and validate rules.
 3. **Discover rules.** Analyze decision points in business processes, review policies and regulatory requirements, interview SMEs, and identify system constraints.
 4. **Structure with the template.** Use `references/business-rules-template.md`. Document each rule with a standard structure: ID, name, type, conditions, actions, exceptions, and business rationale.

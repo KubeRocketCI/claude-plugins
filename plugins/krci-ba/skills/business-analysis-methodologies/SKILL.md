@@ -1,6 +1,6 @@
 ---
 name: Business Analysis Methodologies
-description: This skill should be used when the user asks about "analysis methodology", "BA best practices", "requirements elicitation techniques", "stakeholder analysis approach", or "which BA technique to use". It is also the shared reference invoked explicitly by the other skills in this plugin (gather-requirements, analyze-processes, document-business-rules, map-user-journeys) to select techniques. Provides the core BA principles and a technique menu applied across all business analysis deliverables.
+description: This skill should be used when the user asks about business analysis methodology — BA best practices, requirements elicitation techniques, stakeholder analysis approaches, or technique selection. It is also the shared reference invoked explicitly by the other skills in this plugin (gather-requirements, analyze-processes, document-business-rules, map-user-journeys) to select techniques. Provides the core BA principles and a technique menu applied across all business analysis deliverables.
 allowed-tools: [Read]
 authors:
     - Sergiy Kulanov <sergiy_kulanov@epam.com>

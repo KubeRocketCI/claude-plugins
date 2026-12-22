@@ -1,6 +1,6 @@
 ---
 name: Execute Testing
-description: This skill should be used when the user asks to "execute test cases", "run the test cases", "record pass/fail results", "perform a test run", or "produce a test execution report". Executes approved test cases, records results with evidence, and produces a test execution report with a quality assessment and release-readiness recommendation. To document the individual bugs found, use report-defects.
+description: This skill should be used when the user wants a test run — executing test cases, recording pass/fail results, or producing a test execution report. Executes approved test cases, records results with evidence, and produces a test execution report with a quality assessment and release-readiness recommendation. To document the individual bugs found, use report-defects.
 argument-hint: <test-plan-or-scope>
 allowed-tools: [Read, Write, Edit, Grep, Glob]
 authors:

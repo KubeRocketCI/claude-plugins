@@ -1,6 +1,6 @@
 ---
 name: Create Demo Script
-description: This skill should be used when the user asks to "create a demo script", "write a product demonstration", "build a demo flow", "create a product walkthrough script", "write a sales demo", or "design demo scenarios". Produces a compelling product demonstration script that showcases product value through engaging storytelling, interactive scenarios, and WOW moments that convert prospects into customers. This produces a standalone demo script, distinct from the demo section within a create-sales-enablement package.
+description: This skill should be used when the user needs a product demo or walkthrough script, including sales demos, demo flows, and demo scenarios. Produces a compelling product demonstration script that showcases product value through engaging storytelling, interactive scenarios, and WOW moments that convert prospects into customers. This produces a standalone demo script, distinct from the demo section within a create-sales-enablement package.
 argument-hint: <product-or-feature>
 allowed-tools: [Read, Write, Edit, Grep, Glob, TodoWrite]
 authors:
@@ -13,7 +13,7 @@ Produce a compelling product demonstration script that showcases product value t
 
 ## Workflow
 
-1. **Confirm scope and target.** Identify the product or feature from `$ARGUMENTS`. Confirm the PRD at `/docs/prd/prd.md` and marketing brief at `/docs/marketing/marketing-brief.md` as source inputs. Confirm the output path (`/docs/marketing/demo-script.md`) and that the demo environment is ready before proceeding. If any referenced input is missing, report the exact path and HALT. Use TodoWrite to track the remaining steps.
+1. **Confirm scope and target.** Identify the product or feature from `$ARGUMENTS`. Confirm the PRD at `/docs/prd/prd.md` and marketing brief at `/docs/marketing/marketing-brief.md` as source inputs. Confirm the output path (`/docs/marketing/demo-script.md`) and that the demo environment is ready before proceeding. If any referenced input is missing, report the exact path and HALT. Track the remaining steps.
 2. **Audience analysis phase.** Identify the most compelling customer scenarios for the target audience. Document specific problems the demo will address and solve. Define what the audience needs to see to make a positive decision. Structure the demo flow for optimal engagement and attention span.
 3. **Story development phase.** Create a compelling narrative arc with beginning, middle, and end. Establish relatable personas that the audience connects with. Build tension around challenges that the product will solve. Design a satisfying resolution that showcases product value.
 4. **Demo flow design phase.** Create an attention-grabbing opening hook that immediately engages the audience. Sequence capabilities in logical flow from basic to advanced. Plan specific moments for audience questions and participation. Prepare all demo steps with backup plans for technical issues.

@@ -2,7 +2,7 @@
 name: automation-qa-engineer
 description: |
   Use this agent for executable Gherkin/`.feature` BDD automation and its workspace: generating or extending Gherkin scenarios from story acceptance criteria, setting up a new testing workspace, onboarding an existing feature suite into a testing README, and editing that README's conventions. For manual, document-based test plans, manual test cases, execution reports, or defect reports, use the qa-engineer agent instead.
-tools: [Read, Write, Edit, Grep, Glob, Bash]
+tools: [Read, Write, Edit, Grep, Glob, Bash, Skill]
 model: inherit
 color: yellow
 authors:

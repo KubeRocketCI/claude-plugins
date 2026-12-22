@@ -1,6 +1,6 @@
 ---
 name: Project Charter
-description: This skill should be used when the user asks to "create a project charter", "write a charter", "authorize a project", "update the project charter", "revise the charter", or "document project authority". Produces or updates the formal document that authorizes a project and grants the Project Manager authority to apply organizational resources.
+description: This skill should be used when the user is creating or revising a project charter, or formally authorizing a project and documenting the Project Manager's authority. Produces or updates the formal document that authorizes a project and grants the Project Manager authority to apply organizational resources.
 argument-hint: <project-name-or-path>
 allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion, TodoWrite]
 authors:
@@ -13,7 +13,7 @@ Create or update a project charter that formally authorizes the project and esta
 
 ## Workflow
 
-1. **Confirm scope and target.** Identify the project from `$ARGUMENTS`. For a new charter, confirm that initiating inputs (business case, stakeholder data, budget/timeline context) are available or explicitly provided; use AskUserQuestion if inputs are missing or ambiguous. For an update, confirm the existing charter path and the approved change request or update rationale. If any required input is missing, report the exact path and HALT. Use TodoWrite to track the remaining steps.
+1. **Confirm scope and target.** Identify the project from `$ARGUMENTS`. For a new charter, confirm that initiating inputs (business case, stakeholder data, budget/timeline context) are available or explicitly provided; use AskUserQuestion if inputs are missing or ambiguous. For an update, confirm the existing charter path and the approved change request or update rationale. If any required input is missing, report the exact path and HALT. Track the remaining steps.
 2. **Apply methodology.** Reference the `project-management-methodology` skill for PMBoK standards and charter best practices throughout development.
 3. **Gather and analyze inputs.** Review business case, stakeholder information, strategic alignment, preliminary scope, high-level risks, and project sponsor commitment. For updates, assess change impact on scope, timeline, budget, resources, stakeholder roles, and success criteria.
 4. **Structure with the template.** Use `references/project-charter-template.md` for consistent formatting. For updates, apply tracked changes to affected sections and maintain version history.

@@ -1,6 +1,6 @@
 ---
 name: Testing Methodologies
-description: This skill should be used when the user asks about test design techniques (e.g. "equivalence partitioning", "boundary value analysis", "pairwise testing"), "explain QA best practices", "what testing standards to follow", or "which testing approach to use". It is the shared knowledge base the other QA skills consult; it explains principles and techniques but produces no deliverable. To create an actual plan, cases, execution report, or defect report, use create-test-plan, generate-test-cases, execute-testing, or report-defects.
+description: This skill should be used when the user asks about QA theory — test design techniques (equivalence partitioning, boundary value analysis, pairwise testing), QA best practices, testing standards, or which testing approach to use. It is the shared knowledge base the other QA skills consult; it explains principles and techniques but produces no deliverable. To create an actual plan, cases, execution report, or defect report, use create-test-plan, generate-test-cases, execute-testing, or report-defects.
 allowed-tools: [Read]
 authors:
     - Sergiy Kulanov <sergiy_kulanov@epam.com>

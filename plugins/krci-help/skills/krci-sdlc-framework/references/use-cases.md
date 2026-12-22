@@ -31,7 +31,7 @@ Implementation-only; assumes the EDP-Tekton repo.
 
 1. **krci-devops / devops** — `/krci-devops:add-task` for new Tekton tasks.
 2. **krci-devops / devops** — `/krci-devops:add-pipeline` to assemble Build and Review pipelines.
-3. **krci-devops / devops** — `/krci-devops:add-trigger` to wire VCS webhooks (GitHub/GitLab/Gerrit/BitBucket).
+3. **krci-devops / devops** — `/krci-devops:add-trigger` only to change a build or review trigger or to add a custom one. The existing triggers already serve new pipelines.
 4. **krci-general** — `/krci-general:review` then `/krci-general:commit`.
 
 Reference skills: `edp-tekton-standards`, `edp-tekton-triggers`.

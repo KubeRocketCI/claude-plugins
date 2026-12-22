@@ -1,6 +1,6 @@
 ---
 name: Create Pitch Deck
-description: This skill should be used when the user asks to "create a pitch deck", "build a presentation", "write investor slides", "make a sales presentation", "design a pitch", or "create a deck for stakeholders". Crafts a concise, high-impact 3-5 slide pitch deck using proven persuasion frameworks (Pain-Gains-Reveals, PAS, BAB, SCRAP) that transforms product features into an emotional story driving immediate audience action.
+description: This skill should be used when the user wants a new pitch deck or presentation that persuades investors, buyers, or stakeholders. Crafts a concise, high-impact 3-5 slide pitch deck using proven persuasion frameworks (Pain-Gains-Reveals, PAS, BAB, SCRAP) that transforms product features into an emotional story driving immediate audience action.
 argument-hint: <product-or-audience>
 allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion, TodoWrite]
 authors:

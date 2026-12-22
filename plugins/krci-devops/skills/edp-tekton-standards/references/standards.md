@@ -1,31 +1,29 @@
 # Pipeline Composition Patterns
 
-Reference for how tasks compose into pipelines and validation commands. For YAML structure, read existing pipeline/task files in the repository — they are the authoritative source.
+Existing files in the repository are the authoritative source for YAML structure.
 
 ## Build Pipeline Flow (Merged Commits)
 
 ```text
-init-values → get-version → get-cache
+<vcs>-build-start (fetch-repository, status, init-values) → get-version → get-cache
     ↓
-[Language Tasks: compile → test → sonar]
+[Language tasks: compile → test → sonar → build → push artifact]
     ↓
-push-artifact (Maven/npm/PyPI)
+container build → save-cache → git-tag → update-cbis
     ↓
-container-build (Kaniko) → save-cache → git-tag → update-cbis
-    ↓
-finally: report-status (JIRA, VCS)
+finally: report status to VCS (semver builds also update the CodebaseBranch)
 ```
 
 ## Review Pipeline Flow (PRs/MRs)
 
 ```text
-init → get-cache
+<vcs>-review-start (status, fetch-repository, init-values) → get-cache
     ↓
-[Language Tasks: compile → test → sonar]
+[Language tasks: compile → test → sonar]
     ↓
-docker-lint → helm-lint → save-cache
+dockerfile lint and build verification, helm-lint → save-cache
     ↓
-finally: set-review-status (success/failure to VCS)
+finally: report status or vote to VCS
 ```
 
 ## Key Differences
@@ -33,42 +31,35 @@ finally: set-review-status (success/failure to VCS)
 | Aspect | Build Pipeline | Review Pipeline |
 |--------|---------------|-----------------|
 | Trigger | Merge to branch | PR/MR creation or update |
-| Versioning | `get-version` sets release version | No versioning |
-| Artifact Push | Pushes to registry | No push (validation only) |
-| Container Build | Builds and pushes image | Skipped |
-| Git Operations | Creates tag, updates CodebaseBranch | No git modifications |
-| Status Reporting | JIRA ticket update | VCS status update |
+| Versioning | `get-version` task | None |
+| Artifact push | Pushes to registry | No push |
+| Container build | Builds and pushes image | Verifies the build, no push |
+| Git operations | Creates tag, updates CodebaseImageStream | None |
 
 ## Validation Commands
 
 ```bash
-# Helm chart lint
 helm lint charts/pipelines-library
-
-# Render templates to verify output
 helm template charts/pipelines-library | yq
-
-# YAML lint
-yamllint charts/pipelines-library/templates/
-
-# Run pytest tests
-pytest charts/pipelines-library/tests
+helm template charts/pipelines-library | yq 'select(.metadata.name == "<name>") | .kind'   # one result
+make helm-docs     # after values.yaml changes; CI fails on stale README
+make test-chart    # pytest chart tests
 ```
+
+Missing chart dependencies:
+
+```bash
+helm repo add epamedp https://epam.github.io/edp-helm-charts/stable
+helm dependency update charts/pipelines-library
+```
+
+Templates are Helm, not plain YAML: `yamllint` fails on them.
 
 ## Exploring Patterns in the Repo
 
-To learn the current YAML patterns, read existing files rather than relying on static examples:
-
 ```bash
-# See a complete build pipeline
 cat charts/pipelines-library/templates/pipelines/java/maven/github-build-default.yaml
-
-# See a complete review pipeline
 cat charts/pipelines-library/templates/pipelines/java/maven/github-review.yaml
-
-# See a complete task
 cat charts/pipelines-library/templates/tasks/maven.yaml
-
-# See task ordering in a pipeline
-grep -E "runAfter|taskRef" charts/pipelines-library/templates/pipelines/go/gin/github-build-default.yaml
+rg 'runAfter|taskRef' -A2 charts/pipelines-library/templates/pipelines/go/github-build-default.yaml
 ```

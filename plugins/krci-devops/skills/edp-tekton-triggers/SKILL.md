@@ -1,342 +1,113 @@
 ---
 name: KRCI EDP-Tekton Triggers
-description: This skill should be used whenever the user is configuring or troubleshooting webhook-to-pipeline automation in KubeRocketCI — EventListeners, TriggerBindings, TriggerTemplates, interceptor chains, CEL filters, and parameter flow, for GitHub, GitLab, Gerrit, or Bitbucket. It also covers the recurring failures: a webhook that fires but creates no PipelineRun, an EventListener returning 401, and the wrong pipeline being selected. For pipeline/task naming, onboarding, or Helm chart structure, defer to edp-tekton-standards. For GitLab CI components, defer to gitlab-ci-component-standards.
+description: This skill should be used whenever the user is configuring or troubleshooting webhook-to-pipeline automation in KubeRocketCI — EventListeners, TriggerBindings, TriggerTemplates, interceptor chains, CEL filters, and parameter flow, for GitHub, GitLab, Gerrit, or Bitbucket. It also covers the recurring failures — a webhook that fires but creates no PipelineRun, an EventListener returning 401, and the wrong pipeline being selected. For pipeline/task naming, onboarding, or Helm chart structure, defer to edp-tekton-standards. For GitLab CI components, defer to gitlab-ci-component-standards.
 authors:
     - Sergiy Kulanov <sergiy_kulanov@epam.com>
 ---
 
-# EDP-Tekton Triggers: Webhook-Driven CI/CD
+# EDP-Tekton Triggers
 
-Comprehensive guide to implementing Tekton Triggers for webhook-driven pipeline execution in the EDP-Tekton repository.
+Tekton Triggers in the EDP-Tekton repository (<https://github.com/epam/edp-tekton>) turn VCS events into PipelineRuns. Template paths below are relative to `charts/pipelines-library/`.
 
-## Purpose
+## What the Chart Ships
 
-Guide implementation of Tekton Triggers that respond to VCS webhooks (GitHub, GitLab, Gerrit, BitBucket) and automatically create PipelineRuns. Covers trigger architecture, interceptor chains, parameter extraction, and VCS-specific patterns.
+Each provider has one build and one review Trigger. They serve every codebase of that provider: the `edp` interceptor supplies the Pipeline name per CodebaseBranch.
 
-## Target Repository
+- A new Pipeline needs no new Trigger. Set its name in `CodebaseBranch.spec.pipelines.build` or `.review`. If a key is missing, codebase-operator writes `<vcs>-<build tool>-<framework>-<codebase type>-build-<versioning>` or `<vcs>-<build tool>-<framework>-<codebase type>-review`, with the codebase type cut to 3 characters.
+- To change which events run, or what a PipelineRun receives, edit the existing files. A second Trigger for the same event creates a second PipelineRun.
+- Add a Trigger only for an event that build and review do not cover. See Custom Triggers.
 
-**Repository**: <https://github.com/epam/edp-tekton>
-
-All trigger components must be created within the EDP-Tekton repository's trigger structure.
-
-**Repository Scale**: 41 trigger-related files organized by VCS provider (GitHub, GitLab, Gerrit, BitBucket) across build and review trigger types.
-
-## Trigger Architecture Overview
-
-### The Trigger Flow
+## Flow
 
 ```
-VCS Webhook → EventListener → Trigger (3 interceptors) → TriggerBinding → TriggerTemplate → PipelineRun
-                                    ↓
-                         [VCS Validation] → [CEL Filter] → [EDP Enrichment]
+VCS webhook → EventListener → Trigger (interceptor chain) → TriggerBinding → TriggerTemplate → PipelineRun
 ```
 
-### Component Responsibilities
+| Provider | VCS validation | Event filter | Enrichment | Details |
+|----------|----------------|--------------|------------|---------|
+| GitHub | `github` | `eventTypes`, then `cel` | `edp` | `references/vcs-github.md` |
+| GitLab | `gitlab` | `eventTypes`, then `cel` | `edp` | `references/vcs-gitlab.md` |
+| Gerrit | none | `cel` | `edp` | `references/vcs-gerrit.md` |
+| BitBucket | `bitbucket` | `eventTypes` | `edp` | `references/vcs-bitbucket.md` |
 
-**1. EventListener**
+`github`, `gitlab`, `bitbucket` and `cel` are `kind: ClusterInterceptor` from Tekton Triggers. `edp` is `kind: NamespacedInterceptor`: the chart installs it in the release namespace (`templates/interceptor/`), and it takes no `secretRef`.
 
-- HTTP endpoint that receives VCS webhook POST requests
-- Routes events to appropriate Triggers
-- Creates a Service (must be exposed via Route/Ingress)
-- Runs with `tekton` ServiceAccount
+## Files and Names
 
-**2. Trigger**
+Trigger files are in `templates/triggers/<vcs>/`, wrapped in `{{ if has "<vcs>" .Values.global.gitProviders }}`. `<type>` is `build` or `review`.
 
-- Matches webhook events using interceptors
-- Applies interceptor chain for validation, filtering, enrichment
-- References TriggerBinding and TriggerTemplate
-- Can have multiple Triggers per EventListener
+| Resource | File | `metadata.name` |
+|----------|------|-----------------|
+| Trigger | `trigger-<type>.yaml` | `<vcs>-<type>` |
+| TriggerBinding | `triggerbinding-<type>.yaml` | `<vcs>-binding-<type>` |
+| TriggerTemplate | `tt-<type>.yaml` | `<vcs>-<type>-template` |
 
-**3. Interceptor Chain** (3 stages):
+- `tt-security.yaml`, `tt-autotests.yaml` and the files in `triggers/cd/` and `triggers/security/` are TriggerTemplates without a Trigger. No webhook starts them.
+- EventListeners are not in the provider folders. `templates/resources/gitservers/eventlistener.yaml` renders one per entry in the `gitServers` value, and codebase-operator creates one for a GitServer without it. Names, hosts and conditions: `references/operations.md`.
 
-**Stage 1 - VCS Validation**:
+## Interceptor Chain
 
-- **GitHub**: ClusterInterceptor `github` (validates signature, parses payload)
-- **GitLab**: ClusterInterceptor `gitlab` (validates token, parses payload)
-- **Gerrit**: CEL only (no dedicated interceptor)
-- **BitBucket**: Custom ClusterInterceptor (validates webhook)
-
-**Stage 2 - CEL Filter** (Event Filtering):
-
-- Filters events based on conditions
-- Build triggers: Check for merged commits
-- Review triggers: Check for PR/MR open/update events
-- Comment triggers: Check for `/recheck`, `/ok-to-test` comments
-
-**Stage 3 - EDP Enrichment**:
-
-- Queries Kubernetes API for Codebase and CodebaseBranch resources
-- Matches webhook repository → Codebase (by `GitUrlPath`)
-- Matches git branch → CodebaseBranch (by `BranchName`)
-- Adds `extensions.*` parameters with metadata
-- **Timeout**: 3 seconds
-
-**4. TriggerBinding**
-
-- Extracts parameters from webhook payload (`body.*`)
-- Extracts parameters from EDP enrichment (`extensions.*`)
-- Passes parameters to TriggerTemplate
-
-**5. TriggerTemplate**
-
-- Scaffolds PipelineRun resource
-- Uses parameters from TriggerBinding
-- **Critical**: Uses DYNAMIC pipeline name from `extensions.pipelines.{type}`
-- Creates ephemeral workspace PVC
-- References VCS secret for git credentials
-
-## Repository Organization
-
-Triggers are organized by VCS provider:
-
-```
-charts/pipelines-library/templates/triggers/
-├── github/
-│   ├── eventlistener.yaml       # EventListener for GitHub
-│   ├── trigger-build.yaml       # Trigger for merged commits
-│   ├── trigger-review.yaml      # Trigger for PRs
-│   ├── triggerbinding-build.yaml
-│   ├── triggerbinding-review.yaml
-│   ├── tt-build.yaml            # TriggerTemplate for build
-│   └── tt-review.yaml           # TriggerTemplate for review
-├── gitlab/                       # Same structure for GitLab
-├── gerrit/                       # Same structure for Gerrit
-├── bitbucket/                    # Same structure for BitBucket
-├── cd/                           # Deployment triggers
-└── security/                     # Security scanning triggers
-```
-
-### Naming Conventions
-
-**EventListener**: `el-{provider}` (e.g., `el-github`, `el-gitlab`)
-
-**Trigger**: `{provider}-{type}` (e.g., `github-build`, `gitlab-review`)
-
-**TriggerBinding**: `{provider}-binding-{type}` (e.g., `github-binding-build`)
-
-**TriggerTemplate**: `{provider}-{type}-template` or `tt-{type}` (e.g., `github-build-template`, `tt-build`)
-
-## Interceptor Chain Details
-
-### Stage 1: VCS Validation Interceptor
-
-Validates webhook authenticity and parses VCS-specific payload.
-
-| Provider | Interceptor Type | Validation Method |
-|----------|-----------------|-------------------|
-| GitHub | ClusterInterceptor `github` | Signature validation (X-Hub-Signature) |
-| GitLab | ClusterInterceptor `gitlab` | Token validation (X-Gitlab-Token) |
-| Gerrit | CEL only | No validation (trusted network) |
-| BitBucket | Custom ClusterInterceptor | Basic auth or token |
-
-**Configuration Example (GitHub)**:
+GitHub build Trigger. Event types, filters and secrets of each provider are in its reference file.
 
 ```yaml
 interceptors:
   - ref:
-      name: github
+      name: "github"
+      kind: ClusterInterceptor
     params:
-      - name: secretRef
+      - name: "secretRef"
         value:
           secretName: ci-github
-          secretKey: token
-      - name: eventTypes
-        value: ["push", "pull_request"]
+          secretKey: secretString
+      - name: "eventTypes"
+        value: ["pull_request"]
+  - ref:
+      name: "cel"
+      kind: ClusterInterceptor
+    params:
+      - name: "filter"
+        value: "<expression from references/vcs-github.md>"
+  - ref:
+      name: "edp"
+      kind: NamespacedInterceptor
 ```
 
-### Stage 2: CEL Filter Interceptor
+### The `edp` Interceptor
 
-Filters webhook events based on conditions.
+1. Finds the Codebase whose `spec.gitUrlPath` equals the repository path (`/org/repo`, case-insensitive).
+2. For a comment event, stops unless the comment has `/recheck` or `/ok-to-test`.
+3. Finds the CodebaseBranch whose `spec.branchName` equals the target branch. If there is none, stops.
+4. Returns `extensions.*`: codebase, branch, Pipeline names, ServiceAccounts and PR data (`references/parameter-flow.md`).
 
-**Build Pipeline Filters** (merged commits only):
+Review Triggers pass it optional params, rendered by the `edp-tekton.reviewInterceptorParams` helper:
 
-| Provider | CEL Expression |
-|----------|----------------|
-| GitHub | `body.pull_request.merged == true` |
-| GitLab | `body.object_attributes.action == 'merge'` |
-| Gerrit | `body.type == 'change-merged'` |
-| BitBucket | `body.pullrequest.state == 'FULFILLED'` |
+- `cancelInProgress`, from `pipelines.cancelInProgress`: cancels older review runs of the same change. It finds them by the label `app.edp.epam.com/git-change-number`.
+- `queuedStatusReporting`, from `pipelines.queue.enabled`: posts a pending commit status. Not for Gerrit; its Trigger sets `cancelInProgress` directly.
 
-**Review Pipeline Filters** (PR/MR created/updated):
+## TriggerBinding and TriggerTemplate
 
-| Provider | CEL Expression |
-|----------|----------------|
-| GitHub | `body.action in ['opened', 'synchronize', 'reopened']` |
-| GitLab | `body.object_attributes.action in ['open', 'update', 'reopen']` |
-| Gerrit | `body.type == 'patchset-created'` |
-| BitBucket | `body.pullrequest.state in ['OPEN', 'MERGED']` |
+Copy the binding and template of the same provider and type, then change what is needed. Parameter names differ between the binding and the Pipeline: `references/parameter-flow.md` has the map.
 
-**Comment Retriggering**: GitHub, GitLab, and Gerrit support re-triggering via `/recheck` or `/ok-to-test` comments (BitBucket does not). See VCS reference files for CEL filter examples including comment patterns.
+- `pipelineRef.name` is `$(tt.params.pipelineName)`, bound to `extensions.pipelines.<type>`. A fixed name would run one Pipeline for all codebases of the provider.
+- `serviceAccountName` is `$(tt.params.serviceAccount)`, bound to `extensions.serviceAccounts.<type>`.
+- `generateName` is `<type>-$(tt.params.codebasebranch)-`.
+- Labels: `app.edp.epam.com/codebase`, `app.edp.epam.com/codebasebranch` and `app.edp.epam.com/pipelinetype`; in reviews also `app.edp.epam.com/git-change-number`. The portal and the interceptor find runs by them.
+- Workspaces: `shared-workspace` (a `volumeClaimTemplate` per run, size `tekton.workspaceSize`, `subPath: codebase`) and `ssh-creds` (secret name in the provider reference).
+- Keep the helper includes `edp-tekton.pipelineRunTimeouts` and, in reviews, `edp-tekton.reviewPipelineRunPending`.
 
-### Stage 3: EDP Enrichment Interceptor
+## Custom Triggers
 
-Enriches webhook payload with Codebase and CodebaseBranch metadata.
+For another event, or another comment command:
 
-**Interceptor Configuration**:
-
-```yaml
-- ref:
-    name: edp
-  params:
-    - name: secretRef
-      value:
-        secretName: edp-interceptor
-        secretKey: token
-```
-
-**Enrichment Process**:
-
-1. Extract repository URL from webhook payload
-2. Normalize to lowercase (e.g., `github.com/org/repo`)
-3. Query Kubernetes for Codebase CR matching `spec.gitUrlPath`
-4. Extract branch name from webhook
-5. Query Kubernetes for CodebaseBranch CR matching branch
-6. Return enriched `extensions.*` parameters
-
-**Extensions Parameters Added**:
-
-| Parameter | Source | Description |
-|-----------|--------|-------------|
-| `extensions.codebase` | Codebase CR | Codebase resource name |
-| `extensions.codebasebranch` | CodebaseBranch CR | CodebaseBranch resource name |
-| `extensions.pipelines.build` | CodebaseBranch.Spec | Build pipeline name (DYNAMIC) |
-| `extensions.pipelines.review` | CodebaseBranch.Spec | Review pipeline name (DYNAMIC) |
-| `extensions.pullRequest.number` | Normalized | PR/MR number (VCS-agnostic) |
-| `extensions.pullRequest.headRef` | Normalized | PR/MR source branch |
-| `extensions.pullRequest.headSha` | Normalized | PR/MR source commit SHA |
-
-**Critical**: Pipeline names are **DYNAMIC** and come from the CodebaseBranch CR, NOT hardcoded in TriggerTemplate.
-
-## TriggerBinding Patterns
-
-TriggerBindings extract parameters from two sources:
-
-1. **Webhook Body (`body.*`)** — VCS-specific payload fields (repository URL, branch, commit SHA, PR number). Each VCS has different paths for these fields.
-2. **EDP Extensions (`extensions.*`)** — EDP Interceptor-enriched Codebase metadata (codebase name, codebasebranch name, dynamic pipeline name, normalized PR data).
-
-The most critical parameter is `PIPELINE_NAME` from `extensions.pipelines.{build|review}` — this is what makes pipeline references dynamic rather than hardcoded.
-
-For complete parameter mappings and end-to-end flow examples, see **`references/parameter-flow.md`** (read when implementing or debugging bindings).
-
-For VCS-specific `body.*` field paths, see the provider reference file matching the user's VCS:
-
-- **`references/vcs-github.md`** — GitHub webhook paths, CEL filters, file layout
-- **`references/vcs-gitlab.md`** — GitLab MR webhook paths, CEL filters, file layout
-- **`references/vcs-gerrit.md`** — Gerrit SSH stream events, unique 2-stage chain
-- **`references/vcs-bitbucket.md`** — BitBucket webhook paths, ClusterInterceptor differences
-
-## TriggerTemplate Patterns
-
-TriggerTemplate scaffolds PipelineRun resources using parameters from TriggerBinding.
-
-### Template Structure
-
-**1. Metadata with Labels**:
-
-```yaml
-metadata:
-  generateName: $(tt.params.CODEBASE_NAME)-$(tt.params.PIPELINE_NAME)-
-  labels:
-    app.edp.epam.com/codebase: $(tt.params.CODEBASE_NAME)
-    app.edp.epam.com/codebasebranch: $(tt.params.CODEBASEBRANCH_NAME)
-    app.edp.epam.com/pipelinetype: build   # or review
-```
-
-Labels are critical for:
-
-- UI filtering and discovery
-- Resource organization
-- Metrics and monitoring
-
-**2. Dynamic Pipeline Reference**:
-
-```yaml
-spec:
-  pipelineRef:
-    name: $(tt.params.PIPELINE_NAME)    # From extensions.pipelines.{type}
-```
-
-**NEVER hardcode pipeline names**. Pipeline names come from CodebaseBranch.Spec.Pipelines.{type} and vary per codebase.
-
-Each PipelineRun gets an ephemeral PVC (`shared-workspace` via `volumeClaimTemplate`, size from `.Values.tekton.workspaceSize`) and git credentials from `ci-{{ .Values.vcs.provider }}` secret.
-
-**Build vs Review**: Build templates use `extensions.pipelines.build` with label `pipelinetype: build` (merged commits). Review templates use `extensions.pipelines.review` with label `pipelinetype: review` (PR/MR events). See VCS reference files for full YAML examples.
-
-## EventListener Configuration
-
-Each VCS provider has one EventListener named `el-{provider}` (e.g., `el-github`), running with the `tekton` ServiceAccount. The EventListener creates a Kubernetes Service that must be exposed externally (via Ingress, Route, or LoadBalancer). For webhook setup and deployment, see **`references/operations.md`**.
-
-## Critical Facts & Best Practices
-
-### Critical Facts
-
-1. **Pipeline Names are Dynamic**: NEVER hardcode pipeline names. Always use `$(tt.params.PIPELINE_NAME)` from `extensions.pipelines.{type}`.
-
-2. **Repository Must Match**: Webhook repository URL must match `Codebase.Spec.GitUrlPath` (normalized to lowercase).
-
-3. **Branch Must Exist**: Git branch must have a corresponding `CodebaseBranch` resource in the cluster.
-
-4. **Secret Required**: Each VCS provider needs a secret:
-   - `ci-github` - GitHub token
-   - `ci-gitlab` - GitLab token
-   - `ci-gerrit` - Gerrit credentials
-   - `ci-bitbucket` - BitBucket credentials
-
-5. **Timeout**: EDP Interceptor has a 3-second timeout for Codebase/CodebaseBranch lookup.
-
-6. **Workspace Isolation**: Each PipelineRun gets its own ephemeral PVC (not shared between runs).
-
-### Best Practices
-
-**1. Use Helm Templating**:
-
-```yaml
-{{ if has "github" .Values.global.gitProviders }}
-# Trigger resources
-{{ end }}
-```
-
-**2. Parameterize VCS Provider**:
-
-```yaml
-secretName: ci-{{ .Values.vcs.provider }}
-```
-
-**3. Add Feature Flags**:
-
-```yaml
-{{ if .Values.triggers.enabled }}
-# Trigger resources
-{{ end }}
-```
-
-**4. Include Logging**:
-
-- EventListener logs: `kubectl logs -l eventlistener=el-{vcs}`
-- Check interceptor errors in logs
-
-**5. Test Incrementally**:
-
-- Test webhook delivery (check EventListener logs)
-- Test interceptor chain (check for errors)
-- Test parameter extraction (check PipelineRun params)
-- Test pipeline execution (check PipelineRun status)
-
-For troubleshooting common issues (PipelineRun not created, wrong pipeline, 401/403 errors, enrichment failures) and complete parameter flow summary, see **`references/operations.md`**.
+- Register the Trigger with the label `app.edp.epam.com/gitServer: <GitServer name>`. codebase-operator sets a matching `labelSelector` on the EventListener `edp-<gitserver>`.
+- If the GitServer has `spec.webhookUrl`, the operator does not set the selector. Add a `triggerRef` to the EventListener instead (`eventlistener.yaml` for the chart). Do not use both: the Trigger fires twice.
+- Do not put the label on the build and review Triggers. The EventListener already lists them.
+- A comment command other than `/recheck` and `/ok-to-test`, or an event without PR, MR or change data (push, tag), must not use the `edp` interceptor, which stops or rejects it. Without `edp` there are no `extensions.*`: bind from `body.*` and set a fixed Pipeline name and ServiceAccount.
+- A GitHub comment Trigger needs a `cel` filter on `has(body.issue.pull_request)` and `body.comment.author_association`, as in the `edp-tekton.githubReviewCelFilter` helper. Without it, any commenter starts the run.
+- The platform webhook sends PR or MR events and comments, and push for GitHub. Other events need a dedicated EventListener and webhook: <https://docs.kuberocketci.io/docs/user-guide/customize-ci-triggers>.
 
 ## Reference Files
 
-Read the reference file matching the user's VCS provider when implementing or debugging triggers for that provider:
-
-- **`references/vcs-github.md`** — GitHub webhook body paths, CEL filters, file layout
-- **`references/vcs-gitlab.md`** — GitLab MR webhook paths, CEL filters, file layout
-- **`references/vcs-gerrit.md`** — Gerrit SSH events, 2-stage chain, gerrit-notify
-- **`references/vcs-bitbucket.md`** — BitBucket ClusterInterceptor, body paths, file layout
-
-Read when implementing or debugging parameter extraction:
-
-- **`references/parameter-flow.md`** — End-to-end parameter mapping from webhook to PipelineRun
-
-Read when setting up webhooks, troubleshooting failures, or deploying EventListeners:
-
-- **`references/operations.md`** — Webhook setup, troubleshooting, deployment commands
+- `references/vcs-<provider>.md`: event types, CEL filters, comment retrigger, `body.*` paths, secrets, webhook events. Read the one for the user's provider.
+- `references/parameter-flow.md`: `extensions.*` fields and the map from binding param to Pipeline param. Read before a change to a binding or template.
+- `references/operations.md`: EventListener resources, webhook setup, verification, troubleshooting.

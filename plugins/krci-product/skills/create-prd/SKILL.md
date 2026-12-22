@@ -1,6 +1,6 @@
 ---
 name: Create PRD
-description: This skill should be used when the user asks to "create a PRD", "write a product requirements document", "create product requirements", "update the PRD", "add requirements to the PRD", "revise the PRD", or "update product requirements". Creates and updates Product Requirements Documents with BR/NFR requirements, priority indicators, epic-level feature definitions, and measurable success metrics traceable to the project brief.
+description: This skill should be used when the user is writing or revising a product requirements document (PRD), including adding or changing its requirements. Creates and updates PRDs with BR/NFR requirements, priority indicators, epic-level feature definitions, and measurable success metrics traceable to the project brief.
 argument-hint: <product-or-feature>
 allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion, TodoWrite]
 authors:
@@ -13,7 +13,7 @@ Create or update a Product Requirements Document that aligns the team on what to
 
 ## Workflow
 
-1. **Confirm scope and references.** Identify the product or feature from `$ARGUMENTS`. For new PRDs, verify the project brief exists at `/docs/prd/project-brief.md` (or use AskUserQuestion to confirm an alternate path). For updates, verify `/docs/prd/prd.md` exists and use AskUserQuestion to confirm what specific changes are needed and why — get explicit approval before making any edits. If any required input file is missing, report the exact path and HALT. Use TodoWrite to track the remaining steps.
+1. **Confirm scope and references.** Identify the product or feature from `$ARGUMENTS`. For new PRDs, verify the project brief exists at `/docs/prd/project-brief.md` (or use AskUserQuestion to confirm an alternate path). For updates, verify `/docs/prd/prd.md` exists and use AskUserQuestion to confirm what specific changes are needed and why — get explicit approval before making any edits. If any required input file is missing, report the exact path and HALT. Track the remaining steps.
 2. **Consult the template.** Open `references/prd-template.md` and use it as the output skeleton. Apply the `product-frameworks` skill for methodology guidance (business and prioritization frameworks).
 3. **Discovery and requirements phase.** Extract the core problem and opportunity from the project brief. Conduct or synthesize user research, competitive analysis, and stakeholder requirements. Define Business Requirements (BR1, BR2…) and Non-Functional Requirements (NFR1, NFR2…), each with a P0/P1/P2 priority indicator.
 4. **Design and scope phase.** Define the solution direction (no implementation details), MVP scope, out-of-scope items, and external dependencies or constraints.

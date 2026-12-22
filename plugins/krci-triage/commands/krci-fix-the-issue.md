@@ -7,7 +7,7 @@ allowed-tools: [Read, Write, Edit, Bash, Grep, Glob, TodoWrite, AskUserQuestion,
 # Fix a KubeRocketCI issue from Jira — phased workflow
 
 Diagnose, reproduce, fix, and verify a Jira-tracked KRCI issue using two prerequisites: a
-**source workspace** and a running **try-kuberocketci testbed**. Use TodoWrite to track the
+**source workspace** and a running **try-kuberocketci testbed**. Track the
 phases. Stay on ONE issue.
 
 **Arguments** (`$ARGUMENTS`): `$1` = Jira issue key (required), `$2` = path to the krci
@@ -27,7 +27,7 @@ later, once Phase 2 reveals which repos/layers are involved.
 1. If `$1` (Jira key) is missing, ask for it via AskUserQuestion. Stop until you have it.
 2. Resolve the workspace (`$2`) and testbed (`$3`) per the skill's "Locate the workspace and
    testbed" section, using `$2`/`$3` as the given paths when present.
-3. Create the TodoWrite phase list.
+3. Create the phase list.
 
 ## Phase 1: Understand the ticket
 

@@ -2,56 +2,23 @@
 
 ## Discovering Supported Languages
 
-Rather than maintaining a static language list, explore the repository directly:
-
-```bash
-# See all supported languages and frameworks from values.yaml
-grep -A3 "deployableResources:" charts/pipelines-library/values.yaml
-
-# See the full language hierarchy in values.yaml
-# Look for the `deployableResources` section — it has a clear tree structure:
-#   java: {java17: true, java21: true, ...}
-#   go: {gin: true, ...}
-#   js: {npm: {react: true, ...}, pnpm: {...}}
-
-# See pipeline directories per language
-ls charts/pipelines-library/templates/pipelines/
-
-# See frameworks for a specific language
-ls charts/pipelines-library/templates/pipelines/java/
-```
+- Flags: the `pipelines.deployableResources` section of `charts/pipelines-library/values.yaml`. The tree is `<language>.<framework>`, with `js.<npm|pnpm>.<framework>`. Some entries are a single boolean (`docker`, `helm`).
+- Pipeline files: `ls charts/pipelines-library/templates/pipelines/` and one level below.
 
 ## Feature Flags
 
-All language pipelines are controlled by `deployableResources` in `charts/pipelines-library/values.yaml`. To enable/disable a language or framework:
+Set the flag to `true` or `false` in `values.yaml`, then `helm upgrade --install edp-tekton charts/pipelines-library`.
 
-1. Modify the relevant flag in `values.yaml` under `pipelines.deployableResources`
-2. Reinstall the Helm chart: `helm upgrade --install ...`
+## Adding a Language or Framework
 
-## Adding New Languages
+1. **Pipelines**: follow "Pipeline Onboarding" in SKILL.md. Reusable task sequences go to `templates/pipelines/_common_<language>.yaml`.
+2. **Task**, only if no existing task fits: `templates/tasks/<name>.yaml`. Read `maven.yaml` or `go.yaml` as reference.
+3. **Flags**: add the key under `pipelines.deployableResources`, then run `make helm-docs`.
+4. **Images**: add or extend the `edp-tekton.resourceMapping.<language>` helper in `templates/_helpers.tpl` when pipelines `range` over frameworks.
 
-To add support for a new language:
+Read a complete set for a similar language first:
 
-1. **Pipeline YAML files** in `charts/pipelines-library/templates/pipelines/`
-   - Create a directory: `pipelines/{language}/{framework}/`
-   - Build pipeline: `{vcs}-build-default.yaml` (for each VCS provider)
-   - Review pipeline: `{vcs}-review.yaml` (for each VCS provider)
-   - Common template: `_common_{language}.yaml` at `pipelines/` root (optional, for reusable task patterns)
-
-2. **Task YAML file** (if no existing task fits) in `charts/pipelines-library/templates/tasks/`
-   - File: `{language}.yaml`
-   - Follow the structure of existing tasks (e.g., read `maven.yaml` or `go.yaml` as reference)
-
-3. **values.yaml configuration**:
-   - Add to `pipelines.deployableResources.{language}`
-   - Add image mapping in `charts/pipelines-library/templates/_helpers.tpl` if needed
-
-4. **Use the onboarding script** to generate pipeline files (see main SKILL.md for commands)
-
-5. **Study an existing language** before creating new files — read a complete set for a similar language to understand the patterns:
-
-   ```bash
-   # Example: study Go pipelines as reference
-   ls charts/pipelines-library/templates/pipelines/go/
-   cat charts/pipelines-library/templates/pipelines/go/gin/github-build-default.yaml
-   ```
+```bash
+ls charts/pipelines-library/templates/pipelines/go/
+cat charts/pipelines-library/templates/pipelines/go/github-build-default.yaml
+```

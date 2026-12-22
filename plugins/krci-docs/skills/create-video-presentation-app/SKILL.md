@@ -1,6 +1,6 @@
 ---
 name: KRCI Video Presentation App Builder
-description: This skill should be used when the user asks to "build a presentation app for my video", "make a React slide deck for this video", "replace my PowerPoint with a React app", "update my video's app to the new steps", or "add a slide to my video app". Scaffolds or extends a single-purpose, keyboard-driven React slide deck used to record the theory segment of a KubeRocketCI overview video, in an established dark, animated visual style. For writing the narration script/slide breakdown itself, defer to create-video-scenario.
+description: This skill should be used when the user wants a React slide app for a video, including one that replaces PowerPoint slides, or changes to an existing video app such as new slides or updated steps. Scaffolds or extends a single-purpose, keyboard-driven React slide deck used to record the theory segment of a KubeRocketCI overview video, in an established dark, animated visual style. For writing the narration script/slide breakdown itself, defer to create-video-scenario.
 argument-hint: <scenario-file-or-topic>
 allowed-tools: [Read, Write, Edit, Grep, Glob, Bash, WebFetch, AskUserQuestion]
 authors:

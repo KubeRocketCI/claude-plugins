@@ -1,6 +1,6 @@
 ---
 name: Create Visual Identity
-description: This skill should be used when the user asks to "create visual identity", "define brand guidelines", "build a brand guide", "create a style guide", "establish brand standards", "define logo usage rules", or "create a design system". Produces comprehensive visual identity guidelines covering logo system, color palette, typography, imagery style, layout and grid system, brand applications, and brand voice that create consistent professional credibility across all marketing materials.
+description: This skill should be used when the user is defining or documenting a product's visual identity — brand guidelines or style guide, logo usage rules, or a design system. Produces comprehensive visual identity guidelines covering logo system, color palette, typography, imagery style, layout and grid system, brand applications, and brand voice that create consistent professional credibility across all marketing materials.
 argument-hint: <product-or-brand>
 allowed-tools: [Read, Write, Edit, Grep, Glob, TodoWrite]
 authors:
@@ -13,7 +13,7 @@ Produce comprehensive visual identity and brand guidelines that establish a cons
 
 ## Workflow
 
-1. **Confirm scope and target.** Identify the product or brand from `$ARGUMENTS`. Confirm the marketing brief at `/docs/marketing/marketing-brief.md` for brand positioning and audience research. Confirm the output path (`/docs/marketing/visual-identity.md`). If any referenced input is missing, report the exact path and HALT. Use TodoWrite to track the remaining steps.
+1. **Confirm scope and target.** Identify the product or brand from `$ARGUMENTS`. Confirm the marketing brief at `/docs/marketing/marketing-brief.md` for brand positioning and audience research. Confirm the output path (`/docs/marketing/visual-identity.md`). If any referenced input is missing, report the exact path and HALT. Track the remaining steps.
 2. **Brand analysis phase.** Extract brand personality and values from the Marketing Brief. Study target audience visual preferences and current design trends. Identify visual differentiation opportunities in the competitive landscape. Define the desired emotional responses to the visual identity.
 3. **Visual system design phase.** Develop a scalable logo system with versatile applications. Select color palettes that support brand positioning and audience appeal, including psychological rationale. Choose font families that enhance readability and brand personality. Define photography, illustration, and graphic treatment approaches.
 4. **Application design phase.** Create flexible grid systems for various material formats. Develop presentation, document, and digital asset template specifications. Design supporting iconography guidelines. Establish decorative elements and visual motifs for brand consistency.

@@ -77,6 +77,8 @@ init-values (prepare)
 
 **Parallel test-stage jobs** (all with `needs: []`): test, lint, type-check, helm-docs, helm-lint, dockerfile-lint.
 
+The diagram omits `dockerbuild-verify` (`needs: [init-values, build, sonar, dockerfile-lint]`) and `package-publish` (`needs: [init-values, build]`). The job tables in `references/component-structure.md` list the `needs:` of every job.
+
 For detailed stage architecture, DAG diagrams, and job-level `needs`/`dependencies` specifications, see **`references/pipeline-stages.md`** (read when modifying job dependencies or debugging pipeline execution order).
 
 ## Template Anatomy
@@ -97,7 +99,7 @@ For detailed stage architecture, DAG diagrams, and job-level `needs`/`dependenci
 - `.dockerfile-lint-job` — Hadolint Dockerfile validation
 - `.buildkit-base` — Docker BuildKit base for container builds
 
-**2. `templates/review.yml`** — MR pipeline (10 jobs):
+**2. `templates/review.yml`** — MR pipeline:
 
 - `init-values` → produces `branch.env` dotenv (BRANCH_NAME, PROJECT_NAME, MR_IID, SOURCE_BRANCH, TARGET_BRANCH)
 - `test`, `build`, `lint`, `type-check` — Extend common templates
@@ -105,7 +107,7 @@ For detailed stage architecture, DAG diagrams, and job-level `needs`/`dependenci
 - `sonar` — PR analysis with `-Dsonar.pullrequest.*` parameters
 - `dockerbuild-verify` — BuildKit build with `push=false`
 
-**3. `templates/build.yml`** — Main branch pipeline (12 jobs):
+**3. `templates/build.yml`** — Main branch pipeline:
 
 - `init-values` → produces `build.env` dotenv (BUILD_VERSION, BUILD_NUMBER, BUILD_DATE, VCS_TAG, IMAGE_TAG)
 - Same test/build/lint/sonar jobs as review
@@ -259,7 +261,7 @@ For detailed publishing workflow and versioning, see **`references/publishing-ca
 ### Post-Creation Checklist
 
 - 7-stage architecture followed
-- Mandatory dependency chain preserved (init-values → test → build → sonar → buildkit-build → git-tag)
+- Job `needs:` match the job tables in `references/component-structure.md`
 - `needs:` vs `dependencies:` used correctly
 - `create-release` job present in root `.gitlab-ci.yml`
 - README.md documents all inputs

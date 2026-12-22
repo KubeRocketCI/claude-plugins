@@ -45,7 +45,7 @@ Each plugin lives at `plugins/<name>/` and must have `.claude-plugin/plugin.json
 
 **Commands** (`commands/*.md`): Frontmatter defines `description`, `argument-hint`, `allowed-tools`. Body contains workflow instructions written FOR Claude (not for the user). Use `$ARGUMENTS` to reference user input. Keep `allowed-tools` minimal.
 
-**Skills** (`skills/<name>/SKILL.md`): Frontmatter defines `name`, `description` (with trigger phrases). Body contains lean knowledge (1500-2000 words). Use `references/` subdirectory for detailed content and `examples/` for code samples.
+**Skills** (`skills/<name>/SKILL.md`): Frontmatter defines `name`, `description` (house pattern: see Key Patterns). Body contains lean knowledge (1500-2000 words). Use `references/` subdirectory for detailed content and `examples/` for code samples.
 
 **Mods** (`hooks/hooks.json` → `modules`, `hooks/register.ts`): TypeScript event handlers that run inside Claude Code (v2.1.287+). Switches and values come from `userConfig` in `plugin.json`, read as `register(on, options)`. `$.state` values are declared in `types/index.d.ts`, named by `types` in `plugin.json`. `$` may only be passed to functions declared at the top level of the module; `claude plugin validate` rejects anything else. Tests live in `tests/*.test.ts`. Default a mod that blocks or rewrites Claude's actions to off, and say in the README and the relevant command or skill how to turn it on.
 

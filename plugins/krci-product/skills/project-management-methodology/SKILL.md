@@ -1,6 +1,6 @@
 ---
 name: Project Management Methodology
-description: This skill should be used when the user asks about "project management methodology", "PMBoK principles", "PM best practices", "which PM technique to use", "project lifecycle phases", or "risk management framework". It is also the shared reference invoked explicitly by the other skills in this plugin (project-charter, scope-of-work, project-plan, risk-register, status-report) to select appropriate techniques and apply consistent standards. Provides the core PMBoK 7th Edition principles and process framework applied across all project management deliverables.
+description: This skill should be used when the user asks about project management methodology — PMBoK principles, PM best practices, technique selection, project lifecycle phases, or risk management frameworks. It is also the shared reference invoked explicitly by the other skills in this plugin (project-charter, scope-of-work, project-plan, risk-register, status-report) to select appropriate techniques and apply consistent standards. Provides the core PMBoK 7th Edition principles and process framework applied across all project management deliverables.
 allowed-tools: [Read]
 authors:
     - Sergiy Kulanov <sergiy_kulanov@epam.com>

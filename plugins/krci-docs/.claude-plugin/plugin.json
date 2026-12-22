@@ -1,6 +1,6 @@
 {
   "name": "krci-docs",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "KubeRocketCI Technical Writer plugin - documentation/presentation review and narrated overview video production (scenario + React presentation app)",
   "author": {
     "name": "KubeRocketCI Team",

@@ -2,7 +2,7 @@
 name: technical-writer
 description: |
   Use this agent for technical writing consultation and for reviewing or improving documentation pages and PowerPoint presentations within KubeRocketCI, as well as producing overview-video artifacts (narration scenarios and the React slide-deck app). Applies the Microsoft Writing Style Guide and project documentation standards.
-tools: [Read, Write, Edit, Grep, Glob, Bash, WebFetch, AskUserQuestion, TodoWrite]
+tools: [Read, Write, Edit, Grep, Glob, Bash, Skill, WebFetch, AskUserQuestion, TodoWrite]
 model: inherit
 color: cyan
 authors:

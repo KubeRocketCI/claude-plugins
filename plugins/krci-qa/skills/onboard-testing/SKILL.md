@@ -1,6 +1,6 @@
 ---
 name: Onboard Testing
-description: This skill should be used when `.feature` files already exist but there is no testing README — "onboard existing tests", "set up testing for an existing Gherkin suite", "generate a README from our existing suite", "analyze our existing BDD suite", or "import or migrate a Gherkin suite". Scans the suite, infers structure, tags, and conventions, and writes a populated testing README without prompting. If no `.feature` files exist yet, use setup-testing; if a testing README already exists, use edit-testing-settings.
+description: This skill should be used when `.feature` files already exist but there is no testing README — onboarding, analyzing, importing, or migrating an existing Gherkin/BDD suite, or setting up testing around it. Scans the suite, infers structure, tags, and conventions, and writes a populated testing README without prompting. If no `.feature` files exist yet, use setup-testing; if a testing README already exists, use edit-testing-settings.
 allowed-tools: [Read, Write, Edit, Grep, Glob, Bash]
 authors:
     - Sergiy Kulanov <sergiy_kulanov@epam.com>

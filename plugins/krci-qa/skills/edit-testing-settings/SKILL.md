@@ -1,6 +1,6 @@
 ---
 name: Edit Testing Settings
-description: This skill should be used when a testing README already exists and needs changes — "update the testing README", "change the test tags", "adjust testing conventions", "modify the tagging strategy", or "add a section to the testing README". Interactively edits README sections with a backup and per-section confirmation. If there is no testing README yet, use onboard-testing (when `.feature` files exist) or setup-testing (when starting fresh).
+description: This skill should be used when a testing README already exists and needs changes — to its test tags, tagging strategy, testing conventions, or sections. Interactively edits README sections with a backup and per-section confirmation. If there is no testing README yet, use onboard-testing (when `.feature` files exist) or setup-testing (when starting fresh).
 allowed-tools: [Read, Write, Edit, Grep, Glob, Bash]
 authors:
     - Sergiy Kulanov <sergiy_kulanov@epam.com>

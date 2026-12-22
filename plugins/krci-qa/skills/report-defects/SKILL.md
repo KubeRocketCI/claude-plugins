@@ -1,6 +1,6 @@
 ---
 name: Report Defects
-description: This skill should be used when the user asks to "report a defect", "log a bug", "write a bug report", "classify defect severity and priority", or "assess defect impact". Produces structured defect reports — reproduction steps, severity/priority, impact analysis, and release-readiness recommendation — one per defect. For the overall pass/fail run summary use execute-testing.
+description: This skill should be used when the user needs a defect or bug report written or logged, or a defect's severity, priority, or impact assessed. Produces structured defect reports — reproduction steps, severity/priority, impact analysis, and release-readiness recommendation — one per defect. For the overall pass/fail run summary use execute-testing.
 argument-hint: <defect-or-scope>
 allowed-tools: [Read, Write, Edit, Grep, Glob]
 authors:
