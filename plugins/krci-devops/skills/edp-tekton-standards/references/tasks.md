@@ -14,29 +14,6 @@ charts/pipelines-library/templates/tasks/
 └── gitops/                   # GitOps tasks
 ```
 
-## Task Structure
-
-```yaml
-{{ if .Values.pipelines.deployableResources.tasks }}   # Feature flag wrapper
-apiVersion: tekton.dev/v1
-kind: Task
-metadata:
-  name: <task-name>
-spec:
-  workspaces:
-    - name: source
-  params:
-    - name: PARAM_NAME
-      type: string
-      default: "value"
-  steps:
-    - name: step-name
-      image: <container-image>
-      script: |
-        ...
-{{ end }}
-```
-
 ## Exploration Commands
 
 ```bash
@@ -49,14 +26,3 @@ helm template charts/pipelines-library | yq 'select(.kind == "Task" and .metadat
 # Pipelines that use a task
 rg -A2 'taskRef' charts/pipelines-library/templates/pipelines/java/maven/
 ```
-
-## Task Areas
-
-| Area | Files |
-|------|-------|
-| Language build and test | `maven`, `gradle`, `npm`, `go`, `python`, `dotnet`, `ansible`, `edp-*` |
-| Quality and security | `sonar/`, `helm-lint`, `hadolint`, `gitops/yaml-lint`, `image-scan*`, `trivy-scan`, `security` |
-| VCS and status | `git-clone`, `git-cli`, `*-set-status`, `gitlab-set-label`, `gerrit-ssh-cmd` |
-| Build and deploy | `kaniko`, `buildkit`, `helm-push`, `cd/`, `update-cbis`, `promote-images` |
-| Infrastructure and utility | `terraform`, `get-cache`, `save-cache`, `getversion/`, `ecr-to-docker` |
-| Specialized | `init-values`, `check-helm-chart-name`, `commit-validate`, `autotests/` |

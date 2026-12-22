@@ -6,7 +6,7 @@ allowed-tools: [Bash, AskUserQuestion]
 
 Provision a KubeRocketCI development workspace by cloning the **krci-workspace** meta-repo — the single source of truth for the KRCI component set — and running its bootstrap script, which clones component repositories into `sources/`.
 
-Do NOT hardcode the repository list, the group names, or the number of components anywhere in this flow: the manifest lives in `krci-workspace/repos.yaml` and groups can be added or renamed there at any time. Always **discover** the current options at runtime (Step 3) and build the selection prompt from what you find. Your job is to orchestrate clone + bootstrap, then orient the user.
+Do NOT hardcode the repository list, the group names, or the number of components anywhere in this flow: the manifest lives in `krci-workspace/repos.yaml` and groups can be added or renamed there at any time. Always **discover** the current options at runtime (Step 3).
 
 ## Step 1: Choose the target location
 
@@ -30,11 +30,11 @@ cd krci-workspace
 ./bootstrap.sh --list
 ```
 
-The output has `DIR`, `GROUP`, and `DESCRIPTION` columns. Derive the **distinct group names** (and roughly how many repos each holds) from the `GROUP` column — these drive the next step. Don't assume any particular set of groups; use exactly what `--list` reports.
+The output has `DIR`, `GROUP`, and `DESCRIPTION` columns. Derive the **distinct group names** (and roughly how many repos each holds) from the `GROUP` column.
 
 ## Step 4: Propose a scope (default: everything)
 
-Use AskUserQuestion to let the user pick what to clone. Cloning everything is the right default for most feature work — a cross-repo workspace is the whole point — so make "All components" the recommended first option and lean toward it. Build the option list dynamically from Step 3:
+Use AskUserQuestion to let the user pick what to clone. Build the option list dynamically from Step 3:
 
 - **Question** (multiSelect: true): "Which components should I clone into the workspace?"
 - **Option 1 (recommended):** "All components" — clone the entire manifest.
@@ -51,8 +51,6 @@ Map the choice to a bootstrap invocation. The script is idempotent (existing rep
 ./bootstrap.sh --group <group>      # run once per selected group
 ./bootstrap.sh <repo1> <repo2> ...  # specific repos by name (manual escape hatch)
 ```
-
-For a multi-group selection, run `./bootstrap.sh --group <group>` once for each chosen group.
 
 ## Step 6: Keep components current (optional)
 

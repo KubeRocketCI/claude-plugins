@@ -81,20 +81,20 @@ TWO KIND PLUGIN:
 - AGENT: product-owner → epic, story.
 - AGENT: project-manager → charter, SOW, plan, risk, status (PMBoK).
 - AGENT: product-marketing-manager → pitch deck, launch, sales, demo, visual identity.
-- SKILL: create-prd, project-brief, manage-epic, manage-story, project-charter, scope-of-work, project-plan, risk-register, status-report, create-pitch-deck, create-launch-materials, create-sales-enablement, create-demo-script, create-marketing-brief, create-visual-identity, validate-product-requirements, product-frameworks, project-management-methodology.
+- SKILL: create-prd, project-brief, manage-epic, manage-story, project-charter, scope-of-work, project-plan, risk-register, status-report, create-pitch-deck, create-launch-materials, create-sales-enablement, create-demo-script, create-marketing-brief, create-visual-identity, validate-product-requirements.
 - USE WHEN: you start product. you write requirement. you plan project. you go to market.
 
 **krci-ba — QUESTION ASKER**
 
 - AGENT: business-analyst. gather requirement. map journey. write business rule. BR/NFR.
-- SKILL: gather-requirements, analyze-processes, document-business-rules, map-user-journeys, business-analysis-methodologies.
+- SKILL: gather-requirements, analyze-processes, document-business-rules, map-user-journeys.
 - USE WHEN: requirement fuzzy. process need fix. need BR/NFR before epic.
 
 **krci-qa — BUG CATCHER (2 chief)**
 
 - AGENT: qa-engineer → test plan, manual test case, run test, report defect.
 - AGENT: automation-qa-engineer → Gherkin .feature, BDD auto test, testing workspace.
-- SKILL: create-test-plan, generate-test-cases, generate-auto-test-cases, execute-testing, report-defects, setup-testing, onboard-testing, edit-testing-settings, testing-methodologies.
+- SKILL: create-test-plan, generate-test-cases, generate-auto-test-cases, execute-testing, report-defects, setup-testing, onboard-testing, edit-testing-settings.
 - USE WHEN: you test thing. you write test case. you find bug. you automate test.
 
 ## META PLUGIN

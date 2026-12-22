@@ -16,9 +16,7 @@ operator upgrading an existing cluster.
 ## The Rule That Governs Everything
 
 **Never state a values key, annotation, path, version, command or CRD field that is not visible in
-real code at a real git ref.** "Not found" is a valid, valuable answer; a confident guess is a defect
-that ships to operators. Derive content by reading diffs, not commit subjects — subjects both
-overstate and understate.
+real code at a real git ref.** "Not found" is a valid answer. Derive content from diffs, not commit subjects.
 
 ## Inputs
 
@@ -44,8 +42,7 @@ no-doc-impact with a reason. Track it.
 ### Phase 2 — Analyse each ticket
 
 For a small release, work through the map directly. For a large one (20+ tickets), parallelise with
-the Agent tool using **one agent per Jira ticket**, because each ticket is independently analysable
-and the reading is the slow part.
+the Agent tool using **one agent per Jira ticket**.
 
 Each analysis, however it runs, must:
 
@@ -62,9 +59,8 @@ Each analysis, however it runs, must:
    - Does it make any existing sentence in the docs false?
 
    If none apply — pure refactor, CI plumbing, test-only change — record no-doc-impact with the
-   **specific** reason, not a generic "internal change". When genuinely unsure, classify as
-   user-facing and let the adversarial pass downgrade it: a false positive costs one verification
-   pass, a false negative ships a release with missing docs.
+   **specific** reason, not a generic "internal change". When unsure, classify as
+   user-facing; the adversarial pass may downgrade it.
 5. Search `krci-docs` for pages already covering the area, and quote existing text the change makes
    **wrong** — stale docs harm as much as missing docs.
 
@@ -79,9 +75,6 @@ reconcile the finished set against the Phase 1 map by count — tickets drop sil
 
 Create `docs/operator-guide/upgrade/upgrade-krci-<X.Y>.md`. Read the previous release's guide first
 and match it exactly. Format and ordering rules: `references/upgrade-guide-format.md`.
-
-Order steps by what an operator must do first, breaking changes early. End with the `helm upgrade`
-step and a post-upgrade verification step.
 
 ### Phase 4 — Update affected pages
 
@@ -99,10 +92,9 @@ new configuration — new hardened defaults apply automatically — so this is u
 
 ### Phase 6 — Cut the version snapshot
 
-Run **after** all content is final, following `references/versioning.md` exactly — it is five
-sub-steps, not one command.
+Run **after** all content is final, following `references/versioning.md`.
 
-One of them, retiring the oldest doc version, is **destructive**: it requires explicit user approval,
+One of its steps, retiring the oldest doc version, is **destructive**: it requires explicit user approval,
 never inference from what a previous release did.
 
 ### Phase 7 — Validate
@@ -118,24 +110,4 @@ all five is the release's definition of done.
 
 State plainly what was documented, what was recorded as no-doc-impact and why, anything that could
 not be grounded in code, and any placeholder left behind (for example a release-schedule date that is
-not yet decided). Do not describe partial work as complete.
-
-## Success Criteria
-
-- Every ticket from the Phase 1 map has a verdict, each no-doc-impact one with a specific reason.
-- Every values key, annotation and version in the docs matches real code at the release refs.
-- `scripts/validate-docs-release.sh` passes every check — snapshot sync, stale pins, spell-check,
-  typecheck and build.
-- Install guides reference the new version.
-- Breaking changes appear early in the upgrade guide and in its breaking-changes summary.
-
-## Resources
-
-- **`scripts/validate-docs-release.sh`** — the full validation sequence; single source of truth for
-  what "done" means.
-- **`references/versioning.md`** — docs versioning procedure, `versions.json` semantics, the
-  snapshot sync rule, install-guide pin locations, values.yaml line-anchor drift.
-- **`references/upgrade-guide-format.md`** — step heading format, classifications, ordering,
-  required first and last steps, admonition style.
-- **`../../references/release-sources.md`** — workspace, component ranges, docs links, noise
-  (shared).
+not yet decided).

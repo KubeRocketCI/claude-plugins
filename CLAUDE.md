@@ -51,7 +51,7 @@ Each plugin lives at `plugins/<name>/` and must have `.claude-plugin/plugin.json
 
 **Scripts** (`scripts/*.sh`): Standalone bash utilities. Reference from commands via `${CLAUDE_PLUGIN_ROOT}/scripts/`.
 
-**References** (`references/*.md`): Shared knowledge files that are not auto-discovered components. Used either inside a skill (`skills/<name>/references/`) or at the plugin root when both a command and an agent consume them (e.g. `krci-godev/references/` is read by the `/krci-godev:review-code` command and the `go-dev` agent). Reference from commands/agents via `${CLAUDE_PLUGIN_ROOT}/references/`.
+**References** (`references/*.md`): Shared knowledge files that are not auto-discovered components. Used either inside a skill (`skills/<name>/references/`) or at the plugin root when several components consume them (e.g. `krci-release/references/release-sources.md` is read by the `release-train`, `release-docs` and `write-release-notes` skills). Reference from commands/agents via `${CLAUDE_PLUGIN_ROOT}/references/`.
 
 Small, purely procedural skills may be self-contained (no `references/` subdirectory); larger skills should keep a lean SKILL.md and push depth into `references/`.
 

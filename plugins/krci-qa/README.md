@@ -17,7 +17,6 @@ KubeRocketCI QA agents covering manual and automation quality assurance. The age
 - **generate-test-cases** — Generate detailed manual test cases and scenarios
 - **execute-testing** — Execute testing procedures and produce a test report
 - **report-defects** — Create defect reports and quality assessments
-- **testing-methodologies** — Shared testing methodologies, standards, and strategy reference
 
 ### Test Automation
 

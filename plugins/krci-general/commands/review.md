@@ -6,8 +6,6 @@ allowed-tools: [Bash, Read, Edit, Grep, Glob, Agent]
 
 # Code Review
 
-Launch the **code-reviewer** agent to review code changes.
-
 ## Determine Review Scope
 
 If `$ARGUMENTS` is provided, use it as the review scope (file path, directory, or git ref range).

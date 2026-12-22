@@ -63,10 +63,6 @@ Check in this order:
 3. **Error in the EventListener log**: an interceptor, binding or template did not resolve, or the PipelineRun was rejected.
 4. **PipelineRun exists but does not start**: with `pipelines.queue.pendingPipelineRun: true` a review run stays `Pending` until a PipelineRunQueue starts it.
 
-### Signature Validation Fails
-
-The Trigger reads `ci-<provider>`. The webhook is signed with the secret in `GitServer.spec.nameSshKeySecret`. The two must hold the same `secretString`. They can differ when a GitServer uses another secret name, for example a second GitServer of the same provider.
-
 ### 401 or 403 on Delivery
 
 The EventListener does not return these for a bad signature. Check the Ingress, gateway or proxy in front of it.

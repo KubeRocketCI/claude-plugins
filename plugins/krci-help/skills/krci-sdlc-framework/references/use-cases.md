@@ -1,12 +1,10 @@
 # KRCI Runnable Pipelines & Use-Cases
 
-Each use-case is an ordered chain of plugins/agents to invoke for a common end-to-end goal. Give the user the chain, note the handoffs, and remind them of upstream dependencies (see `pipeline.md`). They do not have to run every step — point them to the stage that matches where they actually are.
+Give the user the chain and remind them of upstream dependencies (see `pipeline.md`). They do not have to run every step — point them to the stage that matches where they actually are.
 
 ---
 
 ## 1. Idea → shipped feature (full SDLC)
-
-The canonical end-to-end pipeline.
 
 1. **krci-product / product-manager** — write the Project Brief, then the PRD (`create-prd`, `project-brief`). Gate: brief approved before PRD; PRD approved before epics.
 2. **krci-ba / business-analyst** — refine requirements into BR/NFR, map journeys, document business rules (`gather-requirements`, `map-user-journeys`).
@@ -77,21 +75,3 @@ When the PRD exists but requirements are weak or the backlog is unclear.
 1. **krci-ba / business-analyst** — `gather-requirements` (BR/NFR with acceptance criteria), `analyze-processes`, `document-business-rules`, `map-user-journeys`.
 2. **krci-product / product-manager** — `validate-product-requirements` to pressure-test problem statements and metrics.
 3. **krci-product / product-owner** — re-cut Epics/Stories from the refined requirements.
-
----
-
-## Picking the entry point
-
-Most users join mid-pipeline. Match their words to a stage:
-
-- "idea", "should we build" → product-manager (brief)
-- "requirements", "what exactly" → business-analyst, then PRD
-- "backlog", "epic", "story" → product-owner
-- "design", "architecture", "which repos" → architect
-- "implement", "code it" → go-dev / devops by surface
-- "test", "QA", "defects" → krci-qa
-- "docs", "slides" → technical-writer
-- "launch", "pitch", "sales" → product-marketing-manager
-- "review my code", "commit" → krci-general
-- "get the repos", "set up workspace", "clone all the source" → krci-triage (`/krci-triage:bootstrap-workspace`)
-- "which plugin?", "how does this all fit" → advisor (you)

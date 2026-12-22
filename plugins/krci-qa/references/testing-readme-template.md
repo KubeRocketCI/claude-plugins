@@ -2,7 +2,6 @@
 
 <instructions>
 This template is the single source of truth for the testing README.
-KEEP IN SYNC: an identical copy lives in the sibling skill (setup-testing and onboard-testing each have one); edit both together.
 Replace all {{placeholder}} tokens with values collected during setup, or inferred during onboarding.
 Remove every <instructions>...</instructions> block from the final output.
 All paths are relative to the features directory, which is auto-detected (e.g. `src/main/resources/features/`, `features/`, or `tests/features/`). This README lives at the root of that directory.
@@ -63,20 +62,7 @@ Core tag families (generic; use only those that apply):
 - Non-functional: `@Performance`, `@Security`, `@Accessibility`, `@Compatibility`
 - Lifecycle/maintenance: `@Cleanup`, `@DataSetup`, `@Migration`, `@Flaky`
 
-<instructions>
-Many suites use composite tags that concatenate grouping dimensions with a suite scope, e.g.
-`@{{Dim1Pascal}}{{Dim2Pascal}}{{Suite}}` (such as `@TektonGerritUI`, `@TektonBitbucketShortRegression`).
-During onboarding, detect the dominant composite pattern from existing tags and document it here as the
-PRIMARY taxonomy; do not demote it to generic families. List the real top tags with counts.
-</instructions>
-
 Composite/suite tags (project-specific): {{composite_tag_pattern}}
-
-Tag scoping rules:
-
-- Tags above Feature apply to all scenarios
-- Tags above a Scenario/Scenario Outline apply to that scenario
-- Tags directly above an Examples block apply only to that Examples table
 
 Recommended usage:
 

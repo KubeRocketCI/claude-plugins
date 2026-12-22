@@ -97,7 +97,7 @@ The agent will:
 4. Generate review pipeline: `gitlab-python-fastapi-app-review`
 5. Verify that the chart renders and its tests pass
 
-An existing language or build tool gets files in the layout of its closest framework. A new one starts from the onboarding script.
+The files follow the layout of the closest existing framework.
 
 ### Change or Add a Trigger
 
@@ -152,7 +152,6 @@ The plugin enforces:
 - Tekton best practices (pipelines, tasks, triggers)
 - Helm chart structure and organization
 - Repository file organization
-- Onboarding script conventions
 - Metadata and labeling standards
 - Feature flag patterns
 

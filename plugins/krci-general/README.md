@@ -26,7 +26,7 @@ This Claude Code plugin consolidates general-purpose development utilities used 
 - Purges and applies the comment and fragile-state fixes directly, then runs the project's lint and test gates; bugs and behaviour changes are reported for the user to decide
 - Reviews unstaged changes by default, or specific files/scope
 - Produces unified report grouped by severity (Critical vs Important)
-- Used standalone via `/krci-general:review` or automatically by lead agent commands (implement-feature, fix-issue, etc.)
+- Used standalone via `/krci-general:review` or by the quality-review steps of other plugins' commands
 
 ## Installation
 

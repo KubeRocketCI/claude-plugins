@@ -15,7 +15,6 @@ This Claude Code plugin provides a Senior Business Analyst agent that bridges bu
 | **analyze-processes** | Skill | Map current-state processes and design optimized future state |
 | **document-business-rules** | Skill | Capture business rules with conditions, actions, and exceptions |
 | **map-user-journeys** | Skill | Build user journey maps with touchpoints, emotions, and pain points |
-| **business-analysis-methodologies** | Skill | Core BA principles applied across all deliverables |
 
 ## SDLC Context
 

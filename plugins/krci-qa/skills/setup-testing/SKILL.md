@@ -8,18 +8,11 @@ authors:
 
 # Setup Testing
 
-Run an interactive first-run wizard to initialize a Gherkin testing workspace: collect configuration choices, get approval of the plan, create the directory structure, and generate the testing README from the template using the approved selections.
-
-Throughout this skill, "features directory" means the auto-detected or user-chosen root that holds `.feature` files. The testing README (single source of truth) lives at the root of that directory as `<features-dir>/README.md`.
-
-## When to Use
-
-- Fresh project with no `.feature` files and no testing README.
-- Reconfiguring testing strategy, structure, or tagging conventions from scratch.
-
-If `.feature` files already exist but no README, prefer `onboard-testing` (non-interactive analysis). If both exist, prefer `edit-testing-settings`.
+"Features directory" is the auto-detected or user-chosen root that holds `.feature` files. The testing README (single source of truth) lives at its root as `<features-dir>/README.md`.
 
 ## Workflow
+
+The wizard stops only for the existing-suite decision (step 1, only when `.feature` files exist), the configuration round (step 2), and the plan approval (step 3).
 
 1. **Check for an existing suite.** Run `Glob` for `**/*.feature`. If matches are found, report them and propose running `onboard-testing` instead; HALT for the user's decision. If none are found, continue to step 2 without stopping.
 
@@ -36,7 +29,7 @@ If `.feature` files already exist but no README, prefer `onboard-testing` (non-i
    - Include a utilities/cleanup area? — default: `yes` (creates `api_tests/utility/cleanup/` or `features/utility/cleanup/`).
 
    Conventions:
-   - Tagging approach — default: generic families (see below). If composite suite tags are desired, capture the pattern (e.g. `@{Dim1}{Dim2}{Suite}`).
+   - Tagging approach — default: the core tag families in the README template. If composite suite tags are desired, capture the pattern (e.g. `@{Dim1}{Dim2}{Suite}`).
    - Naming convention for feature files — default: `PascalCase` (e.g., `PromoteApplication.feature`).
    - Create a starter example feature file? — default: `no`.
 
@@ -57,49 +50,6 @@ If `.feature` files already exist but no README, prefer `onboard-testing` (non-i
 
 5. **Move files.** Move only the files listed in the approved plan.
 
-6. **Generate the README.** Use `references/testing-readme-template.md`; replace all `{{placeholder}}` tokens with the approved values. Write the README to `<features-dir>/README.md` with these sections:
-   - Tests Directory Structure (reflect the structure just created)
-   - How the QA agent works with tests
-   - Discovery and search workflow
-   - Tagging system (incorporate chosen families and any composite pattern; if none, set the composite line to "Not used — see core families above")
-   - How to add your existing tests (include chosen naming convention)
-   - Integration with the QA agent
+6. **Generate the README.** Write `<features-dir>/README.md` from `${CLAUDE_PLUGIN_ROOT}/references/testing-readme-template.md`; replace all `{{placeholder}}` tokens with the approved values. Reflect the structure just created, the chosen tag families and naming convention, and any composite pattern; if there is none, set the composite line to "Not used — see core families above".
 
 7. **Optional starter file.** Create a starter example `.feature` file only if requested, placed in the correct directory and using the chosen naming convention.
-
-## Recommended Default Tags
-
-Generic families (use only those that apply):
-
-- Type: `@UI`, `@API`, `@E2E`, `@Integration`, `@Unit`
-- Scope/Suite: `@Smoke`, `@Regression`, `@ShortRegression`, `@Critical`, `@Negative`
-- Non-functional: `@Performance`, `@Security`, `@Accessibility`, `@Compatibility`
-- Lifecycle/Utilities: `@Cleanup`, `@DataSetup`, `@Migration`, `@Flaky`
-
-Composite suite tags (optional): concatenate grouping dimensions with a suite scope, e.g. `@TektonGerritUI`, `@TektonBitbucketShortRegression`. Capture the pattern as `@{Dim1}{Dim2}{Suite}` so future scenarios stay consistent.
-
-## Success Criteria
-
-<success_criteria>
-
-- Features directory chosen and approved by the user as part of the plan
-- README created at `<features-dir>/README.md` with the approved structure, tags, and conventions
-- Feature directories created and match the selected test types and grouping dimensions
-- All template placeholders replaced; no unpopulated `{{...}}` tokens remain in the output
-- Agent can operate in BDD-only mode using the created README and features directory
-- No files written or moved before plan approval; only files listed in the approved plan moved
-</success_criteria>
-
-## Quality Standards and Pitfalls
-
-The wizard stops only for the existing-suite decision (step 1, only when `.feature` files exist), the configuration round (step 2), and the plan approval (step 3). Avoid these common pitfalls:
-
-- Asking configuration questions one at a time, or adding stops beyond these
-- Writing or moving files before the plan is approved, or on an ambiguous reply
-- Presenting a plan without the directories, file moves, or README preview
-- Leaving `{{placeholder}}` tokens in the generated README
-- Emitting `<instructions>` tags from the template into the final README
-
-## Reference Files
-
-- **`references/testing-readme-template.md`** — Testing README template with section structure and internal `<instructions>` guidance. Strip all `<instructions>` blocks from the final output; they are for agent guidance only.
