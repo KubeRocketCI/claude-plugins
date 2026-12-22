@@ -1,6 +1,6 @@
 ---
 name: Analyze Processes
-description: This skill should be used when the user asks to "analyze a process", "map the current process", "find process bottlenecks", "process improvement", "current state vs future state", "value stream mapping", or "gap analysis". Analyzes current business processes, identifies improvement opportunities, and designs optimized future-state flows.
+description: This skill should be used when the user wants a business process analyzed or improved — current-state and future-state mapping, bottlenecks, value stream mapping, or gap analysis. Analyzes current business processes, identifies improvement opportunities, and designs optimized future-state flows.
 argument-hint: <process-name-or-scope>
 allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion, TodoWrite]
 authors:
@@ -13,7 +13,7 @@ Analyze current business processes and workflows to identify improvement opportu
 
 ## Workflow
 
-1. **Confirm scope and target.** Identify the process and analysis scope from `$ARGUMENTS`, and confirm the output location and (if integrating) the PRD at `/docs/prd/prd.md`. If a referenced input is missing, report the exact path and HALT. Use TodoWrite to track the 7 workflow steps. Use AskUserQuestion if the scope or process boundaries are unclear.
+1. **Confirm scope and target.** Identify the process and analysis scope from `$ARGUMENTS`, and confirm the output location and (if integrating) the PRD at `/docs/prd/prd.md`. If a referenced input is missing, report the exact path and HALT. Track the 7 workflow steps. Use AskUserQuestion if the scope or process boundaries are unclear.
 2. **Apply methodologies.** Select techniques from the `business-analysis-methodologies` skill appropriate to the scope (value stream mapping, root cause analysis, performance measurement).
 3. **Structure with the template.** Use `references/process-map-template.md` as the documentation structure; populate all template variables and follow the structure exactly.
 4. **Map current state.** Document the end-to-end process flow, participants, touchpoints, and quantifiable performance metrics (cycle time, throughput, error rates, resource utilization).

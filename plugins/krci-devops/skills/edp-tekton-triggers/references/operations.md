@@ -1,191 +1,81 @@
-# Tekton Triggers Operations Guide
+# Tekton Triggers Operations
 
-Operational reference for VCS webhook configuration, troubleshooting, parameter flow, and quick reference commands.
+EventListener resources, webhook setup, verification and troubleshooting. `<gitserver>` is the name of the GitServer resource (`kubectl get gitservers -n <namespace>`).
 
-## VCS Webhook Configuration
+## EventListener Resources
 
-After deploying EventListener, configure VCS to send webhooks.
+| Resource | Name |
+|----------|------|
+| EventListener | `edp-<gitserver>` |
+| Service and Deployment (created by Tekton) | `el-edp-<gitserver>`, port 8080 |
+| Ingress, HTTPRoute or OpenShift Route | `event-listener-<gitserver>` |
+| Host | `el-<gitserver>-<namespace>.<dnsWildCard>` |
+| ServiceAccount of the EventListener pod | `tekton-triggers-sa-<namespace>` |
 
-### GitHub
+Two sources create them:
 
-**Steps**:
+- **Chart**: `charts/pipelines-library/templates/resources/gitservers/`, one set per entry in the `gitServers` value (empty by default). Each needs the provider in `global.gitProviders`. The EventListener also needs `eventListener.enabled`. The Ingress and HTTPRoute need `global.platform: kubernetes` and `eventListener.ingress.enabled` or `eventListener.httproute.enabled`. The OpenShift Route (`templates/resources/route-eventlistener.yaml`) needs `global.platform: openshift` and `eventListener.ingress.enabled`.
+- **codebase-operator**: for each GitServer, if they do not exist. It creates nothing when `spec.webhookUrl` or `spec.tektonDisabled` is set.
 
-1. Get EventListener URL: `https://el-github-{namespace}.{cluster}`
-2. Go to: Repository → Settings → Webhooks → Add webhook
-3. Configure:
-   - Payload URL: EventListener URL
-   - Content type: `application/json`
-   - Secret: Token from `ci-github` secret
-   - Events: `push`, `pull_request`
-4. Save
+## Webhook Setup
 
-### GitLab
+For GitHub, GitLab and BitBucket, codebase-operator creates the webhook when it reconciles a Codebase. It signs with key `secretString` of the GitServer secret and generates that key if it is missing. The URL is `GitServer.spec.webhookUrl` if set, else the EventListener host.
 
-**Steps**:
+Manual setup, when the operator cannot create webhooks:
 
-1. Get EventListener URL
-2. Go to: Project → Settings → Webhooks
-3. Configure:
-   - URL: EventListener URL
-   - Secret token: Token from `ci-gitlab` secret
-   - Trigger: `Push events`, `Merge request events`
-4. Add webhook
+1. Get the host: `kubectl get ingress event-listener-<gitserver> -n <namespace>` (or `httproute`, `route`).
+2. Create the webhook with that URL and the value of `secretString` from `ci-<provider>`. The `token` key of the same secret is the API token, not the webhook secret.
+3. Select the events in the Webhook Settings section of `vcs-<provider>.md`. For Gerrit, that section has the whole setup.
 
-### Gerrit
+## Verify a Chart Change
 
-**Steps**:
+```bash
+helm dependency update charts/pipelines-library
+helm template charts/pipelines-library -s templates/triggers/<vcs>/trigger-<type>.yaml
+make test-chart
+```
 
-1. Install stream-events plugin (if not installed)
-2. Configure gerrit.config:
+An EventListener renders only when `gitServers` is set in the values.
 
-   ```ini
-   [event]
-     stream-events = group-name
-   ```
+On a cluster, after a test PR, MR or change:
 
-3. EventListener receives events via SSH stream
-4. See `vcs-gerrit.md` for SSH configuration
-
-### BitBucket
-
-**Steps**:
-
-1. Get EventListener URL
-2. Go to: Repository → Repository settings → Webhooks
-3. Configure:
-   - Title: EDP Tekton
-   - URL: EventListener URL
-   - Events: `Repository push`, `Pull request created/updated`
-4. Save
-
-For detailed VCS-specific configuration, see respective `vcs-{provider}.md` reference files.
-
----
+```bash
+kubectl logs -n <namespace> -l eventlistener=edp-<gitserver>
+kubectl logs -n <namespace> deploy/tekton-interceptor
+kubectl get pipelineruns -n <namespace> -l triggers.tekton.dev/trigger=<vcs>-<type>
+```
 
 ## Troubleshooting
 
-### Issue: PipelineRun Not Created
+The EventListener answers `202 Accepted` even when an interceptor rejects the event. A successful delivery in the VCS does not prove that a Trigger fired.
 
-**Check**:
+### Webhook Fires, No PipelineRun
 
-1. EventListener logs: `kubectl logs -l eventlistener=el-{vcs}`
-2. Webhook delivery in VCS (recent deliveries section)
-3. Interceptor chain errors in logs
-4. Codebase resource exists and GitUrlPath matches
-5. CodebaseBranch resource exists for the branch
+Check in this order:
 
-### Issue: Wrong Pipeline Executed
+1. **Interceptor log** (`deploy/tekton-interceptor`). It gives the reason for a skip or failure:
+   - No Codebase has a `spec.gitUrlPath` that matches the repository path.
+   - No CodebaseBranch of that Codebase has a `spec.branchName` equal to the target branch.
+   - A comment does not have `/recheck` or `/ok-to-test`.
+   - The `token` in the GitServer secret is missing or rejected (GitHub and BitBucket: the interceptor calls the provider API).
+   - The 3-second limit for the whole event passed, provider API calls included.
+2. **No line for the event in the interceptor log**: an earlier stage stopped it (signature, `eventTypes`, CEL). The EventListener logs this at debug level only. Set `loglevel.eventlistener: debug` in ConfigMap `config-logging-triggers` of the namespace.
+3. **Error in the EventListener log**: an interceptor, binding or template did not resolve, or the PipelineRun was rejected.
+4. **PipelineRun exists but does not start**: with `pipelines.queue.pendingPipelineRun: true` a review run stays `Pending` until a PipelineRunQueue starts it.
 
-**Check**:
+### Signature Validation Fails
 
-1. TriggerTemplate uses `$(tt.params.PIPELINE_NAME)` (not hardcoded)
-2. CodebaseBranch.Spec.Pipelines.{type} has correct pipeline name
-3. TriggerBinding extracts `PIPELINE_NAME` from `extensions.pipelines.{type}`
+The Trigger reads `ci-<provider>`. The webhook is signed with the secret in `GitServer.spec.nameSshKeySecret`. The two must hold the same `secretString`. They can differ when a GitServer uses another secret name, for example a second GitServer of the same provider.
 
-### Issue: Webhook Returns 401/403
+### 401 or 403 on Delivery
 
-**Check**:
+The EventListener does not return these for a bad signature. Check the Ingress, gateway or proxy in front of it.
 
-1. VCS secret exists: `ci-{provider}`
-2. Secret has correct token/credentials
-3. Interceptor references correct secret
-4. Token has required permissions in VCS
+### Wrong Pipeline
 
-### Issue: EDP Enrichment Fails
+1. `CodebaseBranch.spec.pipelines.<type>` holds the expected name. codebase-operator fills only missing keys and does not change existing ones.
+2. The binding sets `pipelineName` from `extensions.pipelines.<type>`, and the TriggerTemplate uses `$(tt.params.pipelineName)`.
 
-**Check**:
+### Two PipelineRuns per Event
 
-1. Codebase CR exists in cluster
-2. Codebase.Spec.GitUrlPath matches webhook repository (lowercase)
-3. CodebaseBranch CR exists for branch
-4. EDP Interceptor pod is running
-5. Timeout (<3 seconds) not exceeded
-
----
-
-## Parameter Flow Summary
-
-Complete flow from webhook to PipelineRun:
-
-```text
-1. VCS Webhook
-   └─> body.* (repository, pull_request, commit, etc.)
-
-2. VCS Validation Interceptor
-   └─> Validates signature/token, parses payload
-
-3. CEL Filter Interceptor
-   └─> Filters events (merged commits, PR updates, etc.)
-
-4. EDP Enrichment Interceptor
-   └─> Adds extensions.* (codebase, codebasebranch, pipelines.build, pipelines.review)
-
-5. TriggerBinding
-   └─> Extracts parameters from body.* and extensions.*
-   └─> Outputs: git-source-url, CODEBASE_NAME, PIPELINE_NAME, etc.
-
-6. TriggerTemplate
-   └─> Creates PipelineRun with:
-       - pipelineRef.name: $(tt.params.PIPELINE_NAME)  # DYNAMIC!
-       - workspaces: shared-workspace (ephemeral PVC), ssh-creds (secret)
-       - params: All parameters from TriggerBinding
-
-7. PipelineRun
-   └─> Executes pipeline with tasks
-```
-
-For detailed parameter mappings per VCS, see `parameter-flow.md`.
-
----
-
-## Quick Reference
-
-**Create EventListener**:
-
-```bash
-# Location: charts/pipelines-library/templates/triggers/{vcs}/eventlistener.yaml
-# Name: el-{vcs}
-# ServiceAccount: tekton
-```
-
-**Create Trigger**:
-
-```bash
-# Location: charts/pipelines-library/templates/triggers/{vcs}/trigger-{type}.yaml
-# Name: {vcs}-{type}
-# Interceptors: [VCS validation, CEL filter, EDP enrichment]
-```
-
-**Create TriggerBinding**:
-
-```bash
-# Location: charts/pipelines-library/templates/triggers/{vcs}/triggerbinding-{type}.yaml
-# Name: {vcs}-binding-{type}
-# Params: Extract from body.* and extensions.*
-```
-
-**Create TriggerTemplate**:
-
-```bash
-# Location: charts/pipelines-library/templates/triggers/{vcs}/tt-{type}.yaml
-# Name: {vcs}-{type}-template or tt-{type}
-# Creates: PipelineRun with DYNAMIC pipeline name
-```
-
-**Deploy & Test**:
-
-```bash
-# Deploy chart
-helm upgrade --install edp-tekton charts/pipelines-library
-
-# Get EventListener URL
-kubectl get route el-{vcs}  # OpenShift
-kubectl get svc el-{vcs}    # Kubernetes
-
-# Check logs
-kubectl logs -l eventlistener=el-{vcs}
-
-# Test webhook
-# Create PR/MR in VCS and check PipelineRun creation
-kubectl get pipelineruns
-```
+Two Triggers accept the same event, or one Trigger is both in `spec.triggers` of the EventListener and selected by its label.

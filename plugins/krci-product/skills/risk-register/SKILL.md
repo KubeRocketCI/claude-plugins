@@ -1,6 +1,6 @@
 ---
 name: Risk Register
-description: This skill should be used when the user asks to "create a risk register", "build a risk log", "identify project risks", "document risk responses", "update the risk register", or "review project risks". Produces or updates the central repository for risk management, covering identification, analysis, response strategies, and ownership assignments.
+description: This skill should be used when the user is creating, updating, or reviewing a project risk register (risk log) — identifying project risks and documenting responses to them. Produces or updates the central repository for risk management, covering identification, analysis, response strategies, and ownership assignments.
 argument-hint: <project-name-or-path>
 allowed-tools: [Read, Write, Edit, Grep, Glob, TodoWrite]
 authors:
@@ -13,7 +13,7 @@ Create or update a risk register that identifies, analyzes, and documents projec
 
 ## Workflow
 
-1. **Confirm scope and target.** Identify the project from `$ARGUMENTS`. For a new register, confirm access to the project charter, scope documentation, and WBS. For an update, confirm the existing register path, recent risk review activities, and project performance data. If any required input is missing, report the exact path and HALT. Use TodoWrite to track identification, analysis, response, and monitoring steps.
+1. **Confirm scope and target.** Identify the project from `$ARGUMENTS`. For a new register, confirm access to the project charter, scope documentation, and WBS. For an update, confirm the existing register path, recent risk review activities, and project performance data. If any required input is missing, report the exact path and HALT. Track identification, analysis, response, and monitoring steps.
 2. **Apply methodology.** Reference the `project-management-methodology` skill for PMBoK risk management principles, probability-impact scales, and response strategy guidance.
 3. **Identify risks.** For a new register: conduct brainstorming across technical, schedule, cost, organizational, external, and quality dimensions; review project documentation and the WBS for risk sources; and consult lessons learned from similar projects. For an update: review the status of all existing risks, assess effectiveness of implemented responses, identify newly materialized or resolved risks, and analyze project changes for new risk implications.
 4. **Analyze risks.** Assess probability (Very Low 0.1 to Very High 0.9) and impact (Very Low to Very High) for each risk. Calculate risk scores and priority rankings. Analyze risk interdependencies and cumulative effects. Validate assessments with stakeholders and subject matter experts.

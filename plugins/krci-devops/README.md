@@ -15,7 +15,7 @@ It follows KubeRocketCI standards for Helm chart structure, naming conventions, 
 
 - **Automated Pipeline Onboarding**: Generate build and review Tekton pipelines following KRCI naming conventions
 - **Task Creation**: Onboard new Tekton Tasks with proper Helm templating
-- **Trigger Configuration**: Create Tekton Triggers for VCS webhook integration (GitHub, GitLab, Gerrit, BitBucket)
+- **Trigger Configuration**: Change build and review triggers or add custom ones (GitHub, GitLab, Gerrit, BitBucket)
 - **GitLab CI Component Scaffolding**: Scaffold complete component libraries following the ci-template golden reference with 7-stage pipeline architecture
 - **Standards Compliance**: Enforce EDP-Tekton and GitLab CI best practices and conventions
 - **Repository Validation**: Ensure proper directory structure and script availability
@@ -30,7 +30,7 @@ It follows KubeRocketCI standards for Helm chart structure, naming conventions, 
 
 - `/krci-devops:add-task` - Onboard a new Tekton Task to the repository
 - `/krci-devops:add-pipeline` - Onboard new Tekton Pipelines (Build and Review)
-- `/krci-devops:add-trigger` - Create Tekton Triggers for VCS webhook integration
+- `/krci-devops:add-trigger` - Change a Tekton build or review trigger, or add a custom one
 - `/krci-devops:add-gitlab-component` - Scaffold a new GitLab CI/CD component library
 
 ### Skills
@@ -58,7 +58,7 @@ This command scaffolds a new component library in any target directory. It follo
 ### From Marketplace
 
 ```bash
-cc plugin add krci-devops
+claude plugin install krci-devops
 ```
 
 ## Usage
@@ -95,24 +95,23 @@ The agent will:
 2. Load EDP-Tekton standards
 3. Generate build pipeline: `gitlab-python-fastapi-app-build-default`
 4. Generate review pipeline: `gitlab-python-fastapi-app-review`
-5. Validate naming conventions
-6. Verify file creation
+5. Verify that the chart renders and its tests pass
 
-### Create Triggers for VCS Webhooks
+An existing language or build tool gets files in the layout of its closest framework. A new one starts from the onboarding script.
+
+### Change or Add a Trigger
 
 ```bash
 /krci-devops:add-trigger github build
 ```
 
-The agent will:
+The chart already has build and review triggers for each provider, and they serve new pipelines without changes. The agent will:
 
 1. Verify you're in the EDP-Tekton repository
 2. Load EDP-Tekton standards and triggers skills
-3. Create EventListener for GitHub (if needed)
-4. Create Trigger with interceptor chain (VCS validation → CEL filter → EDP enrichment)
-5. Create TriggerBinding for parameter extraction
-6. Create TriggerTemplate for PipelineRun scaffolding
-7. Provide webhook configuration instructions
+3. Edit the existing build or review trigger, or create a custom one
+4. Verify that the chart renders and its tests pass
+5. Report the webhook setup, where a manual step is needed
 
 ### Scaffold a GitLab CI Component
 
@@ -131,12 +130,14 @@ The agent will:
 
 ### Pipelines
 
-- **Build**: `<vcs>-<language>-<framework>-app-build-default`
-- **Review**: `<vcs>-<language>-<framework>-app-review`
+- **Build**: `<vcs>-<tool>-<framework>-app-build-default`
+- **Review**: `<vcs>-<tool>-<framework>-app-review`
+
+`<tool>` is the build tool for Java, JavaScript, C and .NET, and the language otherwise.
 
 Examples:
 
-- `github-java-springboot-app-build-default`
+- `github-maven-java17-app-build-default`
 - `gitlab-python-fastapi-app-review`
 
 ### Tasks

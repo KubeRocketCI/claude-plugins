@@ -6,7 +6,7 @@ Detailed file-level reference for a KubeRocketCI GitLab CI/CD component library.
 
 Defines shared hidden job templates that review.yml and build.yml extend.
 
-**Spec Inputs** (6):
+**Spec Inputs**:
 
 | Input | Default | Description |
 |-------|---------|-------------|
@@ -17,7 +17,7 @@ Defines shared hidden job templates that review.yml and build.yml extend.
 | `container_image` | `'alpine:latest'` | Container image for build/test jobs |
 | `chart_dir` | `'deploy-templates'` | Helm chart directory |
 
-**Hidden Job Templates** (11):
+**Hidden Job Templates**:
 
 | Template | Stage | Purpose |
 |----------|-------|---------|
@@ -42,7 +42,7 @@ Defines shared hidden job templates that review.yml and build.yml extend.
 
 ## templates/review.yml
 
-MR pipeline component with 4 stages and 10 jobs.
+MR pipeline component.
 
 **Additional Spec Inputs** (beyond common): `stage_verify`
 
@@ -77,7 +77,7 @@ TARGET_BRANCH=${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}
 
 ## templates/build.yml
 
-Main branch pipeline component with 5 stages and 12 jobs.
+Main branch pipeline component.
 
 **Additional Spec Inputs** (beyond common): `stage_package`, `stage_publish`, `image_registry`
 
@@ -85,7 +85,7 @@ Main branch pipeline component with 5 stages and 12 jobs.
 
 **Stages**: `[prepare, test, build, package, publish]`
 
-**Jobs** (in addition to review jobs):
+**Jobs** (review jobs except `dockerbuild-verify`, plus):
 
 | Job | Stage | Extends | Needs | Purpose |
 |-----|-------|---------|-------|---------|

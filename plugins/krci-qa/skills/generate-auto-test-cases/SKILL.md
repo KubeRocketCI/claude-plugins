@@ -1,6 +1,6 @@
 ---
 name: Generate Auto Test Cases
-description: This skill should be used when the user asks to "generate Gherkin scenarios", "write feature files", "extend Gherkin coverage", "add BDD scenarios for a story", "write automated test cases", or "automate test cases as Gherkin". Discovers existing coverage in the `.feature` suite (Glob/Grep), then writes or extends `.feature` files that reuse the suite's structure, tags, and step phrasing, traceable to story acceptance criteria. For manual Markdown test cases use generate-test-cases; if the suite has no testing README yet, run onboard-testing or setup-testing first.
+description: This skill should be used when the user needs automated test cases in Gherkin — new or extended `.feature` files, BDD scenarios for a story, or existing test cases automated. Discovers existing coverage in the `.feature` suite (Glob/Grep), then writes or extends `.feature` files that reuse the suite's structure, tags, and step phrasing, traceable to story acceptance criteria. For manual Markdown test cases use generate-test-cases; if the suite has no testing README yet, run onboard-testing or setup-testing first.
 argument-hint: <story-or-intent>
 allowed-tools: [Read, Write, Edit, Grep, Glob, Bash]
 authors:

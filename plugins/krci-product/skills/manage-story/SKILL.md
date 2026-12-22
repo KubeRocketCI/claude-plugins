@@ -1,6 +1,6 @@
 ---
 name: Manage Story
-description: This skill should be used when the user asks to "create a story", "write a user story", "update a story", "refine a story", "review a story", "review story for business value", "validate story acceptance criteria", or "check story epic alignment". Creates new stories from epic scope, updates existing stories with requirement changes, and reviews stories from a Product Owner perspective.
+description: This skill should be used when the user is creating, updating, or reviewing a user story — its requirements, acceptance criteria, business value, or alignment with its epic. Creates new stories from epic scope, updates existing stories with requirement changes, and reviews stories from a Product Owner perspective. For epic-level scope or readiness, defer to manage-epic.
 argument-hint: <story-name-or-path>
 allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion, TodoWrite]
 authors:
@@ -13,7 +13,7 @@ Create comprehensive user stories from epic scope, update existing stories with 
 
 ## Workflow
 
-1. **Confirm target, mode, and inputs.** Determine from `$ARGUMENTS` whether this is a create, update, or review operation. For create: confirm the parent epic exists at `/docs/epics/{epic_number}-epic-{slug}.md` and identify the next sequential story number within the epic by scanning `/docs/stories/`. For update or review: confirm the target story file exists at `/docs/stories/{epic_number}.{story_number}.story.md`. If any referenced input is missing, report the exact path and HALT. Use TodoWrite to track the remaining steps.
+1. **Confirm target, mode, and inputs.** Determine from `$ARGUMENTS` whether this is a create, update, or review operation. For create: confirm the parent epic exists at `/docs/epics/{epic_number}-epic-{slug}.md` and identify the next sequential story number within the epic by scanning `/docs/stories/`. For update or review: confirm the target story file exists at `/docs/stories/{epic_number}.{story_number}.story.md`. If any referenced input is missing, report the exact path and HALT. Track the remaining steps.
 
 2. **For update operations — consult the user first.** Before modifying any content, use AskUserQuestion to ask what specific changes are needed, understand the trigger (new requirements, scope clarification, task feedback), clarify which sections to update and why, explain the potential impact on existing tasks/subtasks, and obtain explicit approval. Do not proceed until the user confirms.
 

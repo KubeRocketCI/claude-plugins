@@ -1,6 +1,6 @@
 ---
 name: Create Marketing Brief
-description: This skill should be used when the user asks to "create a marketing brief", "write a go-to-market strategy", "build a GTM plan", "define market positioning", "create a marketing strategy document", or "develop a marketing foundation". Builds a comprehensive go-to-market strategy and marketing brief that transforms product features into compelling market positioning, target audience segmentation, and a channel strategy that enables all downstream promotional materials.
+description: This skill should be used when the user needs a marketing brief, a go-to-market (GTM) strategy or plan, or market positioning. Builds a comprehensive go-to-market strategy and marketing brief that transforms product features into compelling market positioning, target audience segmentation, and a channel strategy that enables all downstream promotional materials.
 argument-hint: <product-or-launch>
 allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion, TodoWrite]
 authors:
@@ -13,7 +13,7 @@ Build a comprehensive go-to-market strategy document that transforms PRD feature
 
 ## Workflow
 
-1. **Confirm scope and target.** Identify the product or launch from `$ARGUMENTS` and confirm the PRD location (conventionally `/docs/prd/prd.md`). Confirm the output path (`/docs/marketing/marketing-brief.md`). If any referenced input is missing, report the exact path and HALT. Use AskUserQuestion to fill gaps around audience specifics, competitive context, or positioning preferences not covered in the PRD. Use TodoWrite to track the remaining steps.
+1. **Confirm scope and target.** Identify the product or launch from `$ARGUMENTS` and confirm the PRD location (conventionally `/docs/prd/prd.md`). Confirm the output path (`/docs/marketing/marketing-brief.md`). If any referenced input is missing, report the exact path and HALT. Use AskUserQuestion to fill gaps around audience specifics, competitive context, or positioning preferences not covered in the PRD. Track the remaining steps.
 2. **Discovery phase.** Extract key features and benefits from the PRD. Research competitive positioning, define target segments with specific demographics and behaviors, and quantify the addressable market opportunity.
 3. **Strategy phase.** Define the unique value proposition and market differentiation. Create a compelling messaging framework for each audience segment. Identify optimal marketing channels and outline the launch timeline and campaign structure.
 4. **Structure with the template.** Use `references/marketing-brief-template.md` for all sections; populate every template variable precisely while emphasizing differentiated positioning and measurable outcomes.

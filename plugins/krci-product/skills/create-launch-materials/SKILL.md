@@ -1,6 +1,6 @@
 ---
 name: Create Launch Materials
-description: This skill should be used when the user asks to "create launch materials", "write a press release", "build a launch campaign", "create social media content for launch", "write website copy", "create email campaign", or "produce launch assets". Produces comprehensive multi-channel product launch campaign materials including press releases, website copy, social media content, email sequences, promotional assets, and a media kit that generate buzz and drive user adoption.
+description: This skill should be used when the user needs product launch campaign content — press release, website copy, social media posts, email campaign, or other launch assets. Produces comprehensive multi-channel product launch campaign materials including press releases, website copy, social media content, email sequences, promotional assets, and a media kit that generate buzz and drive user adoption.
 argument-hint: <product-or-launch>
 allowed-tools: [Read, Write, Edit, Grep, Glob, TodoWrite]
 authors:
@@ -13,7 +13,7 @@ Produce comprehensive product launch campaign materials that generate buzz, driv
 
 ## Workflow
 
-1. **Confirm scope and target.** Identify the product and launch scope from `$ARGUMENTS`. Confirm the marketing brief at `/docs/marketing/marketing-brief.md` as the strategy source and the PRD at `/docs/prd/prd.md` as context. Confirm the output path (`/docs/marketing/launch-materials.md`). If any referenced input is missing, report the exact path and HALT. Use TodoWrite to track the remaining steps.
+1. **Confirm scope and target.** Identify the product and launch scope from `$ARGUMENTS`. Confirm the marketing brief at `/docs/marketing/marketing-brief.md` as the strategy source and the PRD at `/docs/prd/prd.md` as context. Confirm the output path (`/docs/marketing/launch-materials.md`). If any referenced input is missing, report the exact path and HALT. Track the remaining steps.
 2. **Campaign planning phase.** Define launch phases and milestone dates. Identify optimal distribution channels for each material type. Segment audiences for tailored messaging. Plan launch timing to maximize market advantage.
 3. **Content creation phase.** Draft the press release with a newsworthy angle and compelling headline. Write conversion-focused website copy. Create platform-specific social media content calendars. Design email nurture sequences for each customer journey stage.
 4. **Visual asset phase.** Specify digital asset requirements (banners, social graphics, web assets). Define print material content (flyers, brochures, conference materials). Establish brand consistency standards across all materials. Include mobile optimization requirements.

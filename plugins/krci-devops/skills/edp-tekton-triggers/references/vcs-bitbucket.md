@@ -1,64 +1,41 @@
 # BitBucket Trigger Reference
 
-VCS-specific details for BitBucket triggers. For architecture and common patterns, see the main SKILL.md.
+BitBucket Cloud. Files: `charts/pipelines-library/templates/triggers/bitbucket/`. Shared binding params and the Pipeline mapping: `parameter-flow.md`.
 
-## Key Characteristics
+## Interceptor Chain
 
-- **Interceptor**: `bitbucket` as **ClusterInterceptor** (unique — other providers use default kind)
-- **Secret**: `ci-bitbucket` (key: `secretString`)
-- **Events**: `pullrequest:fulfilled`, `pullrequest:created`, `pullrequest:updated`, `pullrequest:comment_created`
-- **Comment retrigger**: No (not supported)
-- **No CEL filter**: Event filtering done by ClusterInterceptor via `eventTypes` param
+`bitbucket` (ClusterInterceptor) → `edp` (NamespacedInterceptor). There is no `cel` stage: `eventTypes` is the only event filter.
 
-## Architectural Difference
+- `bitbucket` validates the `X-Hub-Signature` header against secret `ci-bitbucket`, key `secretString`.
+- `ssh-creds` workspace: secret `ci-bitbucket`.
 
-BitBucket uses a **2-stage interceptor chain** instead of the standard 3-stage:
+| Trigger | `eventTypes` |
+|---------|--------------|
+| `bitbucket-build` | `pullrequest:fulfilled` |
+| `bitbucket-review` | `pullrequest:created`, `pullrequest:updated`, `pullrequest:comment_created` |
 
-```
-Webhook → ClusterInterceptor (bitbucket) → NamespacedInterceptor (edp)
-```
+BitBucket sends `pullrequest:updated` for new commits and for metadata edits. The `edp` interceptor skips an update whose head commit already started a review (best effort: the record is in memory and expires).
 
-The `bitbucket` ClusterInterceptor handles both webhook validation AND event filtering (via `eventTypes` param), replacing both the VCS interceptor and CEL filter stages used by other providers.
+## Comment Retrigger
 
-## Webhook Payload Body Paths
+A PR comment that starts with `/recheck` or `/ok-to-test`. The `edp` interceptor checks the text of `pullrequest:comment_created` events.
 
-### Build TriggerBinding (`body.*` paths)
+## TriggerBinding Paths
 
-| Parameter | Path |
-|-----------|------|
-| gitrevision | `extensions.targetBranch` |
-| gitbranch | `extensions.pullRequest.headRef` |
-| targetBranch | `extensions.targetBranch` |
-| gitrepositoryurl | `git@ssh.bitbucket.org:$(body.repository.full_name).git` |
-| gitrepositoryname | `body.repository.name` |
-| gitfullrepositoryname | `body.repository.full_name` |
-| gitsha | `extensions.pullRequest.headSha` |
-| commitMessage | `extensions.pullRequest.lastCommitMessage` |
+| Param | Build | Review |
+|-------|-------|--------|
+| `gitrevision` | `extensions.targetBranch` | `extensions.pullRequest.headSha` |
+| `gitbranch` | `extensions.pullRequest.headRef` | - |
+| `git-refspec` | - | `extensions.pullRequest.headRef` |
+| `targetBranch` | `extensions.targetBranch` | `extensions.targetBranch` |
+| `gitsha` | `extensions.pullRequest.headSha` | - |
+| `gitrepositoryurl` | `git@ssh.bitbucket.org:$(body.repository.full_name).git` | same as build |
+| `gitrepositoryname` | `body.repository.name` | `body.repository.name` |
+| `gitfullrepositoryname` | `body.repository.full_name` | `body.repository.full_name` |
+| `commitMessage` | `extensions.pullRequest.lastCommitMessage` | `extensions.pullRequest.lastCommitMessage` |
 
-### Review TriggerBinding (`body.*` paths)
+The payload has no SSH URL field, so the binding builds the URL from `full_name`.
 
-| Parameter | Path |
-|-----------|------|
-| gitrevision | `extensions.pullRequest.headSha` |
-| targetBranch | `extensions.targetBranch` |
-| gitrepositoryurl | `git@ssh.bitbucket.org:$(body.repository.full_name).git` |
-| gitrepositoryname | `body.repository.name` |
-| gitfullrepositoryname | `body.repository.full_name` |
-| commitMessage | `extensions.pullRequest.lastCommitMessage` |
-| git-refspec | `extensions.pullRequest.headRef` |
+## Webhook Settings
 
-**Note**: BitBucket constructs the SSH URL from `body.repository.full_name` — there is no direct SSH URL field in the webhook payload.
-
-## Repo File Paths
-
-```
-charts/pipelines-library/templates/triggers/bitbucket/
-├── trigger-build.yaml
-├── trigger-review.yaml
-├── triggerbinding-build.yaml
-├── triggerbinding-review.yaml
-├── tt-build.yaml
-├── tt-review.yaml
-├── tt-autotests.yaml
-└── tt-security.yaml
-```
+Repository settings → Webhooks. Set the secret. Pull request triggers: Created, Updated, Merged, Comment created.

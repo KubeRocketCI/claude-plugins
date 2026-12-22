@@ -1,90 +1,63 @@
 # Gerrit Trigger Reference
 
-VCS-specific details for Gerrit triggers. For architecture and common patterns, see the main SKILL.md.
+Files: `charts/pipelines-library/templates/triggers/gerrit/`. Shared binding params and the Pipeline mapping: `parameter-flow.md`.
 
-## Key Characteristics
+## Interceptor Chain
 
-- **Interceptor**: None — CEL only + EDP (no dedicated VCS interceptor)
-- **Secret**: `ci-gerrit` (SSH key, not token)
-- **Transport**: SSH stream-events (not HTTP webhooks)
-- **Events**: `change-merged`, `patchset-created`, `comment-added`
-- **Comment retrigger**: Yes (`recheck` in comment)
-- **Status reporting**: Posts review comments back to Gerrit via `gerrit-notify` task
+`cel` (ClusterInterceptor) → `edp` (NamespacedInterceptor). There is no VCS stage: requests are not signed, and the Triggers have no `secretRef` or `eventTypes`.
 
-## Architectural Differences
-
-Gerrit is the most different provider:
-
-1. **No VCS interceptor** — uses CEL filter directly (trusted network, no webhook signature validation)
-2. **SSH transport** — events arrive via `stream-events` SSH connection, not HTTP POST
-3. **2-stage chain**: `CEL filter → NamespacedInterceptor (edp)`
-4. **Status reporting** — pipeline results posted back as Gerrit review comments
-
-## Webhook Payload Body Paths
-
-### Build TriggerBinding (`body.*` paths)
-
-| Parameter | Path |
-|-----------|------|
-| gitrevision | `body.change.branch` |
-| targetBranch | `body.change.branch` |
-| gerritproject | `body.change.project` |
-| changeNumber | `body.change.number` |
-| patchsetNumber | `body.patchSet.number` |
-| commitMessage | `body.change.commitMessage` |
-| gitauthor | `body.change.owner.username` |
-
-### Review TriggerBinding (`body.*` paths)
-
-| Parameter | Path |
-|-----------|------|
-| gitrevision | `FETCH_HEAD` (literal — fetched via gerritrefspec) |
-| targetBranch | `body.change.branch` |
-| gerritproject | `body.change.project` |
-| gerritrefspec | `body.patchSet.ref` |
-| changeNumber | `body.change.number` |
-| patchsetNumber | `body.patchSet.number` |
-| commitMessage | `body.change.commitMessage` |
-| gitauthor | `body.patchSet.uploader.username` |
-
-**Note**: Gerrit review uses `gerritrefspec` (`refs/changes/XX/XXXXX/N`) to fetch the specific patchset, with `FETCH_HEAD` as the revision after fetch.
+`ssh-creds` workspace: secret `gerrit-ciuser-sshkey`.
 
 ## CEL Filters
 
-**Build** (change merged):
+**Build** (`gerrit-build`):
 
 ```
 body.change.status in ['MERGED']
 ```
 
-**Review** (new patchset + comment retrigger):
+**Review** (`gerrit-review`):
 
 ```
 body.change.status in ['NEW']
 ```
 
-Comment retrigger uses `comment-added` event type with CEL checking for `recheck` in the comment body.
+The filters check the change status, not the event type. The Gerrit webhook configuration selects the event types.
 
-## Gerrit-Specific Configuration
+## Comment Retrigger
 
-### SSH Stream-Events
+A comment that contains `/recheck` or `/ok-to-test`. Gerrit prepends `Patch Set N:` to the comment, so the `edp` interceptor matches anywhere in the text. On an open change it starts a review, on a merged change a build.
 
-Gerrit delivers events via SSH. The EventListener connects using an SSH key from `ci-gerrit` secret.
+## TriggerBinding Paths
 
-### Status Reporting
+| Param | Build | Review |
+|-------|-------|--------|
+| `gitrevision` | `body.change.branch` | `FETCH_HEAD` (literal) |
+| `gerritrefspec` | - | `body.patchSet.ref` |
+| `targetBranch` | `body.change.branch` | `body.change.branch` |
+| `gerritproject` | `body.change.project` | `body.change.project` |
+| `changeNumber` | `body.change.number` | `body.change.number` |
+| `patchsetNumber` | `body.patchSet.number` | `body.patchSet.number` |
+| `commitMessage` | `body.change.commitMessage` | `body.change.commitMessage` |
+| `gitauthor` | `body.change.owner.username` | `body.patchSet.uploader.username` |
 
-Gerrit pipelines use a `gerrit-notify` task to post build results as review comments. This is unique to Gerrit — other providers use VCS API status checks.
+- The TriggerTemplate builds the clone URL from `gerritproject`, `global.gerritHost` and `global.gerritSSHPort`.
+- A review fetches `gerritrefspec` (`refs/changes/62/62/2`), then checks out `FETCH_HEAD`.
+- For Gerrit, `extensions.pullRequest` has only `changeNumber`.
 
-## Repo File Paths
+## Webhook Settings
 
+Events come over HTTP from the Gerrit `webhooks` plugin. `webhooks.config` on the `refs/meta/config` branch of `All-Projects` has one remote per event: `change-merged`, `patchset-created`, `comment-added`.
+
+```ini
+[remote "patchsetcreated"]
+  url = http://el-edp-gerrit:8080
+  event = patchset-created
 ```
-charts/pipelines-library/templates/triggers/gerrit/
-├── trigger-build.yaml
-├── trigger-review.yaml
-├── triggerbinding-build.yaml
-├── triggerbinding-review.yaml
-├── tt-build.yaml
-├── tt-review.yaml
-├── tt-autotests.yaml
-└── tt-security.yaml
-```
+
+- The URL is the in-cluster EventListener Service, `el-edp-<gitserver>`.
+- `edp-gerrit-operator` writes this configuration. codebase-operator does not create Gerrit webhooks.
+
+## Status Reporting
+
+Pipelines post review messages and `Verified` votes with the `gerrit-ssh-cmd` Task (`gerrit review` over SSH). The other providers set commit statuses.

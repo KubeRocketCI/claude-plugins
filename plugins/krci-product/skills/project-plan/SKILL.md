@@ -1,6 +1,6 @@
 ---
 name: Project Plan
-description: This skill should be used when the user asks to "create a project plan", "write a project management plan", "build an integrated plan", "update the project plan", "revise the management plan", or "plan project execution". Produces or updates the comprehensive project management plan integrating all subsidiary plans for project execution, monitoring, and control.
+description: This skill should be used when the user is creating or revising a project plan (integrated project management plan) or planning project execution. Produces or updates the comprehensive project management plan integrating all subsidiary plans for project execution, monitoring, and control.
 argument-hint: <project-name-or-path>
 allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion, TodoWrite]
 authors:
@@ -13,7 +13,7 @@ Create or update an integrated project management plan that consolidates scope, 
 
 ## Workflow
 
-1. **Confirm scope and target.** Identify the project from `$ARGUMENTS`. For a new plan, confirm access to the project charter, WBS, and stakeholder analysis; use AskUserQuestion if inputs are missing or ambiguous. For an update, confirm the existing plan path, approved change requests, and impact assessment documentation. If any required input is missing, report the exact path and HALT. Use TodoWrite to track each subsidiary plan as a step.
+1. **Confirm scope and target.** Identify the project from `$ARGUMENTS`. For a new plan, confirm access to the project charter, WBS, and stakeholder analysis; use AskUserQuestion if inputs are missing or ambiguous. For an update, confirm the existing plan path, approved change requests, and impact assessment documentation. If any required input is missing, report the exact path and HALT. Track each subsidiary plan as a step.
 2. **Apply methodology.** Reference the `project-management-methodology` skill for PMBoK standards and integrated planning best practices across all knowledge areas.
 3. **Analyze inputs and scope.** For a new plan, gather prerequisite artifacts and assemble required planning expertise. For an update, analyze approved changes across all subsidiary plans, assess impact on baselines (scope, schedule, cost), and identify cascading effects on governance and control procedures.
 4. **Structure with the template.** Use `references/project-plan-template.md` for consistent formatting. For updates, apply tracked changes and update the revision history, ensuring consistency across all plan components.

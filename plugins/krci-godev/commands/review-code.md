@@ -69,7 +69,7 @@ Recommend removing comments that:
 - Are decorative banners, section dividers, or filler.
 - Are commented-out code — version control already preserves history.
 
-A comment that demonstrably only restates adjacent code is a verifiable finding — score it ≥ 80 and suggest deleting it. When genuinely uncertain whether a comment helps, leave it.
+A comment that demonstrably only restates adjacent code is a verifiable finding: report it as Low severity and suggest deleting it. When genuinely uncertain whether a comment helps, leave it.
 
 ## Review Principles
 

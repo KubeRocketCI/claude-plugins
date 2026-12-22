@@ -1,6 +1,6 @@
 ---
 name: KRCI Documentation Review
-description: This skill should be used when the user asks to "review documentation", "review docs", "review this markdown page", "check writing style", "improve documentation style", "apply the Microsoft Writing Style Guide", "proofread this doc", or "lint my docs". Reviews and refines Markdown documentation pages against the Microsoft Writing Style Guide and project documentation standards.
+description: This skill should be used when the user wants existing documentation reviewed, proofread, linted, or improved in writing style, including against the Microsoft Writing Style Guide. Reviews and refines Markdown documentation pages against the Microsoft Writing Style Guide and project documentation standards. For `.pptx` presentations, defer to ppt-review.
 argument-hint: <file-path-or-content>
 allowed-tools: [Read, Write, Edit, Grep, Glob, WebFetch, AskUserQuestion]
 authors:

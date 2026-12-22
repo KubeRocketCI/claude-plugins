@@ -39,7 +39,7 @@ Group every commit in the release ranges by Jira ID (`EPMDEDP-#####`). Commits w
 repos) group by repository. Exclude noise.
 
 This map is the work list. Every entry must reach a verdict — documented, or explicitly recorded as
-no-doc-impact with a reason. Track it with TodoWrite.
+no-doc-impact with a reason. Track it.
 
 ### Phase 2 — Analyse each ticket
 

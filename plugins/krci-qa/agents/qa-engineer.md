@@ -2,7 +2,7 @@
 name: qa-engineer
 description: |
   Use this agent for manual, document-based quality assurance: test plans, manual (Markdown) test cases, test execution reports, and defect reports. It produces QA documents that validate Story acceptance criteria and support release-readiness decisions. For executable Gherkin/`.feature` BDD automation and its workspace, use the automation-qa-engineer agent instead.
-tools: [Read, Write, Edit, Grep, Glob]
+tools: [Read, Write, Edit, Grep, Glob, Skill]
 model: inherit
 color: cyan
 authors:

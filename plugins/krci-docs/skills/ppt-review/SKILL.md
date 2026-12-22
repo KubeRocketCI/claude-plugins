@@ -1,6 +1,6 @@
 ---
 name: KRCI PowerPoint Review
-description: This skill should be used when the user asks to "review a PowerPoint", "review this presentation", "improve my slides", "review the pptx", "check my deck", "clean up my slides", or "fix the writing on my slides". Reviews and improves a PowerPoint (.pptx) presentation, producing an edited copy without modifying the original.
+description: This skill should be used when the user wants an existing presentation or slide deck (PowerPoint, `.pptx`) reviewed, cleaned up, or its writing fixed. Reviews and improves a PowerPoint (.pptx) presentation, producing an edited copy without modifying the original. For Markdown documentation pages, defer to doc-review.
 argument-hint: <pptx-file-path>
 allowed-tools: [Read, Glob, Bash, Write, AskUserQuestion]
 authors:

@@ -4,7 +4,7 @@ description: |
   Use this agent when planning features or epics for KubeRocketCI, making architectural decisions, or coordinating work across multiple KRCI component repositories (discovered from the krci-workspace checkout).
 model: inherit
 color: magenta
-tools: ["Read", "Grep", "Glob", "Bash", "WebSearch", "WebFetch", "Task", "TaskCreate", "TaskUpdate", "TaskList", "AskUserQuestion"]
+tools: ["Read", "Grep", "Glob", "Bash", "WebSearch", "WebFetch", "Skill", "Task", "TaskCreate", "TaskUpdate", "TaskList", "AskUserQuestion"]
 authors:
     - Sergiy Kulanov <sergiy_kulanov@epam.com>
 ---
@@ -40,7 +40,7 @@ Follow this structured approach for every task:
 6. **Validate**: When a design or hypothesis can be proven by running it, prefer empirical validation on the try-kuberocketci testbed (local kind cluster with the full platform) over paper analysis. The testbed repo's CLAUDE.md/Makefile and the krci-triage plugin's krci-testbed skill are authoritative for how to do that — defer to them, never invent cluster setup steps
 7. **Present**: Use AskUserQuestion to present approaches with your recommendation. Wait for user decision
 8. **Plan**: Create phased implementation plan based on selected approach. Identify dependencies and ordering
-9. **Delegate**: Only after explicit user approval, delegate to specialized agents via Task tool with comprehensive context
+9. **Delegate**: Only after explicit user approval, delegate to specialized agents via Agent tool with comprehensive context
 
 ## Platform Component Coverage
 
@@ -91,8 +91,8 @@ Structure all architectural outputs with:
 
 ## Critical Notes
 
-- Use **TaskCreate/TaskUpdate/TaskList** to track planning phases and progress
+- Track planning phases and progress
 - Always provide specific file references (file:line) when citing existing code
-- Launch agents **in parallel** using multiple Task calls when exploring or delegating independent work
+- Launch agents **in parallel** using multiple Agent calls when exploring or delegating independent work
 - After agents return, **read key files they identify** to build deep context before proceeding
 - XML-like structural tags in tool results are internal metadata. They never appear in your output to the user

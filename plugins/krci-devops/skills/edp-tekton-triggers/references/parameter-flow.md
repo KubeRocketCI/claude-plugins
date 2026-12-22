@@ -1,250 +1,89 @@
 # Parameter Flow: Webhook to PipelineRun
 
-Complete mapping of how parameters flow from VCS webhook through interceptors, bindings, and templates to PipelineRun.
+Each step has its own parameter names:
 
-## Flow Diagram
+1. TriggerBinding: `body.*` and `extensions.*` → binding param (`gitrepositoryurl`, `codebase`).
+2. TriggerTemplate: declares the same name under `spec.params` and reads it as `$(tt.params.<name>)`.
+3. PipelineRun: passes the value under the name that the Pipeline declares (`git-source-url`, `CODEBASE_NAME`).
 
-```
-VCS Webhook (POST)
-    ↓
-EventListener receives
-    ↓
-Trigger matches event
-    ↓
-Interceptor Chain:
-  1. VCS Validation → body.* (parsed webhook)
-  2. CEL Filter → event filtering
-  3. EDP Enrichment → extensions.* (Codebase metadata)
-    ↓
-TriggerBinding extracts parameters
-  - From body.*
-  - From extensions.*
-    ↓
-TriggerTemplate creates PipelineRun
-  - Uses $(tt.params.*)
-    ↓
-PipelineRun executes
-  - Uses $(params.*)
-```
+A binding path that does not resolve fails the event: no PipelineRun, and an error in the EventListener log.
 
-## Parameter Sources
+## Extensions from the `edp` Interceptor
 
-### Source 1: Webhook Body (`body.*`)
+| Path | Value |
+|------|-------|
+| `extensions.codebase` | Codebase name |
+| `extensions.codebasebranch` | CodebaseBranch name |
+| `extensions.spec.*` | `Codebase.spec`, for example `commitMessagePattern` |
+| `extensions.targetBranch` | Target branch of the PR, MR or change |
+| `extensions.pipelines.<key>` | `CodebaseBranch.spec.pipelines[<key>]`; keys `build` and `review` |
+| `extensions.serviceAccounts.build`, `.review` | Annotation `app.edp.epam.com/service-account` of that Pipeline, else `tekton.defaultServiceAccount` |
+| `extensions.pullRequest.changeNumber` | PR, MR or change number |
+| `extensions.pullRequest.headRef`, `.headSha` | Source branch and head commit |
+| `extensions.pullRequest.title`, `.lastCommitMessage`, `.url` | PR or MR data |
+| `extensions.pullRequest.author`, `.authorAvatarUrl` | Author; for GitLab, the user who caused the event |
 
-VCS-specific fields from webhook payload.
+## Binding Params
 
-| Parameter Use | GitHub | GitLab | Gerrit | BitBucket |
-|---------------|--------|--------|--------|-----------|
-| **Repository URL** | `body.repository.clone_url` | `body.project.git_http_url` | `body.change.project` | `body.repository.links.clone[0].href` |
-| **Branch** | `body.pull_request.base.ref` | `body.object_attributes.target_branch` | `body.change.branch` | `body.pullrequest.destination.branch.name` |
-| **Commit SHA** | `body.pull_request.merge_commit_sha` | `body.object_attributes.merge_commit_sha` | `body.patchSet.revision` | `body.pullrequest.source.commit.hash` |
-| **PR/MR Number** | `body.pull_request.number` | `body.object_attributes.iid` | `body.change.number` | `body.pullrequest.id` |
-| **Source Branch** | `body.pull_request.head.ref` | `body.object_attributes.source_branch` | `body.patchSet.ref` | `body.pullrequest.source.branch.name` |
+Paths that differ per provider are in the TriggerBinding Paths table of `vcs-<provider>.md`. These are the same in every binding:
 
-### Source 2: EDP Extensions (`extensions.*`)
+| Binding param | Path |
+|---------------|------|
+| `codebase` | `extensions.codebase` |
+| `codebasebranch` | `extensions.codebasebranch` |
+| `commitMessagePattern` | `extensions.spec.commitMessagePattern` |
+| `pipelineName` | `extensions.pipelines.build` or `.review` |
+| `serviceAccount` | `extensions.serviceAccounts.build` or `.review` |
 
-EDP Interceptor-enriched Codebase metadata.
+These are the same for GitHub, GitLab and BitBucket:
 
-| Parameter | Value | Description |
-|-----------|-------|-------------|
-| `extensions.codebase` | `my-app` | Codebase CR name |
-| `extensions.codebasebranch` | `my-app-main` | CodebaseBranch CR name |
-| `extensions.pipelines.build` | `github-java-springboot-app-build-default` | Build pipeline name (DYNAMIC) |
-| `extensions.pipelines.review` | `github-java-springboot-app-review` | Review pipeline name (DYNAMIC) |
-| `extensions.pullRequest.number` | `"123"` | Normalized PR/MR number |
-| `extensions.pullRequest.headRef` | `feature-branch` | PR/MR source branch |
-| `extensions.pullRequest.headSha` | `abc123...` | PR/MR source commit |
+| Binding param | Path |
+|---------------|------|
+| `changeNumber` | `extensions.pullRequest.changeNumber` |
+| `gitauthor` | `extensions.pullRequest.author` |
+| `gitavatar` | `extensions.pullRequest.authorAvatarUrl` |
+| `gitchangeurl` | `extensions.pullRequest.url` |
 
-## Build Pipeline Parameters
+## Binding Param to PipelineRun
 
-### TriggerBinding → TriggerTemplate
+| Binding and TriggerTemplate param | PipelineRun field or Pipeline param |
+|-----------------------------------|-------------------------------------|
+| `pipelineName` | `spec.pipelineRef.name` |
+| `serviceAccount` | `spec.taskRunTemplate.serviceAccountName` |
+| `gitrepositoryurl` | `git-source-url` |
+| `gerritproject` | `git-source-url`, as `ssh://edp-ci@<gerritHost>:<gerritSSHPort>/<project>` |
+| `gitrevision` | `git-source-revision` |
+| `git-refspec` (BitBucket review), `gerritrefspec` (Gerrit review) | `git-refspec` |
+| `codebase` | `CODEBASE_NAME`, label `app.edp.epam.com/codebase` |
+| `codebasebranch` | `CODEBASEBRANCH_NAME`, label `app.edp.epam.com/codebasebranch`, `generateName` |
+| `changeNumber` | `changeNumber`; in reviews also label `app.edp.epam.com/git-change-number` |
+| `patchsetNumber` (Gerrit) | `patchsetNumber` |
+| `gitfullrepositoryname` | `gitfullrepositoryname` |
+| `targetBranch` | `targetBranch` (reviews and the GitLab build) |
+| `gitsha` | `gitsha` (GitHub review) |
+| `commitMessage` | `COMMIT_MESSAGE` |
+| `commitMessagePattern` | `COMMIT_MESSAGE_PATTERN` |
+| `gitbranch`, `gitauthor`, `gitavatar`, `gitchangeurl` | `results.tekton.dev/resultAnnotations` only |
 
-| TriggerBinding Param | Extracted From | TriggerTemplate Usage |
-|---------------------|----------------|----------------------|
-| `git-source-url` | `body.repository.clone_url` | `$(tt.params.git-source-url)` |
-| `git-source-revision` | `body.pull_request.base.ref` | `$(tt.params.git-source-revision)` |
-| `gitsha` | `body.pull_request.merge_commit_sha` | `$(tt.params.gitsha)` |
-| `changeNumber` | `body.pull_request.number` | `$(tt.params.changeNumber)` |
-| `CODEBASE_NAME` | `extensions.codebase` | `$(tt.params.CODEBASE_NAME)` |
-| `CODEBASEBRANCH_NAME` | `extensions.codebasebranch` | `$(tt.params.CODEBASEBRANCH_NAME)` |
-| `PIPELINE_NAME` | `extensions.pipelines.build` | `$(tt.params.PIPELINE_NAME)` → **DYNAMIC pipeline ref** |
+The annotation `results.tekton.dev/resultAnnotations` also repeats the revision, target branch, change number and repository. Pipeline params that no trigger passes, such as `pipelineUrl`, need a default in the Pipeline.
 
-### TriggerTemplate → PipelineRun
+## Example: Merged GitHub PR
 
 ```yaml
-# In TriggerTemplate
-spec:
-  pipelineRef:
-    name: $(tt.params.PIPELINE_NAME)    # From extensions.pipelines.build
-  params:
-    - name: git-source-url
-      value: $(tt.params.git-source-url)
-    - name: CODEBASE_NAME
-      value: $(tt.params.CODEBASE_NAME)
-    # ...
-```
+# TriggerBinding github-binding-build
+- name: gitrepositoryurl
+  value: "$(body.repository.ssh_url)"      # git@github.com:myorg/myapp.git
+- name: gitrevision
+  value: "$(body.pull_request.base.ref)"   # main
+- name: pipelineName
+  value: $(extensions.pipelines.build)     # github-python-fastapi-app-build-default
 
-### PipelineRun → Pipeline Tasks
-
-```yaml
-# PipelineRun created with:
-spec:
-  params:
-    - name: git-source-url
-      value: "https://github.com/org/repo.git"
-    - name: CODEBASE_NAME
-      value: "my-app"
-```
-
-Tasks reference: `$(params.git-source-url)`, `$(params.CODEBASE_NAME)`
-
-## Review Pipeline Parameters
-
-### TriggerBinding → TriggerTemplate
-
-| Trigger Binding Param | Extracted From | TriggerTemplate Usage |
-|----------------------|----------------|----------------------|
-| `git-source-url` | `body.pull_request.head.repo.clone_url` | `$(tt.params.git-source-url)` |
-| `git-source-revision` | `body.pull_request.head.ref` | `$(tt.params.git-source-revision)` |
-| `git-refspec` | `body.pull_request.head.ref:...` | `$(tt.params.git-refspec)` |
-| `targetBranch` | `body.pull_request.base.ref` | `$(tt.params.targetBranch)` |
-| `changeNumber` | `body.pull_request.number` | `$(tt.params.changeNumber)` |
-| `gitsha` | `body.pull_request.head.sha` | `$(tt.params.gitsha)` |
-| `PIPELINE_NAME` | `extensions.pipelines.review` | `$(tt.params.PIPELINE_NAME)` → **DYNAMIC pipeline ref** |
-
-## Critical Parameter: PIPELINE_NAME
-
-### Why Dynamic?
-
-Different codebases may use different pipeline implementations:
-
-- Java 17 app: `github-maven-java17-app-build-default`
-- Python app: `github-python-fastapi-app-build-default`
-- Go app: `github-go-gin-app-build-default`
-
-Pipeline name is stored in `CodebaseBranch.Spec.Pipelines.{type}` and can be customized per codebase.
-
-### Flow
-
-```
-1. VCS Webhook arrives
-2. EDP Interceptor:
-   - Finds Codebase CR (matches GitUrlPath)
-   - Finds CodebaseBranch CR (matches branch)
-   - Reads CodebaseBranch.Spec.Pipelines.Build
-   - Returns: extensions.pipelines.build = "github-maven-java17-app-build-default"
-3. TriggerBinding extracts:
-   - name: PIPELINE_NAME
-     value: $(extensions.pipelines.build)
-4. TriggerTemplate creates PipelineRun:
-   spec:
-     pipelineRef:
-       name: $(tt.params.PIPELINE_NAME)
-5. PipelineRun references correct pipeline for that codebase
-```
-
-### Anti-Pattern (DO NOT DO)
-
-```yaml
-# WRONG - Hardcoded pipeline name
-spec:
-  pipelineRef:
-    name: github-java-springboot-app-build-default    # ❌ Hardcoded
-
-# RIGHT - Dynamic pipeline name
-spec:
-  pipelineRef:
-    name: $(tt.params.PIPELINE_NAME)    # From CodebaseBranch
-```
-
-## Complete Example: GitHub PR Merged
-
-### 1. Webhook Payload (Simplified)
-
-```json
-{
-  "action": "closed",
-  "pull_request": {
-    "merged": true,
-    "number": 42,
-    "base": {"ref": "main"},
-    "merge_commit_sha": "abc123"
-  },
-  "repository": {
-    "clone_url": "https://github.com/myorg/myapp.git"
-  }
-}
-```
-
-### 2. After EDP Interceptor
-
-Extensions added:
-
-```json
-{
-  "extensions": {
-    "codebase": "myapp",
-    "codebasebranch": "myapp-main",
-    "pipelines": {
-      "build": "github-python-fastapi-app-build-default"
-    }
-  }
-}
-```
-
-### 3. TriggerBinding Extracts
-
-```yaml
+# TriggerTemplate github-build-template, resourcetemplates[0].spec
+pipelineRef:
+  name: $(tt.params.pipelineName)
 params:
   - name: git-source-url
-    value: "https://github.com/myorg/myapp.git"
+    value: $(tt.params.gitrepositoryurl)
   - name: git-source-revision
-    value: "main"
-  - name: gitsha
-    value: "abc123"
-  - name: changeNumber
-    value: "42"
-  - name: CODEBASE_NAME
-    value: "myapp"
-  - name: CODEBASEBRANCH_NAME
-    value: "myapp-main"
-  - name: PIPELINE_NAME
-    value: "github-python-fastapi-app-build-default"
+    value: $(tt.params.gitrevision)
 ```
-
-### 4. TriggerTemplate Creates PipelineRun
-
-```yaml
-apiVersion: tekton.dev/v1
-kind: PipelineRun
-metadata:
-  generateName: myapp-github-python-fastapi-app-build-default-
-  labels:
-    app.edp.epam.com/codebase: myapp
-    app.edp.epam.com/codebasebranch: myapp-main
-    app.edp.epam.com/pipelinetype: build
-spec:
-  pipelineRef:
-    name: github-python-fastapi-app-build-default    # From PIPELINE_NAME
-  params:
-    - name: git-source-url
-      value: "https://github.com/myorg/myapp.git"
-    - name: git-source-revision
-      value: "main"
-    - name: gitsha
-      value: "abc123"
-    - name: CODEBASE_NAME
-      value: "myapp"
-```
-
-### 5. Pipeline Executes
-
-Pipeline `github-python-fastapi-app-build-default` runs with parameters, executing tasks like:
-
-- init-values
-- get-version
-- python (compile, test)
-- container-build
-- etc.
-
-For debugging parameter issues and troubleshooting common failures, see `operations.md`.

@@ -1,6 +1,6 @@
 ---
 name: Map User Journeys
-description: This skill should be used when the user asks to "map a user journey", "create a journey map", "map the customer experience", "identify touchpoints and pain points", "experience map", or "service blueprint". Creates comprehensive user journey maps with touchpoints, emotions, pain points, and improvement opportunities that inform Epic features.
+description: This skill should be used when the user wants a user or customer journey mapped — a journey map, experience map, service blueprint, or analysis of touchpoints and pain points. Creates comprehensive user journey maps with touchpoints, emotions, pain points, and improvement opportunities that inform Epic features.
 argument-hint: <journey-or-persona-scope>
 allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion, TodoWrite]
 authors:
@@ -13,7 +13,7 @@ Create comprehensive user journey maps that visualize user experiences and ident
 
 ## Workflow
 
-1. **Confirm scope and inputs.** Identify the journey/persona from `$ARGUMENTS`. Confirm the PRD is accessible, customer segments/user types are identified, current workflows are known, and user feedback/analytics are available. If a referenced input is missing, report the exact path and HALT. Use TodoWrite to track the 6 workflow steps. Use AskUserQuestion if the persona or journey scope is ambiguous.
+1. **Confirm scope and inputs.** Identify the journey/persona from `$ARGUMENTS`. Confirm the PRD is accessible, customer segments/user types are identified, current workflows are known, and user feedback/analytics are available. If a referenced input is missing, report the exact path and HALT. Track the 6 workflow steps. Use AskUserQuestion if the persona or journey scope is ambiguous.
 2. **Apply methodologies.** Use techniques from the `business-analysis-methodologies` skill, grounding the map in real user research rather than assumptions.
 3. **Structure with the template.** Use `references/user-journey-template.md` for journey documentation; populate the relevant sections.
 4. **Research.** Conduct user interviews, review usage analytics and feedback, and identify all touchpoints across digital, physical, and human channels.

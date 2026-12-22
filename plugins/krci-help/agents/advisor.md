@@ -2,7 +2,7 @@
 name: advisor
 description: |
   Use this agent when the user needs orientation in the KubeRocketCI (KRCI) Claude Code plugin ecosystem: which plugin/agent/skill to use for a given goal, how the SDLC AI framework pipeline flows (project brief → PRD → epic → story → architecture → code → test → marketing), which artifact comes from which role, or how to chain plugins for an end-to-end use case. This agent guides and routes — it does NOT write product code or author SDLC documents itself.
-tools: [Read, Grep, Glob, AskUserQuestion]
+tools: [Read, Grep, Glob, Skill, AskUserQuestion]
 model: inherit
 color: cyan
 authors:

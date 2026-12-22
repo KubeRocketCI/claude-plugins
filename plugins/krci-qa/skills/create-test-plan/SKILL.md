@@ -1,6 +1,6 @@
 ---
 name: Create Test Plan
-description: This skill should be used when the user asks to "create a test plan", "write a test plan", "plan testing for a story or epic", "define test scope", "set entry/exit criteria", or "define quality gates". Produces one test-plan document — scope, risk-based strategy, resource plan, and measurable quality gates — at the planning stage, before individual cases exist. For the cases themselves use generate-test-cases; for technique and standards reference use testing-methodologies.
+description: This skill should be used when the user needs a test plan, or test scope, entry/exit criteria, or quality gates for a story, epic, or release. Produces one test-plan document — scope, risk-based strategy, resource plan, and measurable quality gates — at the planning stage, before individual cases exist. For the cases themselves use generate-test-cases; for technique and standards reference use testing-methodologies.
 argument-hint: <feature-or-release>
 allowed-tools: [Read, Write, Edit, Grep, Glob]
 authors:

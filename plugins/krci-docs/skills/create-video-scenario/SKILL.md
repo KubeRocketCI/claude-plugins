@@ -1,6 +1,6 @@
 ---
 name: KRCI Video Scenario Writer
-description: This skill should be used when the user asks to "write a video scenario", "write a script for a video", "plan a video about X", "update the scenario for my video", or "help me script a KubeRocketCI overview video". Writes or revises a narration script for a short KubeRocketCI overview/tutorial video, structured for a slide-deck + hands-on recording workflow. For building the React presentation app itself, defer to create-video-presentation-app.
+description: This skill should be used when the user is planning a video or writing or updating its scenario or script, in particular a KubeRocketCI overview video. Writes or revises a narration script for a short KubeRocketCI overview/tutorial video, structured for a slide-deck + hands-on recording workflow. For building the React presentation app itself, defer to create-video-presentation-app.
 argument-hint: <topic> [existing-scenario-file]
 allowed-tools: [Read, Write, Edit, Grep, Glob, WebFetch, Bash, AskUserQuestion]
 authors:

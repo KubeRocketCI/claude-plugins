@@ -2,7 +2,7 @@
 
 Complete map of the KubeRocketCI Claude Code marketplace. Use this to give the user the exact handle to invoke. Counts and contents reflect the marketplace at the time of writing; if a plugin has changed, prefer what is actually installed.
 
-> **Maintenance:** this inventory is hardcoded. When a plugin is added, removed, or its agents/commands/skills change, update the **three** hand-maintained surfaces together: this file, the `/krci-help:help` command (`commands/help.md`), and the marketplace manifest (`.claude-plugin/marketplace.json`).
+> **Maintenance:** this inventory is hardcoded. When a plugin is added, removed, or its agents/commands/skills change, update the hand-maintained surfaces together: this file, the `/krci-help:help` command (`commands/help.md`), the marketplace manifest (`.claude-plugin/marketplace.json`), and the architecture table in the repo `CLAUDE.md` when a plugin or a whole component type is added or removed.
 
 Legend: **DEV** = writes/reviews code or config (assumes a codebase). **AGNOSTIC** = planning/analysis/testing/writing artifacts (any project). **META** = describes the ecosystem.
 

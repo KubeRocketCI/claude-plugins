@@ -1,6 +1,6 @@
 ---
 name: Generate Test Cases
-description: This skill should be used when the user asks to "write manual test cases", "create a test cases document", "document test steps and expected results", or "turn acceptance criteria into manual test steps" — and it is the default for a bare "write test cases" / "generate test cases" when no automation format is specified. Produces detailed, executable manual test cases as structured Markdown (functional, negative, edge, and non-functional) with traceability to Story acceptance criteria. For executable Gherkin/`.feature` automation use generate-auto-test-cases; for the overarching plan use create-test-plan.
+description: This skill should be used when the user needs manual test cases — a test cases document with steps and expected results, often derived from acceptance criteria — and it is the default for a bare "write test cases" / "generate test cases" when no automation format is specified. Produces detailed, executable manual test cases as structured Markdown (functional, negative, edge, and non-functional) with traceability to Story acceptance criteria. For executable Gherkin/`.feature` automation use generate-auto-test-cases; for the overarching plan use create-test-plan.
 argument-hint: <feature-or-story>
 allowed-tools: [Read, Write, Edit, Grep, Glob]
 authors:

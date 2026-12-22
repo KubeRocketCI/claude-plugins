@@ -1,6 +1,6 @@
 ---
 name: Status Report
-description: This skill should be used when the user asks to "create a status report", "generate a project report", "write a progress report", "update the status report", "report project performance", or "produce a stakeholder update". Creates or updates a comprehensive project status report communicating schedule, cost, scope, risk, and forecast information to stakeholders.
+description: This skill should be used when the user needs a project status or progress report, new or updated, or a stakeholder update on project performance. Creates or updates a comprehensive project status report communicating schedule, cost, scope, risk, and forecast information to stakeholders.
 argument-hint: <project-name-or-path>
 allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion, TodoWrite]
 authors:
@@ -13,7 +13,7 @@ Create or update a project status report that provides stakeholders with clear v
 
 ## Workflow
 
-1. **Confirm scope and target.** Identify the project from `$ARGUMENTS`. For a new report, confirm access to the project plan, schedule, budget documents, risk register, and quality metrics; use AskUserQuestion if performance data sources are unclear. For an update, confirm the previous report and current performance data are available. If any required input is missing, report the exact path and HALT. Use TodoWrite to track each report section.
+1. **Confirm scope and target.** Identify the project from `$ARGUMENTS`. For a new report, confirm access to the project plan, schedule, budget documents, risk register, and quality metrics; use AskUserQuestion if performance data sources are unclear. For an update, confirm the previous report and current performance data are available. If any required input is missing, report the exact path and HALT. Track each report section.
 2. **Apply methodology.** Reference the `project-management-methodology` skill for PMBoK performance reporting principles, earned value management (EVM) metrics, and dashboard standards.
 3. **Collect performance data.** Gather current schedule, cost, and scope performance data with clear source references. For updates, compare current performance with the previous reporting period and identify significant changes or trends. Data required includes SPI/CPI metrics, milestone completion status, budget actuals vs. planned, risk register updates, quality metrics, and team performance and resource utilization.
 4. **Analyze performance.** Calculate performance indices and variance analysis. Assess root causes for significant variances. Analyze trends across reporting periods and evaluate effectiveness of previous corrective actions. Update risk and issue status, document new risks, and identify items requiring stakeholder decisions.

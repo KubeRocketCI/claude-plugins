@@ -6,7 +6,7 @@ allowed-tools: []
 
 # KRCI Tribe Map
 
-Print the ecosystem map below. Keep it DRY and terse — caveman tone, short lines, no marketing fluff. This is hardcoded reference; do NOT scan the filesystem.
+Print the ecosystem map below as written, with no added commentary. This is hardcoded reference; do NOT scan the filesystem.
 
 <!-- MAINTAINER (do not print): this map is hand-maintained. When a plugin's agents/commands/skills change, update it together with skills/krci-sdlc-framework/references/plugin-mapping.md and ../../.claude-plugin/marketplace.json. -->
 

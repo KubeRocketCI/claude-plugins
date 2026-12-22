@@ -1,39 +1,35 @@
 # Task Discovery Guide
 
-Instead of maintaining a static task catalog, explore the actual repository to find current task definitions.
-
 ## Where to Find Tasks
 
 ```text
 charts/pipelines-library/templates/tasks/
-├── *.yaml                    # Top-level tasks (maven.yaml, go.yaml, npm.yaml, etc.)
-└── <category>/               # Organized subdirectories
-    ├── cd/                   # Deployment tasks
-    ├── sonar/                # SonarQube scanning variants
-    ├── getversion/           # Version strategies (default, edp, semver)
-    ├── helm-libraries/       # Helm library tasks
-    ├── autotests/            # Test runner tasks
-    └── gitops/               # GitOps tasks
+├── *.yaml                    # Top-level tasks
+├── cd/                       # Deployment and quality gates
+├── sonar/                    # SonarQube variants
+├── getversion/               # defaulttype/ and edptype/ version tasks
+├── helm-libraries/           # Helm library chart tasks
+├── autotests/                # Test runner
+├── autotest-cd-pipeline/     # CD pipeline autotests
+└── gitops/                   # GitOps tasks
 ```
 
-## How to Extract Task Details
-
-Each `.yaml` file contains a Helm-wrapped Tekton Task. The structure is consistent:
+## Task Structure
 
 ```yaml
-{{ if .Values.pipelines.deployableResources.tasks }}
+{{ if .Values.pipelines.deployableResources.tasks }}   # Feature flag wrapper
 apiVersion: tekton.dev/v1
 kind: Task
 metadata:
-  name: <task-name>            # Always matches filename
+  name: <task-name>
 spec:
-  params:                      # Input parameters with defaults
+  workspaces:
+    - name: source
+  params:
     - name: PARAM_NAME
       type: string
       default: "value"
-  workspaces:                  # Required workspaces
-    - name: source
-  steps:                       # Execution steps
+  steps:
     - name: step-name
       image: <container-image>
       script: |
@@ -41,31 +37,26 @@ spec:
 {{ end }}
 ```
 
-Ignore the outer `{{ if ... }}` Helm conditional — it's a feature flag wrapper. The core Tekton structure inside is standard.
-
-## Common Exploration Commands
+## Exploration Commands
 
 ```bash
-# List all task files
-find charts/pipelines-library/templates/tasks/ -name "*.yaml" | sort
+# Task names per file
+rg -A2 '^kind: Task' charts/pipelines-library/templates/tasks/
 
-# Find a specific task by name
-grep -rl "name: maven" charts/pipelines-library/templates/tasks/
+# Params and workspaces of rendered tasks
+helm template charts/pipelines-library | yq 'select(.kind == "Task" and .metadata.name == "maven") | .spec | pick(["params", "workspaces"])'
 
-# Extract params from a task
-grep -A2 "name:" charts/pipelines-library/templates/tasks/maven.yaml | head -20
-
-# See which tasks a pipeline references
-grep "taskRef" charts/pipelines-library/templates/pipelines/java/maven/*.yaml
+# Pipelines that use a task
+rg -A2 'taskRef' charts/pipelines-library/templates/pipelines/java/maven/
 ```
 
-## Task Categories
+## Task Areas
 
-Tasks are organized into 6 functional areas. Rather than listing them all, explore each area:
-
-1. **Language-Specific** — Top-level files: `maven.yaml`, `gradle.yaml`, `npm.yaml`, `go.yaml`, `python.yaml`, `dotnet.yaml`, `c.yaml`
-2. **Quality & Analysis** — `sonar/` subdirectory + `helm-lint.yaml`, `docker-lint.yaml`
-3. **VCS & Status** — `git-clone.yaml`, `github-set-status.yaml`, `gitlab-set-status.yaml`, etc.
-4. **Build & Deploy** — `kaniko.yaml`/`buildkit.yaml`, `helm-push.yaml`, `deploy-helm.yaml`
-5. **Infrastructure** — `terraform.yaml`, `get-cache.yaml`, `save-cache.yaml`, `getversion/`
-6. **Specialized** — `init-values.yaml`, `run-autotests.yaml`, `cd/` subdirectory
+| Area | Files |
+|------|-------|
+| Language build and test | `maven`, `gradle`, `npm`, `go`, `python`, `dotnet`, `ansible`, `edp-*` |
+| Quality and security | `sonar/`, `helm-lint`, `hadolint`, `gitops/yaml-lint`, `image-scan*`, `trivy-scan`, `security` |
+| VCS and status | `git-clone`, `git-cli`, `*-set-status`, `gitlab-set-label`, `gerrit-ssh-cmd` |
+| Build and deploy | `kaniko`, `buildkit`, `helm-push`, `cd/`, `update-cbis`, `promote-images` |
+| Infrastructure and utility | `terraform`, `get-cache`, `save-cache`, `getversion/`, `ecr-to-docker` |
+| Specialized | `init-values`, `check-helm-chart-name`, `commit-validate`, `autotests/` |
