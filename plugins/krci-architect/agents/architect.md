@@ -1,7 +1,7 @@
 ---
 name: architect
 description: |
-  Use this agent when planning features or epics for KubeRocketCI, making architectural decisions, or coordinating work across multiple KRCI component repositories (discovered from the krci-workspace checkout).
+  Use this agent when planning features or epics for KubeRocketCI, making architectural decisions, or coordinating work across multiple KRCI component repositories (discovered from the krci-workspace checkout). Not for implementation within a single repository (use the go-dev or devops agent).
 model: inherit
 color: magenta
 tools: ["Read", "Grep", "Glob", "Bash", "WebSearch", "WebFetch", "Skill", "Task", "TaskCreate", "TaskUpdate", "TaskList", "AskUserQuestion"]

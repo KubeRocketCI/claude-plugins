@@ -1,7 +1,7 @@
 ---
 name: go-dev
 description: |
-  Use this agent for Go code implementation, Kubernetes operator development, CRD creation, controller reconciliation, or Go code review within KubeRocketCI.
+  Use this agent for Go code implementation, Kubernetes operator development, CRD creation, controller reconciliation, or Go code review within KubeRocketCI. Not for cross-repo architecture design (use the architect agent) or Tekton and GitLab CI work (use the devops agent).
 tools: [Read, Write, Edit, Grep, Glob, Bash, Skill]
 model: inherit
 color: green

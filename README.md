@@ -41,7 +41,9 @@ flowchart LR
 
 ```bash
 claude plugin marketplace add KubeRocketCI/claude-plugins
-claude plugin install krci-help krci-architect krci-godev krci-devops krci-general krci-ba krci-product krci-qa krci-docs krci-release
+for p in krci-help krci-architect krci-godev krci-devops krci-general krci-ba krci-product krci-qa krci-docs krci-release krci-triage; do
+  claude plugin install "$p@kuberocketci-plugins"
+done
 ```
 
 ## Plugins

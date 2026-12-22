@@ -37,10 +37,10 @@ Install from the KubeRocketCI marketplace:
 claude plugin install krci-qa
 ```
 
-Or install locally:
+Or load a local copy for one session:
 
 ```bash
-claude plugin install --local /path/to/krci-qa
+claude --plugin-dir /path/to/krci-qa
 ```
 
 ## Usage

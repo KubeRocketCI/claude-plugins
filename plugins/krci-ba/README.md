@@ -28,10 +28,10 @@ Install from the KubeRocketCI marketplace:
 claude plugin install krci-ba
 ```
 
-Or install locally:
+Or load a local copy for one session:
 
 ```bash
-claude plugin install --local /path/to/krci-ba
+claude --plugin-dir /path/to/krci-ba
 ```
 
 ## Usage

@@ -45,7 +45,7 @@ git -C sources/edp-install log --format='%h %s' --cherry-pick --right-only --no-
   origin/release/X.Y...origin/master
 ```
 
-Drop the noise commits (`../../../references/release-sources.md`, Noise).
+Drop the noise commits (`release-sources.md`, Noise).
 
 Per commit: state what the installer will lack; ask cherry-pick onto `release/X.Y` before the pin
 commit, or leave for the next minor. PR body: "Not in this release". Not a blocker. Same check for a

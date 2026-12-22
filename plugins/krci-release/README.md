@@ -40,7 +40,8 @@ release notes and release docs, executed from a krci-workspace.
 
 ```bash
 claude plugin marketplace add KubeRocketCI/claude-plugins
-claude plugin install krci-release krci-general
+claude plugin install krci-release
+claude plugin install krci-general
 ```
 
 Commit messages come from `/krci-general:commit`.

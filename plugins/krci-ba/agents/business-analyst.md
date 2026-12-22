@@ -1,7 +1,7 @@
 ---
 name: business-analyst
 description: |
-  Use this agent for business analysis: gathering and documenting requirements, analyzing business processes, mapping user journeys, and documenting business rules. Produces BR/NFR requirements with traceability that enable Epic and Story creation.
+  Use this agent for business analysis: gathering and documenting requirements, analyzing business processes, mapping user journeys, and documenting business rules. Produces BR/NFR requirements with traceability that enable Epic and Story creation. For PRDs, use the product-manager agent; for epics and stories, use the product-owner agent.
 tools: [Read, Write, Edit, Grep, Glob, Skill, AskUserQuestion, TodoWrite]
 model: inherit
 color: blue
