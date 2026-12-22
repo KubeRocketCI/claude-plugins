@@ -14,7 +14,6 @@ The canonical end-to-end pipeline.
 4. **krci-architect / architect** — design the solution and validate it (`/krci-architect:plan-feature`, `technical-review`). Gate: architecture reviewed before code.
 5. **Implement** — choose by surface:
    - Go / operator / CRD → **krci-godev / go-dev**
-   - Portal UI → **krci-fullstack / fullstack-dev** (`/krci-fullstack:implement-feature`)
    - CI/CD → **krci-devops / devops**
    - *No source checked out yet? Provision the workspace first with `/krci-triage:bootstrap-workspace` (clones the KRCI components you need into one place).*
 6. **krci-general** — review and commit along the way (`/krci-general:review`, `/krci-general:commit`).
@@ -51,19 +50,7 @@ Reference skills: `edp-tekton-standards`, `edp-tekton-triggers`.
 
 ---
 
-## 4. Build a portal feature
-
-*Setup: clone the source with `/krci-triage:bootstrap-workspace` (krci-portal alone, or all components) if you don't have it yet.*
-
-1. **krci-architect / architect** — `/krci-architect:plan-feature` if the feature crosses repos or needs design.
-2. **krci-fullstack / fullstack-dev** — `/krci-fullstack:implement-feature` (components, forms, tables, routes, permissions, API).
-3. For bugs instead of features: `/krci-fullstack:fix-issue`.
-4. **krci-fullstack** — apply `testing-standards` (Vitest + Storybook).
-5. **krci-general** — `/krci-general:review` and `/krci-general:commit`.
-
----
-
-## 5. Plan a project (governance)
+## 4. Plan a project (governance)
 
 Agnostic; no code involved.
 
@@ -73,7 +60,7 @@ Agnostic; no code involved.
 
 ---
 
-## 6. Go-to-market
+## 5. Go-to-market
 
 Requires an approved PRD and an MVP.
 
@@ -83,7 +70,7 @@ Requires an approved PRD and an MVP.
 
 ---
 
-## 7. Requirements clean-up (mid-pipeline)
+## 6. Requirements clean-up (mid-pipeline)
 
 When the PRD exists but requirements are weak or the backlog is unclear.
 
@@ -101,7 +88,7 @@ Most users join mid-pipeline. Match their words to a stage:
 - "requirements", "what exactly" → business-analyst, then PRD
 - "backlog", "epic", "story" → product-owner
 - "design", "architecture", "which repos" → architect
-- "implement", "code it" → go-dev / fullstack-dev / devops by surface
+- "implement", "code it" → go-dev / devops by surface
 - "test", "QA", "defects" → krci-qa
 - "docs", "slides" → technical-writer
 - "launch", "pitch", "sales" → product-marketing-manager

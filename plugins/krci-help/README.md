@@ -23,7 +23,7 @@ Ask it "which plugin should I use for X?" or "how do I take this from idea to sh
 
 ### `krci-sdlc-framework` skill — the stored knowledge
 
-Reference knowledge consumed by the advisor (and available to any session): the artifact pipeline with dependencies and quality gates, the full plugin/agent/skill inventory, and ready-made runnable pipelines (idea-to-shipped-feature, onboard-a-tekton-pipeline, ship-a-go-operator, build-a-portal-feature, plan-a-project, go-to-market).
+Reference knowledge consumed by the advisor (and available to any session): the artifact pipeline with dependencies and quality gates, the full plugin/agent/skill inventory, and ready-made runnable pipelines (idea-to-shipped-feature, onboard-a-tekton-pipeline, ship-a-go-operator, plan-a-project, go-to-market).
 
 ## The SDLC pipeline at a glance
 
@@ -39,7 +39,6 @@ Project Brief → PRD → Epic → Story → Architecture → Code → Test → 
 | Plan, risk | krci-product (project-manager) |
 | Architecture | krci-architect |
 | Code (Go) | krci-godev |
-| Code (portal) | krci-fullstack |
 | CI/CD | krci-devops |
 | Test | krci-qa |
 | Docs | krci-docs |

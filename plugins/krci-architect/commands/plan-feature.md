@@ -89,7 +89,7 @@ This phase requires a user decision. Present options; do not pick one.
 1. **CHECKPOINT**: Ask user whether to delegate to agents and start implementation, save the plan for later, or revise the plan
 2. **WAIT for user decision**
 3. **If implement now**: Launch appropriate agents **in parallel** via Task tool. Provide each agent with clear context from the architecture design: what to implement, which files to modify/create, integration points with other components.
-   - **krci-fullstack**: Portal UI, React components, tRPC APIs, forms, tables
+   - **general-purpose**, reading `krci-portal/CLAUDE.md` first: portal
    - **krci-devops**: Tekton pipelines, tasks, triggers, Helm charts
    - **krci-godev**: Kubernetes operators, CRDs, controllers, Go code
 

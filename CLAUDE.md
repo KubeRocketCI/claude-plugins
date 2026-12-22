@@ -28,7 +28,6 @@ The repo is a **marketplace** (`.claude-plugin/marketplace.json`) containing ind
 | **krci-help** | agent + commands + skill | meta | Ecosystem guide + SDLC framework knowledge |
 | **krci-triage** | commands + skill + mod | dev | Jira-driven bug triage: testbed setup, workspace bootstrap, reproduce-fix-verify on a real cluster |
 | **krci-architect** | agent + commands + skills | dev | Cross-repo architecture planning |
-| **krci-fullstack** | agent + commands + skills | dev | React/TypeScript/Radix UI portal development |
 | **krci-devops** | agent + commands + skills | dev | Tekton pipeline/task/trigger automation, GitLab CI components |
 | **krci-godev** | agent + command + skill + references | dev | Go operator and CRD development |
 | **krci-general** | agent + commands | dev (utility) | General utilities (code review, commit message generation) |
@@ -72,7 +71,7 @@ Several surfaces describe the marketplace contents by hand and **must be updated
 - Agent descriptions state the categories of intent the agent handles, plus the agents it should not be used instead of. No `<example>`/`<commentary>` dialogue blocks — they ride in every request and generalize worse than the intent statement
 - Skills use progressive disclosure: lean SKILL.md pointing to detailed `references/` files
 - Agents use `model: inherit` — except `krci-general`'s `code-reviewer`, which deliberately pins `model: sonnet` so reviews run on a consistent, cost-appropriate model. Don't switch it to `inherit` without reason.
-- Skill descriptions follow the house pattern: third person, opening with "This skill should be used when…", the categories of work the skill covers plus the API symbols and identifiers a user would actually type (`FilterProvider`, `useAppForm`, `PageWrapper`), and a closing "for X, defer to Y" negative scope. Do not list near-synonymous phrasings of the same request — descriptions ride in every request, and a phrase list generalizes worse than the intent statement
+- Skill descriptions follow the house pattern: third person, opening with "This skill should be used when…", the categories of work the skill covers plus the API symbols and identifiers a user would actually type (`EventListener`, `TriggerBinding`, `golangci-lint`), and a closing "for X, defer to Y" negative scope. Do not list near-synonymous phrasings of the same request — descriptions ride in every request, and a phrase list generalizes worse than the intent statement
 - Keep `CLAUDE.md` free of dynamic data (plugin versions, exact component counts) — that lives in `plugin.json` and the filesystem; mirroring it here only invites drift
 - Changing any of a plugin's files requires a `version` bump in that plugin's `.claude-plugin/plugin.json` — CI (`check-plugin-version.yml`) enforces that the version *increases* per changed plugin (it does not mandate a specific level). Pick the level per semver: PATCH = fixes/typos, MINOR = new commands/skills/agents or behavior changes, MAJOR = breaking interface/structure changes
 - All plugins use Apache-2.0 license, author "KubeRocketCI Team"

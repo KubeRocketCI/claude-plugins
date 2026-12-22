@@ -32,13 +32,6 @@ TWO KIND PLUGIN:
 - SKILL: run-golangci-lint.
 - USE WHEN: you build Go. you build operator. you fix lint.
 
-**krci-fullstack — PORTAL HUNTER**
-
-- AGENT: fullstack-dev. React + TypeScript + Radix + Tailwind + tRPC. portal UI.
-- CMD: /krci-fullstack:implement-feature, /krci-fullstack:fix-issue.
-- SKILL: component, form, table, filter, routing-permissions, k8s-resources, api-integration, testing, tour, portal-tech-stack.
-- USE WHEN: you build portal screen. you fix portal bug.
-
 **krci-devops — PIPE HUNTER**
 
 - AGENT: devops. Tekton pipeline. Tekton task. trigger. GitLab CI component.
@@ -126,7 +119,6 @@ WHO DO WHAT:
 | plan project, risk | krci-product (project-manager) |
 | architecture, design | krci-architect (architect) |
 | code — Go / operator | krci-godev (go-dev) |
-| code — portal UI | krci-fullstack (fullstack-dev) |
 | CI/CD pipeline | krci-devops (devops) |
 | test, defect | krci-qa (qa-engineer, automation-qa-engineer) |
 | docs, slides, overview videos | krci-docs (technical-writer) |

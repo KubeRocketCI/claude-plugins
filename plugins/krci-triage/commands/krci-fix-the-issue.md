@@ -17,8 +17,8 @@ path is omitted, discover it (Phase 0); never hardcode cluster specifics.
 **Load the `krci-testbed` skill now** — its "Locate the workspace and testbed" section
 covers resolving `$2`/`$3` and reading their `CLAUDE.md` files (step 2 below), and the rest
 of the skill defines the techniques/gotchas for operator rebuilds, kubectl reproduction,
-headless Portal checks, and posting to Jira. Load component skills (e.g. from krci-godev /
-krci-fullstack) later, once Phase 2 reveals which repos/layers are involved.
+headless Portal checks, and posting to Jira. Load component skills (e.g. from krci-godev)
+later, once Phase 2 reveals which repos/layers are involved.
 
 ---
 
