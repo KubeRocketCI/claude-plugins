@@ -1,6 +1,6 @@
 ---
 description: Review code, then purge comment noise and fragile values
-argument-hint: <file-path-or-scope>
+argument-hint: "[file-path-or-scope]"
 allowed-tools: [Bash, Read, Edit, Grep, Glob, Agent]
 ---
 
@@ -28,7 +28,7 @@ Each agent should use `subagent_type: "krci-general:code-reviewer"`.
 After all 4 agents complete:
 
 1. Merge findings, deduplicate issues reported by multiple agents
-2. Sort by severity (Critical first, then Important)
+2. Sort by severity (Critical, Important, Minor), then confidence
 3. Sanity-check every finding before acting on it. Agents assert mechanisms confidently and sometimes wrongly. When a finding rests on a claim you can check cheaply — an exception chain's depth, what a library actually raises, whether a value is really unused — check it and drop the finding if it does not hold. Report which findings you dropped and why.
 
 ## Purge and Apply
@@ -64,6 +64,9 @@ Give the user a unified report:
 
 ### Important Issues
 - [issue with file:line, confidence score, and fix suggestion]
+
+### Minor or below 80
+- [one line each]
 
 ### Dropped on verification
 - [finding, and the check that disproved it]

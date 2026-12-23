@@ -10,7 +10,7 @@ This Claude Code plugin consolidates general-purpose development utilities used 
 
 ### Commit Message Generation
 
-- Analyzes only staged files (`git diff --cached`)
+- Commits the files you name, else the staged changes, else the files changed in the current session
 - Generates conventional commit messages with appropriate types (feat, fix, docs, refactor, etc.)
 - Focuses on **why** changes were made and **what** they implement/address (not file listings)
 - Short subject lines (max 180 characters) with detailed body when needed
@@ -20,7 +20,7 @@ This Claude Code plugin consolidates general-purpose development utilities used 
 ### Code Review
 
 - Launches 4 parallel review agents with different focuses (simplicity, bugs, conventions, comment hygiene and fragile state)
-- Confidence-based filtering (only reports issues with confidence >= 80)
+- Confidence scoring: all bug, security and convention findings are reported; comment and fragile-state fixes need confidence >= 80
 - Enforces comment hygiene in both directions: comments that restate the code, and comments that argue instead of instruct — saying what the code is not, defending a rejected alternative, narrating history, or storing counts and timings in prose
 - Finds fragile state: values a human must bump by hand when something else changes (pinned counts, hand-copied derived values, empty allowlists, defaults repeated across signatures)
 - Purges and applies the comment and fragile-state fixes directly, then runs the project's lint and test gates; bugs and behaviour changes are reported for the user to decide
@@ -46,21 +46,16 @@ claude --plugin-dir /path/to/krci-general
 
 ### Generate Commit Message
 
-Stage your changes first, then generate the commit message:
-
-```bash
-git add .
-```
-
-Then in Claude Code:
+In Claude Code:
 
 ```
 /krci-general:commit
+/krci-general:commit src/app.ts
 ```
 
 The command will:
 
-1. Check for staged changes
+1. Select the named files, else the staged changes, else the files changed in the current session
 2. Analyze the changes to understand purpose and impact
 3. Generate a conventional commit message
 4. Display it in a code block for easy copying
@@ -130,7 +125,7 @@ The plugin generates commits following the standard format:
 
 ## Requirements
 
-- Git repository with staged changes
+- Git repository with changes to commit
 - Claude Code CLI
 
 ## Contributing
