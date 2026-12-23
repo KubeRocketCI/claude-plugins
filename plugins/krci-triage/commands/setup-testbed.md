@@ -16,16 +16,16 @@ If `$ARGUMENTS` is given, treat it as the parent directory; otherwise use the cu
 directory. Clone into `<target>/try-kuberocketci/`:
 
 ```bash
-git clone git@github.com:KubeRocketCI/try-kuberocketci.git
+git clone git@github.com:KubeRocketCI/try-kuberocketci.git <target>/try-kuberocketci
 ```
 
-If it already exists, refresh with `git -C try-kuberocketci pull --ff-only`. SSH unavailable?
+If it already exists, refresh with `git -C <target>/try-kuberocketci pull --ff-only`. SSH unavailable?
 Use `https://github.com/KubeRocketCI/try-kuberocketci.git`. Only ask the user (AskUserQuestion)
 if the location is genuinely ambiguous.
 
 ## Step 2: Read its docs and run its flow
 
-Read `try-kuberocketci/CLAUDE.md` and `README.md`, and run `make help`. Follow the repo's
+Read `<target>/try-kuberocketci/CLAUDE.md` and `README.md`, and run `make help` there. Follow the repo's
 documented sequence exactly (typically: a preflight/requirements check, then a stand-up
 target, then a token target) — these are long-running, so give them generous timeouts and
 prefer the status target over rebuilding if a cluster is already up. Honor every rule the

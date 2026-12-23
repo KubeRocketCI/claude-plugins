@@ -48,7 +48,7 @@ TWO KIND PLUGIN:
 
 **krci-general — TOOL BELT**
 
-- AGENT: code-reviewer. find bug. find risk. find broke rule. confidence filter.
+- AGENT: code-reviewer. find bug. find risk. find broke rule. score confidence.
 - CMD: /krci-general:commit, /krci-general:review.
 - USE WHEN: you commit. you want code review. any language.
 

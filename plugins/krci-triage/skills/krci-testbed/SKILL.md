@@ -1,6 +1,6 @@
 ---
 name: krci-testbed
-description: This skill should be used when the user wants to reproduce, deploy, or verify a code change against a running KubeRocketCI (KRCI) test cluster — running a component or portal change on the kind testbed, driving the portal headlessly, running end-to-end tests against the cluster, or writing the test outcome back to the Jira ticket. It encodes only the non-obvious, hard-won facts that the testbed and workspace repos do not document. For standing the cluster up, acquiring tokens, or switching contexts, defer to the testbed repo's own CLAUDE.md and Makefile targets directly.
+description: This skill should be used when the user wants to reproduce, deploy, or verify a code change against a running KubeRocketCI (KRCI) test cluster — running a component or portal change on the kind testbed, driving the portal headlessly, or writing the test outcome back to the Jira ticket. It encodes only the non-obvious, hard-won facts that the testbed and workspace repos do not document. For standing the cluster up, acquiring tokens, or switching contexts, defer to the testbed repo's own CLAUDE.md and Makefile targets directly.
 ---
 
 The testbed repo's `CLAUDE.md`, `README`, and `Makefile` are the authoritative source for the cluster architecture, QEMU rule, make targets (`make help`), the kube context name, the namespaces, the "use a self-contained Playwright script, not the MCP" rule with its setup recipe, and the zsh `$VAR` word-splitting caveat. The workspace's `sources/CLAUDE.md` documents the component map. This skill records only what those files do not.
@@ -33,17 +33,21 @@ the previous image after the test and remove only your own images.
 CGO_ENABLED=0 GOOS=linux GOARCH=<node-arch> go build -o dist/<binary>-<node-arch> ./<cmd-dir>
 docker build --build-arg TARGETARCH=<node-arch> -t <image>:<fresh-tag> <repo-dir>
 kind load docker-image <image>:<fresh-tag> --name <kind-cluster>
+kubectl --context <ctx> -n <ns> rollout history deploy/<deploy>
 kubectl --context <ctx> -n <ns> set image deploy/<deploy> '*=<image>:<fresh-tag>'
+kubectl --context <ctx> -n <ns> rollout status deploy/<deploy>
 ```
 
 Clean up:
 
 ```bash
+kubectl --context <ctx> -n <ns> rollout undo deploy/<deploy> --to-revision=<revision-before-test>
 docker exec <kind-cluster>-control-plane crictl rmi <image>:<fresh-tag>
 docker image rm <image>:<fresh-tag>
-docker builder prune -f
 ```
 
+- `<revision-before-test>` is the highest revision `rollout history` lists before the first
+  `set image`.
 - There is usually **no `docker-build` make target**. The Dockerfile `COPY` lines name the
   files to build first.
 - Reusing a tag won't make the Deployment pull your new bits (kind caches by tag).
