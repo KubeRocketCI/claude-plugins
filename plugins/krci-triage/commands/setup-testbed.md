@@ -34,7 +34,7 @@ repo states (especially its host/architecture guidance).
 ## Step 3: Report the handoff
 
 Report the testbed path plus the values the repo exposes (kube context, platform namespace,
-portal URL, token command). These are the `PATH_TO_TRY_KUBEROCKETCI` and capabilities that
+portal URL, token command). These are the testbed path and capabilities that
 `/krci-triage:krci-fix-the-issue` will use.
 
 Then check krci-kubelock with `echo $KUBECONFIG`. If it does not point into

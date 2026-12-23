@@ -10,13 +10,13 @@ Diagnose, reproduce, fix, and verify a Jira-tracked KRCI issue using two prerequ
 **source workspace** and a running **try-kuberocketci testbed**. Track the
 phases. Stay on ONE issue.
 
-**Arguments** (`$ARGUMENTS`): `$1` = Jira issue key (required), `$2` = path to the krci
-source workspace (optional), `$3` = path to the try-kuberocketci testbed (optional). When a
+**Arguments** (`$ARGUMENTS`): `$0` = Jira issue key (required), `$1` = path to the krci
+source workspace (optional), `$2` = path to the try-kuberocketci testbed (optional). When a
 path is omitted, discover it (Phase 0); never hardcode cluster specifics.
 
 **Load the `krci-testbed` skill now** — its "Locate the workspace and testbed" section
-covers resolving `$2`/`$3` and reading their `CLAUDE.md` files (step 2 below), and the rest
-of the skill defines the techniques/gotchas for operator rebuilds, kubectl reproduction,
+covers resolving `$1`/`$2` and reading their `CLAUDE.md` files (step 2 below), and the rest
+of the skill defines the techniques/gotchas for image rebuilds, kubectl reproduction,
 headless Portal checks, and posting to Jira. Load component skills (e.g. from krci-godev)
 later, once Phase 2 reveals which repos/layers are involved.
 
@@ -24,21 +24,22 @@ later, once Phase 2 reveals which repos/layers are involved.
 
 ## Phase 0: Intake & prerequisites
 
-1. If `$1` (Jira key) is missing, ask for it via AskUserQuestion. Stop until you have it.
-2. Resolve the workspace (`$2`) and testbed (`$3`) per the skill's "Locate the workspace and
-   testbed" section, using `$2`/`$3` as the given paths when present.
+1. If `$0` (Jira key) is missing, ask for it via AskUserQuestion. Stop until you have it.
+2. Resolve the workspace (`$1`) and testbed (`$2`) per the skill's "Locate the workspace and
+   testbed" section, using `$1`/`$2` as the given paths when present.
 3. Create the phase list.
 
 ## Phase 1: Understand the ticket
 
-Fetch the issue with `mcp__mcp-atlassian__jira_get_issue` (`$1`). Extract the summary,
+Fetch the issue with `mcp__mcp-atlassian__jira_get_issue` (`$0`). Extract the summary,
 steps to reproduce, actual vs expected, affected component, and acceptance criteria. Restate
 the bug in one or two sentences before proceeding.
 
 ## Phase 2: Locate the root cause (source workspace)
 
-Map the affected component(s) to repos via `sources/CLAUDE.md`. Use the **Explore/Task**
-agents to fan out across the relevant repos. Decide the correct **fix layer**
+Map the affected component(s) to repos via `sources/CLAUDE.md`. When several repos can be
+searched independently, give each to an **Explore** agent that reports the cause with
+file:line; search a single repo yourself. Decide the correct **fix layer**
 (operator/controller vs portal vs chart vs CI) — prefer a deep, declarative fix. **Report the root cause and the intended layer before writing code.**
 
 ## Phase 3: Reproduce on the testbed
@@ -63,7 +64,7 @@ patterns, owner references, RBAC markers, portal hooks/forms, test style). Add o
 
 1. **Unit/integration tests** in the changed repo(s) (build, vet/lint, tests; run with the
    race detector where the language supports it).
-2. **On the cluster**: if an operator changed, rebuild and roll it out (build → `kind load`
+2. **On the cluster**: if a Go component changed, rebuild and roll it out (build → `kind load`
    → `kubectl set image` → `rollout status`, per the skill); if the portal changed, the dev
    server hot-reloads. Then re-run the Phase 3 reproduction and confirm the failure is gone
    and the acceptance criteria are met.
@@ -77,7 +78,7 @@ apply agreed fixes.
 ## Phase 7: Commit & hand off
 
 - Branch first (never commit to `main`/`master`); one conventional commit per repo prefixed
-  with the Jira key (e.g. `$1: fix: ...`). Do **not** push or open PRs unless asked.
+  with the Jira key (e.g. `$0: fix: ...`). Do **not** push or open PRs unless asked.
 - Offer to post a **QA validation guide** as a Jira comment via
   `mcp__mcp-atlassian__jira_add_comment` (ask first; include the fix versions, manual UI
   steps, and the kubectl reproduction). Mind the Markdown→Jira code-fence pitfalls noted in

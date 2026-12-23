@@ -1,6 +1,6 @@
 ---
 name: krci-testbed
-description: This skill should be used when the user wants to reproduce, deploy, or verify a code change against a running KubeRocketCI (KRCI) test cluster — running an operator or portal change on the kind testbed, driving the portal headlessly, running end-to-end tests against the cluster, or writing the test outcome back to the Jira ticket. It encodes only the non-obvious, hard-won facts that the testbed and workspace repos do not document. For standing the cluster up, acquiring tokens, or switching contexts, defer to the testbed repo's own CLAUDE.md and Makefile targets directly.
+description: This skill should be used when the user wants to reproduce, deploy, or verify a code change against a running KubeRocketCI (KRCI) test cluster — running a component or portal change on the kind testbed, driving the portal headlessly, running end-to-end tests against the cluster, or writing the test outcome back to the Jira ticket. It encodes only the non-obvious, hard-won facts that the testbed and workspace repos do not document. For standing the cluster up, acquiring tokens, or switching contexts, defer to the testbed repo's own CLAUDE.md and Makefile targets directly.
 ---
 
 The testbed repo's `CLAUDE.md`, `README`, and `Makefile` are the authoritative source for the cluster architecture, QEMU rule, make targets (`make help`), the kube context name, the namespaces, the "use a self-contained Playwright script, not the MCP" rule with its setup recipe, and the zsh `$VAR` word-splitting caveat. The workspace's `sources/CLAUDE.md` documents the component map. This skill records only what those files do not.
@@ -24,29 +24,36 @@ and/or the cluster:
   Under it → only the locked context exists for every command you run. A command the lock
   denies states the reason; fix the command, never route around the pin.
 
-## 1. Testing a *local operator change* on the cluster
+## 1. Testing a *local change* on the cluster
 
-The testbed runs released operator images and the Makefile only orchestrates the platform —
-neither tells you how to try a local code change. Replace the image in place (no scaling
-down, no second copy):
+Replace the image in place (no scaling down, no second copy). The testbed is shared: restore
+the previous image after the test and remove only your own images.
 
 ```bash
-CGO_ENABLED=0 GOOS=linux GOARCH=<node-arch> go build -o dist/manager-<node-arch> ./cmd
-docker build --build-arg TARGETARCH=<node-arch> -t <image>:<fresh-tag> .
+CGO_ENABLED=0 GOOS=linux GOARCH=<node-arch> go build -o dist/<binary>-<node-arch> ./<cmd-dir>
+docker build --build-arg TARGETARCH=<node-arch> -t <image>:<fresh-tag> <repo-dir>
 kind load docker-image <image>:<fresh-tag> --name <kind-cluster>
-kubectl --context <ctx> -n <ns> set image deploy/<operator> '*=<image>:<fresh-tag>'
-kubectl --context <ctx> -n <ns> rollout status deploy/<operator>
+kubectl --context <ctx> -n <ns> set image deploy/<deploy> '*=<image>:<fresh-tag>'
 ```
 
-Gotchas the repos don't mention:
+Clean up:
 
-- There is usually **no `docker-build` make target** — assemble the image by hand. The
-  operator Dockerfile may expect prebuilt assets (the binary under `dist/`, plus `build/`
-  asset dirs); build those first if the image build complains.
-- Use a **fresh, unique tag every build** — reusing a tag won't make the Deployment pull
-  your new bits (kind caches by tag).
+```bash
+docker exec <kind-cluster>-control-plane crictl rmi <image>:<fresh-tag>
+docker image rm <image>:<fresh-tag>
+docker builder prune -f
+```
+
+- There is usually **no `docker-build` make target**. The Dockerfile `COPY` lines name the
+  files to build first.
+- Reusing a tag won't make the Deployment pull your new bits (kind caches by tag).
+- The Claude Code Bash sandbox blocks the Docker socket, except for commands in
+  `sandbox.excludedCommands`. Run each `docker` and `kind` command above alone: no pipe,
+  redirect, `;`, `&&` or `VAR=` prefix. On `permission denied ... docker.sock`, give the user
+  the command.
+- The node's `status.images` list lags. To check for an image, run a pod with
+  `imagePullPolicy: Never`.
 - **Portal (client) changes hot-reload** in the running dev server — no rebuild/redeploy.
-  Only Go/operator (and chart) changes need this loop.
 
 ## 2. Reproducing a "resource already exists" / conflict via the API
 
