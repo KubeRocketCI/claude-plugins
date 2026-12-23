@@ -45,8 +45,8 @@ branch + conventional commit → optional QA comment back to Jira.
 
 - **krci-testbed** — locates the workspace and testbed (or points to the setup commands if
   missing) and reads their `CLAUDE.md` files for cluster capabilities, then covers the
-  transferable techniques and gotchas: operator rebuild loop (build → `kind load` → roll
-  out), reproducing through the Kubernetes API, headless Portal verification with Playwright
+  transferable techniques and gotchas: image rebuild loop (build → `kind load` → roll
+  out → clean up) on a shared testbed, reproducing through the Kubernetes API, headless Portal verification with Playwright
   (not the MCP), shell/safety notes, and posting results to Jira without mangling code blocks.
 
 ## krci-kubelock — recommended: turn it on
